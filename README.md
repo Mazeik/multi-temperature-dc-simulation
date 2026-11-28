@@ -3,7 +3,7 @@
 🇧🇷 [Versão em português](README.pt-BR.md)
 
 My background is in process engineering and quality. I wanted to understand how a warehouse is actually
-run, so I asked Claude, an AI assistant, to build this case the way an experienced supply chain analyst would, and I study it topic by topic and add my own reading of the data. Claude set up a fictional food distribution center (dry, chilled and frozen) in southern Minas Gerais, Brazil, generated two years of synthetic operations and treated the data as if it came from a real company: find what is wrong, put a price on it and decide what to fix first. My own questions, hypotheses and decisions are logged in [`docs/diario_de_analise.md`](docs/diario_de_analise.md).
+run, so I asked Claude, an AI assistant, to build this case the way an experienced supply chain analyst would. Claude set up a fictional food distribution center (dry, chilled and frozen) in southern Minas Gerais, Brazil, generated two years of synthetic operations and a first full analysis. I then re-investigated the data problem by problem, without looking at the answer key, and logged every step in my [analysis diary](docs/diario_de_analise.md) (Portuguese; the findings are summarized below).
 
 The company (*Sapucaí Distribution Center*) and the data are made up. R$ figures are order-of-magnitude
 estimates for comparing decisions, not a budget. Assumptions in [`docs/assumptions.md`](docs/assumptions.md).
@@ -13,9 +13,39 @@ and [executive report](reports/executive_report.md) (one page, Portuguese with a
 
 [![Cost reduction program dashboard](docs/img/dashboard.png)](https://mazeik.github.io/multi-temperature-dc-simulation/dashboard/)
 
+## What I investigated
+
+Each item starts from an idea of mine, tested against the data. The diary keeps apart what was a hunch,
+what the data shows and what it cannot show.
+
+1. **Stock-outs come from 5 suppliers.** They account for 84% of the units not delivered: 53% from loads
+   rejected for short shelf life (004 and 014) and 31% from late deliveries (007, 009 and 011). Without
+   them, the fill rate would be 98.3%. A store order has ~32 lines, so one missing item is enough to make
+   it incomplete, which is why store OTIF is 21%. ([entries 2, 8, 9 and 13](docs/diario_de_analise.md))
+2. **Supplier 004's lots are already old when they leave the supplier.** They arrive 178 days after
+   production (others, ~50), in every half-year, and 57% of the loads are rejected. It is not transport or
+   lead time; the reason is still a hypothesis. Stock-outs on its items are 22%, against 3% for other dry
+   suppliers (excluding 007, which is late). The proposal is a conversation with the supplier, with an
+   [action plan](docs/plano_fornecedor_004.md). ([entries 3 to 6](docs/diario_de_analise.md))
+3. **The 70% shelf-life rule at receiving does not work as it stands.** Applied to the letter, stock-outs
+   on supplier 004's items would reach 78–93%; today, what keeps sales going are unrecorded exceptions. A
+   minimum shelf life per product cuts dry stock-outs on A items from 8.8% to 3.0% with no increase in
+   expired stock. ([entries 14 to 16](docs/diario_de_analise.md))
+4. **At Christmas, supplier 004's best-selling item ran out because of a rule, not a warehouse error.**
+   The Dec 23 load was rejected in full with 81 days of shelf life left, against a 45-day minimum for
+   sale. ([entry 7](docs/diario_de_analise.md))
+5. **The January 2026 cold-chain loss was concentrated in two weeks and hit every cold supplier.** 453 of
+   1,181 cold pallets were lost, almost always only part of each truck. The truck temperature check in the
+   receiving procedure would not have prevented it; the cause is still a hypothesis.
+   ([entry 10](docs/diario_de_analise.md))
+6. **Putaway errors concentrate in one shift and one operator.** One of four operators accounts for 520 of
+   791 location corrections; before blaming the person, the proposal is to observe the work and test a
+   per-shift checklist. ([entries 11 and 12](docs/diario_de_analise.md))
+
 ## Where the DC stands today
 
-Base year Nov/2025 to Oct/2026, ~1,500 stores (B2B) plus e-commerce, ~6,000 SKUs, 18,144 pallet
+Service measured over the 24 simulated months (Nov/2024 to Oct/2026); cost and cold-chain loss in the
+base year (Nov/2025 to Oct/2026). ~1,500 stores (B2B) plus e-commerce, ~6,000 SKUs, 18,144 pallet
 positions and 24 docks.
 
 | Indicator | Today | Usual reference |
@@ -27,36 +57,37 @@ positions and 24 docks.
 | December orders picked on the planned night | 17% | 90% or more |
 | DC cost | R$ 96.7M/yr | |
 
-## What I found
+## Other findings from the analysis
 
-1. **Half the orders ship late or incomplete.** Reorder points were the same number of days for every
-   product in a zone, regardless of each supplier's lead time (correlation of 0.09 between the two). A
-   store order has ~32 lines, so one missing item is enough to make it incomplete.
-2. **Cold pallets sit on the dock too long.** 27% of chilled and 63% of frozen pallets go over the time
-   limit. It is the DC's biggest money leak. The generator overstated this loss (4% of cold revenue), so
-   every number in the plan also uses a version scaled down to ~1%, closer to the market.
-3. **Christmas overwhelms picking.** Without preparation, a +40% peak builds an ~8-day order queue.
-   Moving the most-visited items to the closest slots handles most of it without hiring.
-4. **A few suppliers cause most of the trouble.** Two ship lots with less than 70% of shelf life left
-   (72% of expired units came from them), three are almost always late and one caused both recalls.
-5. **Small e-commerce orders lose money.** Under R$ 25 (1 order in 4), the margin barely covers picking
-   and packing.
+- **Cold pallets sit on the dock too long.** 27% of chilled and 63% of frozen pallets go over the time
+  limit. About 40% of the base-year cold-chain loss comes from the January failure. Without it, chilled is
+  at 1.1%, close to the market, and frozen at 5.7%: the chronic problem is in frozen.
+- **Christmas overwhelms picking.** Without preparation, a +40% peak builds an ~8-day order queue. Moving
+  the most-visited items to the closest slots handles most of it without hiring.
+- **Small e-commerce orders lose money.** Under R$ 25 (1 order in 4), the margin barely covers picking and
+  packing.
 
 ## What I would do first
 
 A low-cost pilot on 2 cold docks (seals, air curtain and a receiving procedure), plus dock scheduling and
-a shelf-life lock in the WMS. The full plan has three waves over 12 months:
+a per-product minimum shelf life at receiving, with a record of who authorizes exceptions. The cost plan
+has three waves over 12 months:
 
 | Wave | What changes | Estimated savings (R$ M/yr) | Investment (R$ M) |
 |---|---|---|---|
-| 0 to 3 months | Cold-dock kit and receiving procedure, dock scheduling, slotting, shelf-life lock in the WMS, min-based replenishment, cycle counting | 5.3 | 0.8 |
+| 0 to 3 months | Cold-dock kit and receiving procedure, dock scheduling, slotting, per-product minimum shelf life at receiving, min-based replenishment, cycle counting | 4.6 | 0.8 |
 | 3 to 6 months | E-commerce multi-order carts, per-SKU safety stock | 0.7 | 0.1 |
 | 6 to 12 months | One more cold dock per chamber, if scheduling is not enough | 1.1 | 0.8 |
-| Total | | around 7 | 1.7 |
+| Total | | 6.4 | 1.7 |
 
-In the first year, savings come to roughly R$ 5M and the investment pays back around month 4. Most of the
-uncertainty sits in the cold-dock kit, which is why it starts as a pilot. Ranges, assumptions and
+In the first year, savings come to roughly R$ 4.4M and the investment pays back around month 5. Most of
+the uncertainty sits in the cold-dock kit, which is why it starts as a pilot. Ranges, assumptions and
 sensitivity are in the [Phase 10 summary](reports/phase10_summary.md).
+
+This plan only measures DC costs. Lost sales are larger: the margin on units not delivered reaches about
+R$ 75M/yr (upper bound, assuming every short unit is a lost sale), and the per-product rule alone recovers
+about R$ 25M/yr (estimate from the 10% dataset). On Nov 27, 2026, the 70% shelf-life lock that was in the
+plan was replaced by the per-product minimum, and the total went from R$ 7.1M to R$ 6.4M/yr.
 
 ## How I worked with AI
 
@@ -68,10 +99,12 @@ and only checked the answer key at the end: 11 problems showed up in Phase 4 and
 Some of the decisions that were mine:
 
 - **Not taking the cold-chain loss in the data at face value.** 4% of cold revenue is too high for a real
-  DC. I asked for a second, market-adjusted view, and that is the one that sets the priorities.
+  DC. I asked for a second, market-adjusted view, and that is the one that sets the priorities. Later,
+  breaking the number down, I saw that about 40% came from the January 2026 failure and that the chronic
+  problem is in frozen.
 - **Not adding up the savings from each phase.** The straight sum was R$ 23.3M/yr, but it mixed data
   scales and counted slotting in four phases. I had it consolidated without double counting, and it came
-  down to about R$ 7M.
+  down to about R$ 7M (R$ 6.4M after the Nov 27 revision).
 - **Committing to a 12-month plan.** A one-year plan is easier to hold people to. The 5-year NPV stays
   as a reference only.
 - **Leaving the cold-room racking choice to whoever holds the budget.** Selective, drive-in or mobile

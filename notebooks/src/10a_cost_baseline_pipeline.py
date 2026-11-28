@@ -201,7 +201,7 @@ sep.round(0)
 # | I03 Slotting | recalculado na seção 3 |
 # | I04 Carrinho e-commerce | **incremental sobre o slotting** (seção 3) |
 # | I05 Reabastecimento por mínimo | Fase 5 × 10 (escala) × fator de hora paga |
-# | I06 Trava de vida útil 70% | fração evitável (80%) do vencimento de lotes aceitos < 70% (Pareto da Fase 9) |
+# | I06 Validade mínima por produto | zero no programa de custos (revisão de 27/11/2026): o ganho é venda recuperada, informado fora do programa |
 # | I07 +1 doca fria por câmara | estadia de carreta após o agendamento (Fase 8) |
 # | I08 Inventário cíclico ABC | custo adicional (Fase 9) |
 # | I09 ES/PP por SKU | custo de capital do estoque adicional (Fase 4 × taxa de 15% a.a.) |
@@ -228,7 +228,7 @@ base = {
     "I03": ganho_slot,
     "I04": ganho_cart_incremental,
     "I05": reab_f5 * K * FATOR_PAGO,
-    "I06": venc70 * moda(INI_CAT["I06"]["avoidable_share"]),
+    "I06": venc70 * moda(INI_CAT["I06"]["avoidable_share"]) * (1.0 if INI_CAT["I06"].get("in_program", True) else 0.0),
     "I07": cart8.loc["+1 doca fria em cada câmara (após agendamento)", "beneficio_ano"],
     "I08": reg.loc[reg.acao.str.startswith("Programa de inventário cíclico"), "brl_ano_estimado"].iloc[0],
     "I09": -capital_extra * C["inventory_carrying_rate_year"],

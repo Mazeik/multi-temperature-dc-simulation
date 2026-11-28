@@ -36,7 +36,7 @@ Cada entrada separa o que foi **palpite**, o que foi **evidência** e o que aind
 **O que os dados mostram**
 - O corte subiu **só no seco**: 27,2% em 24–26/dez contra 7,9% no resto de dezembro. Resfriado (7,2%) e congelado (1,4%) ficaram no normal.
 - O Fornecedor 004 responde por ~41 mil das ~66 mil unidades cortadas nesses 3 dias (corte de 67% nos SKUs dele). O Fornecedor 007 também ficou alto (38%).
-- O Fornecedor 004 (SUP-004, seco, 51 SKUs de mercearia, higiene, bebidas, matinais e biscoitos, prazo nominal de 6 dias) tem recusa **crônica**: ~58% dos paletes são recusados em **todos os meses** de nov/2024 a out/2026, com vida útil restante média de ~57%.
+- O Fornecedor 004 (SUP-004, seco, 51 SKUs de mercearia, higiene, bebidas, matinais e biscoitos, prazo nominal de 6 dias) tem recusa **crônica**: ~57% dos paletes são recusados em **todos os meses** de nov/2024 a out/2026, com vida útil restante média de ~58%.
 - O corte dos SKUs dele é alto o tempo todo (13% a 18% no 4º trimestre/2025, 48% em fev/2026), contra ~3% dos demais fornecedores. O pico de 24–26/dez é o ponto mais alto de um problema que já existia.
 
 **Hipótese:** como mais da metade do que o 004 entrega é recusada no recebimento, o CD fica cronicamente sem os SKUs dele, e o pico de Natal expôs isso.
@@ -49,7 +49,7 @@ Cada entrada separa o que foi **palpite**, o que foi **evidência** e o que aind
 
 ---
 
-## 3. A recusa de 58% do Fornecedor 004: o problema pode estar no critério
+## 3. A recusa de 57% do Fornecedor 004: o problema pode estar no critério
 
 **Minha primeira ideia (processos e qualidade):** investigar o **critério** de aceitação. Será que 70% de vida útil restante faz sentido para todos os produtos? Qual é o giro desses SKUs? E por que o fornecedor foi escolhido e mantido com tanta recusa? Deve haver um motivo.
 
@@ -67,7 +67,7 @@ Cada entrada separa o que foi **palpite**, o que foi **evidência** e o que aind
 
 ---
 
-## 4. Por que o Fornecedor 004 entrega com ~57% de vida útil restante
+## 4. Por que o Fornecedor 004 entrega com ~58% de vida útil restante
 
 **Minha primeira ideia (processos e qualidade):** se o critério de 70% pode estar errado (entrada 3), falta entender por que o produto chega "velho". Na minha experiência, mandar lote velho costuma ser **limpeza de estoque parado** do fornecedor. Falta de controle de FIFO seria esporádica; sendo constante, parece **deliberado**. Se for acordo de preço, o que decide é o histórico com o cliente: sem muitas reclamações, faz sentido financeiramente; com muitas, o ganho de um lado piora o outro.
 
@@ -272,7 +272,7 @@ Plano de ação completo e roteiro da conversa com o fornecedor: [docs/plano_for
 
 **Pergunta:** a perda de frio em jan/2026 foi de 9,84% do expedido, contra ~1% nos outros meses. O que aconteceu?
 
-**Minha primeira ideia (processos e qualidade):** primeiro eu verificaria os registros de manutenção e de temperatura da doca, porque não é normal a perda subir tanto. Mas estranho ser só uma parte: se a doca ou o resfriamento tivessem falhado, eu esperaria perder tudo ou quase tudo. Por isso também falaria com os fornecedores, para saber se aconteceu algo do lado deles.
+**Minha primeira ideia (processos e qualidade):** primeiro eu verificaria os registros de manutenção e de temperatura da doca, porque não é normal a perda subir tanto. Mas é estranho ser só uma parte: se a doca ou o resfriamento tivessem falhado, eu esperaria perder tudo ou quase tudo. Por isso também falaria com os fornecedores, para saber se aconteceu algo do lado deles.
 
 Também sugiro à Qualidade um piloto com os 7 fornecedores de frio: medir a temperatura ao abrir o caminhão, antes de descarregar, com a tolerância definida pela Qualidade. Fora da tolerância, fazer uma inspeção mais detalhada ou devolver. Se essa checagem já existe, o ponto é garantir que seja cumprida.
 
@@ -374,7 +374,7 @@ Além disso: antes de liberar uma compra, comparar o que vai chegar com os lugar
 - Prazo combinado de 7 dias; real de 12,1 em média. Em nenhum mês a média ficou perto de 7 (de 10,6 a 15,3).
 - Nenhuma carga recusada. De cada 100 unidades pedidas pelos clientes, 18 não são entregues (nos demais do seco, sem o 004, o 007 e o 009, cerca de 2).
 - 98% das unidades não entregues foram pedidas quando o item estava sem estoque.
-- Lucro bruto dos itens do fornecedor: R$ 3,2 mi.
+- Margem dos itens do fornecedor (preço menos custo): R$ 3,2 mi.
 
 **Teste da ideia** (ano-base nov/25 a out/26; estimativas):
 - Planejar com 12 dias fixos não basta: só 54 de cada 100 pedidos chegam em até 12 dias; para 95, são 21 dias.
@@ -387,7 +387,7 @@ Além disso: antes de liberar uma compra, comparar o que vai chegar com os lugar
 | Meta: 12 dias, variando a metade | 11.410 | + R$ 16 mil |
 | Meta: 9 dias, variando a metade | 10.645 | + R$ 15 mil |
 
-- O cenário com variação exige cerca de R$ 85 mil a mais em estoque; o benefício máximo é de R$ 333 mil de lucro por ano. Nenhum item ficou com risco de vencimento.
+- O cenário com variação exige cerca de R$ 85 mil a mais em estoque; o benefício máximo é de R$ 333 mil de margem por ano. Nenhum item ficou com risco de vencimento.
 - Premissas: meta de não faltar em 95% das vezes; custo de capital de 15% ao ano; cálculo estático, ainda não simulado.
 
 **Proposta (5W2H):**

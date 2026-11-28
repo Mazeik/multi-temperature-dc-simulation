@@ -2,10 +2,19 @@
 
 > *EN summary: the DC costs R$ 96.7M/yr as in the data, or R$ 54.3M/yr if cold-chain losses are brought
 > down to a market-like 1% of cold revenue. After de-duplicating the Phase 5–9 savings register (raw sum
-> R$ 23.3M, which mixed scales and counted slotting four times), the program is worth R$ 7.1M/yr at run-rate
-> (p50, market view; p10–p90 R$ 6.2–8.1M) and R$ 5.1M in year 1, for R$ 1.7M of capex that pays back in
-> month 4. The cold-dock kit drives most of the uncertainty. Cost-to-serve: small e-commerce orders
+> R$ 23.3M, which mixed scales and counted slotting four times), the program is worth R$ 6.4M/yr at run-rate
+> (p50, market view; p10–p90 R$ 5.5–7.3M) and R$ 4.4M in year 1, for R$ 1.7M of capex that pays back in
+> month 5. The cold-dock kit drives most of the uncertainty. Cost-to-serve: small e-commerce orders
 > (< R$ 25, 1 in 4) barely cover picking and packing; 26 slow-moving or discontinued C items destroy value.*
+
+> **Revisão de 27/nov/2026:** a iniciativa I06 (trava de 70% no WMS) foi substituída pela validade mínima
+> por produto no recebimento ([diário](../docs/diario_de_analise.md), entradas 15 e 16). Aplicada à risca, a
+> trava levaria a falta dos itens do 004 a 78–93%, custo que o valor da I06 não descontava. A regra nova não reduz
+> o vencimento, então a I06 ficou com valor zero no programa (`in_program: false` em
+> [`config/cost_program.yaml`](../config/cost_program.yaml)) e os números abaixo foram recalculados: o programa
+> caiu de R$ 7,1 para R$ 6,4 milhões por ano. O ganho da regra é venda recuperada, que fica fora do programa de
+> custos: a margem das unidades não entregues chega a cerca de R$ 75 milhões por ano (valor máximo), e a regra
+> por produto recupera cerca de R$ 25 milhões por ano (estimativa a partir da base de 10%).
 
 Notebooks: [`10a`](../notebooks/10a_cost_baseline_pipeline.ipynb) (linha de base e consolidação),
 [`10b`](../notebooks/10b_monte_carlo_roadmap.ipynb) (Monte Carlo, priorização, plano e KPIs) e
@@ -50,7 +59,7 @@ recalculados juntos: a sobreposição deu só R$ 26 mil, descontados do carrinho
 | I02 | Agendamento distribuído de docas | 874 | 874 | 0 | 1 |
 | I03 | Slotting otimizado das faces | 848 | 848 | 25 | 1 |
 | I04 | Carrinho multi-volume no e-commerce | 825 | 825 | 149 | 2 |
-| I06 | Trava de vida útil de 70% no WMS + scorecard F004/F014 | 736 | 735 | 0 | 1 |
+| I06 | Validade mínima por produto no recebimento + scorecard F004/F014 (substitui a trava de 70%; ganho fora do programa) | 0 | 0 | 0 | 1 |
 | I05 | Reabastecimento da face por mínimo | 695 | 695 | 0 | 1 |
 | I08 | Inventário cíclico por ABC (custo) | −126 | −126 | 0 | 1 |
 | I09 | ES/PP por SKU (custo de capital; o ganho é serviço) | −123 | −123 | 0 | 2 |
@@ -62,16 +71,16 @@ valor-base do 10a.
 
 | R$ mi | p10 | p50 | p90 |
 |---|---|---|---|
-| Regime anual, visão de mercado | 6,2 | 7,1 | 8,1 |
-| Ano 1, visão de mercado | 4,4 | 5,1 | 5,9 |
-| Regime anual, visão dos dados | 12,2 | 15,5 | 19,3 |
-| Ano 1, visão dos dados | 9,1 | 11,8 | 14,9 |
+| Regime anual, visão de mercado | 5,5 | 6,4 | 7,3 |
+| Ano 1, visão de mercado | 3,8 | 4,4 | 5,2 |
+| Regime anual, visão dos dados | 11,5 | 14,8 | 18,5 |
+| Ano 1, visão dos dados | 8,4 | 11,1 | 14,2 |
 
 - CAPEX total de R$ 1,7 mi. O ganho do ano 1 supera o CAPEX em 100% dos sorteios, nas duas visões.
-  Ganho líquido do ano 1 (p50): R$ 3,4 mi no mercado e R$ 10,1 mi nos dados.
-- Na curva mês a mês (p50, mercado), o saldo acumulado fica positivo no mês 4 e fecha o ano em
-  +R$ 3,7 mi.
-- **O kit de doca fria decide a incerteza** (correlação de postos de 0,81 com o total). Antes de prometer
+  Ganho líquido do ano 1 (p50): R$ 2,7 mi no mercado e R$ 9,4 mi nos dados.
+- Na curva mês a mês (p50, mercado), o saldo acumulado fica positivo no mês 5 e fecha o ano em
+  +R$ 3,0 mi.
+- **O kit de doca fria decide a incerteza** (correlação de postos de 0,84 com o total). Antes de prometer
   o número, a premissa a validar é a fração da perda crônica que o kit evita (20–60%), com um piloto em 2 docas.
 
 ![Monte Carlo](phase10/figures/10b_monte_carlo_ano1.png)
@@ -80,7 +89,7 @@ valor-base do 10a.
 
 | Onda | Iniciativas | Por quê |
 |---|---|---|
-| 1 · 0–3 meses | I02 agendamento · I03 slotting · I01 kit de doca fria + POP-01 · I06 trava de 70% · I05 reabastecimento por mínimo · I08 inventário cíclico | Procedimento e configuração de WMS, CAPEX baixo; o kit é o maior valor nas duas visões |
+| 1 · 0–3 meses | I02 agendamento · I03 slotting · I01 kit de doca fria + POP-01 · I06 validade mínima por produto · I05 reabastecimento por mínimo · I08 inventário cíclico | Procedimento e configuração de WMS, CAPEX baixo; o kit é o maior valor nas duas visões |
 | 2 · 3–6 meses | I04 carrinho do e-commerce · I09 ES/PP por SKU | Dependem de TI e de treinamento |
 | 3 · 6–12 meses | I07 +1 doca fria por câmara | Obra de maior risco, só se a espera da carreta fria continuar acima da meta após 3 meses de agendamento |
 
@@ -100,7 +109,7 @@ no turno 2, liquidação de descontinuados e calendário de promoções com acei
 | I02/I07 | Espera p90 da carreta resfriada no pátio | 348 min | ≤ 240 min | semanal | Recebimento |
 | I03/I05 | % visitas atendidas na face de picking | 26% | ≥ 85% | semanal | Armazenagem |
 | I04 | Linhas por hora no e-commerce | 35 | ≥ 90 | diária | Operações |
-| I06 | % paletes aceitos com < 70% de vida útil | 6,0% | 0% | diária | Recebimento |
+| I06 | Exceções aceitas na doca sem registro de quem autorizou | sem medição | 0 | diária | Recebimento |
 | I08 | Acuracidade de inventário | 95,8% | ≥ 98,5% | mensal | Inventário |
 | I09 | Fill rate em unidades | 92,4% | ≥ 97% | semanal | PCP |
 | Programa | Custo por pedido B2B | R$ 499 | −10% em 12 meses | mensal | Controladoria |

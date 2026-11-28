@@ -77,9 +77,14 @@ initiatives:
     effort: 1
     risk: medio
   I06:
-    name: "Trava de vida útil de 70% no WMS + scorecard F004/F014"
-    source: "Fases 4 e 9"
-    basis: "fração evitável do vencimento de lotes aceitos abaixo de 70% de vida"
+    # Revisão de 27/11/2026: a trava de 70% foi substituída pela validade mínima por produto (diário, entradas 15 e 16).
+    # Aplicada à risca, a trava levaria a falta dos itens do 004 a 78-93%. A regra nova não reduz o vencimento;
+    # o ganho dela é venda recuperada, informado fora do programa de custos. Por isso in_program: false (valor zero).
+    # Os sorteios continuam sendo feitos para não mudar a sequência aleatória das outras iniciativas.
+    name: "Validade mínima por produto no recebimento + scorecard F004/F014"
+    source: "Fases 4 e 9; diário (entradas 15 e 16)"
+    basis: "sem valor no programa de custos: o ganho é venda recuperada, informado fora do programa"
+    in_program: false
     avoidable_share: [0.50, 0.80, 0.90]    # parte vira recusa ao fornecedor; parte ainda vence
     capex_brl: 0
     go_live_month: 1

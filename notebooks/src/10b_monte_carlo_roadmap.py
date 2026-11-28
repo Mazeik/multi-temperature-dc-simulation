@@ -78,7 +78,8 @@ for i, cfg in CAT.items():
         share = tri(cfg["avoidable_share"], N)
         valores = {v: cronica[v] * share for v in ("dados", "mercado")}
     elif i == "I06":
-        valores = {v: venc70 * tri(cfg["avoidable_share"], N) for v in ("dados", "mercado")}
+        no_programa = 1.0 if cfg.get("in_program", True) else 0.0   # revisão de 27/11/2026: I06 fora do programa
+        valores = {v: venc70 * tri(cfg["avoidable_share"], N) * no_programa for v in ("dados", "mercado")}
     else:
         mult = tri(cfg["value_uncertainty"], N)
         valores = {v: inic.loc[i, f"valor_{v}"] * mult for v in ("dados", "mercado")}
@@ -177,7 +178,7 @@ mat.assign(**{c: mat[c] / 1e3 for c in ["capex", "regime_p50_mercado", "regime_p
 # ## 4. Plano em ondas (12 meses)
 # | Onda | Iniciativas | Lógica |
 # |---|---|---|
-# | **1 (0–3 meses)** | I02 agendamento, I06 trava de 70%, I08 inventário cíclico, I03 slotting, I01 kit de doca fria + POP-01, I05 reabastecimento por mínimo | baixo CAPEX, procedimento e configuração de WMS; o kit de doca fria entra já porque é o maior valor nas duas visões |
+# | **1 (0–3 meses)** | I02 agendamento, I06 validade mínima por produto, I08 inventário cíclico, I03 slotting, I01 kit de doca fria + POP-01, I05 reabastecimento por mínimo | baixo CAPEX, procedimento e configuração de WMS; o kit de doca fria entra já porque é o maior valor nas duas visões |
 # | **2 (3–6 meses)** | I04 carrinho do e-commerce, I09 ES/PP por SKU | dependem de TI (onda de e-commerce, parâmetros por SKU) e de treinamento |
 # | **3 (6–12 meses)** | I07 +1 doca fria por câmara | obra de maior risco; só se, após 3 meses de agendamento, a espera de carreta frigorífica continuar acima da meta |
 #
@@ -244,7 +245,7 @@ kpis = pd.DataFrame([
     ("I02/I07", "Espera p90 da carreta resfriada no pátio (min)", seis.loc["S0 Base", "pátio p90 resfr. (min)"], "≤ 240", "semanal", "Recebimento"),
     ("I03/I05", "% visitas atendidas na face de picking", cinco.loc["Atual", "visitas_na_face_%"], "≥ 85%", "semanal", "Armazenagem"),
     ("I04", "Linhas por hora no e-commerce", lph_ecom, "≥ 90", "diário", "Operações"),
-    ("I06", "% paletes aceitos com < 70% de vida útil", vida, "0%", "diário", "Recebimento"),
+    ("I06", "Exceções aceitas na doca sem registro de quem autorizou", np.nan, "0", "diário", "Recebimento"),
     ("I08", "Acuracidade de inventário (%)", acur, "≥ 98,5%", "mensal", "Inventário"),
     ("I09", "Fill rate em unidades (%)", fill, "≥ 97%", "semanal", "PCP"),
     ("Programa", "Custo por pedido B2B (R$)", base10a.loc["B2B", ("dados", "por_pedido")], "−10% em 12 meses", "mensal", "Controladoria"),
