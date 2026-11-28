@@ -208,11 +208,13 @@ function el(tag, attrs, parent) {
 }
 function svg(host, h) {
   host.innerHTML = "";
-  const w = Math.max(host.clientWidth, 280);
+  const w = hostW(host);
   return [el("svg", { viewBox: `0 0 ${w} ${h}`, height: h, role: "img" }, host), w];
 }
 // Corta rótulos longos com reticências para caber na largura (o nome completo fica na dica)
-function fit(s, px) { const max = Math.floor(px / 6.6); return s.length > max ? s.slice(0, max - 1) + "…" : s; }
+function fit(s, px) { const max = Math.floor(px / 6.6); return max < 2 || s.length <= max ? s : s.slice(0, max - 1) + "…"; }
+// Largura usada nos gráficos: a mesma mínima de svg(); antes do layout o bloco pode medir 0 e cortava todos os rótulos
+function hostW(host) { return Math.max(host.clientWidth, 280); }
 function txt(s, x, y, attrs, parent) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
 // Barra com ponta de dados arredondada (4px) e base reta, no sentido do valor
 function bar(parent, x0, x1, y0, y1, horiz, color) {
@@ -245,7 +247,7 @@ function table(id, head, rows, numCols) {
 
 // ---------- barras horizontais agrupadas (com faixa opcional p10–p90) ----------
 function hbars(host, rows, series, opts) {
-  const labelW = Math.min(opts.labelW || 190, host.clientWidth * 0.42);
+  const labelW = Math.min(opts.labelW || 190, hostW(host) * 0.42);
   const bandH = series.length * 12 + (series.length - 1) * 2 + 12;
   const top = 8, bottom = 24, h = top + rows.length * bandH + bottom;
   const [s, w] = svg(host, h);
@@ -334,7 +336,7 @@ function line(host, pts, opts) {
 
 // ---------- plano em ondas (Gantt) ----------
 function gantt(host, rows, colors) {
-  const labelW = Math.min(250, host.clientWidth * 0.45), rowH = 22, top = 4, bottom = 24;
+  const labelW = Math.min(250, hostW(host) * 0.45), rowH = 22, top = 4, bottom = 24;
   const h = top + rows.length * rowH + bottom;
   const [s, w] = svg(host, h);
   const x0 = labelW + 8, x1 = w - 8, M = (m) => x0 + (m - 1) / 12 * (x1 - x0);
@@ -427,8 +429,12 @@ function render() {
     `${D.sku_neg} SKUs, todos curva C, têm contribuição negativa (R$ ${f2(D.sku_neg_mi)} mi/ano).`;
 }
 
-let rt;
-addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+// Redesenha quando a largura muda, inclusive se a página abriu sem largura (0) e só depois apareceu
+let rt, larg = document.body.clientWidth;
+new ResizeObserver(() => {
+  if (document.body.clientWidth === larg) return;
+  larg = document.body.clientWidth; clearTimeout(rt); rt = setTimeout(render, 150);
+}).observe(document.body);
 render();
 </script>
 </body>
