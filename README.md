@@ -53,14 +53,14 @@ positions and 24 docks.
 | OTIF (complete and on time) | 52% (stores: 21%) | 90% or more |
 | Fill rate (units) | 92.6% | 97% or more |
 | Inventory accuracy | 96% | 98.5% or more |
-| Cold-chain loss | 4.1% of cold revenue | ~1% (estimate) |
-| December orders picked on the planned night | 17% | 90% or more |
+| Cold-chain loss (at cost) | 4.1% of cold revenue | ~1% (estimate) |
+| December orders picked on the planned night | 19% (Dec/2025; the simulation gives 17%) | 90% or more |
 | DC cost | R$ 96.7M/yr | |
 
 ## Other findings from the analysis
 
 - **Cold pallets sit on the dock too long.** 27% of chilled and 63% of frozen pallets go over the time
-  limit. About 40% of the base-year cold-chain loss comes from the January failure. Without it, chilled is
+  limit. About 40% of the base-year cold-chain loss comes from the January failure (loads received Jan 5–20). Without it, chilled is
   at 1.1%, close to the market, and frozen at 5.7%: the chronic problem is in frozen.
 - **Christmas overwhelms picking.** Without preparation, a +40% peak builds an ~8-day order queue. Moving
   the most-visited items to the closest slots handles most of it without hiring.

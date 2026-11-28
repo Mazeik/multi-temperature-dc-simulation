@@ -54,7 +54,7 @@ Previsão: linhas +4% a +5% no B2B e +18% no e-commerce (fator de nível recente
 | Quadro fixo + temporários no pico | R$ 15,5 mi | R$ 13,0 mi |
 | Fixo dimensionado para o pico o ano todo | R$ 18,4 mi | R$ 15,6 mi |
 
-A conferência bate com a simulação: o cálculo dá ~101 separadores para um outubro, contra os 96
+A conferência bate com a simulação: o cálculo dá de 101 a 106 separadores nos meses de outubro e novembro da previsão, contra os 96
 calibrados na Fase 6.
 
 ## Ações (5W2H)

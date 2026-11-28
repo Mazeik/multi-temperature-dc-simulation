@@ -51,14 +51,14 @@ e 24 docas.
 | OTIF (pedido completo e no prazo) | 52% (lojas: 21%) | 90% ou mais |
 | Fill rate (unidades) | 92,6% | 97% ou mais |
 | Acuracidade de inventário | 96% | 98,5% ou mais |
-| Perda por frio | 4,1% da receita do frio | ~1% (estimativa) |
-| Pedidos de dezembro separados na noite prevista | 17% | 90% ou mais |
+| Perda por frio (a custo) | 4,1% da receita do frio | ~1% (estimativa) |
+| Pedidos de dezembro separados na noite prevista | 19% (dez/2025; a simulação dá 17%) | 90% ou mais |
 | Custo do CD | R$ 96,7 mi/ano | |
 
 ## Outros achados da análise
 
 - **Palete frio espera demais na doca.** 27% dos resfriados e 63% dos congelados passam do tempo máximo.
-  Cerca de 40% da perda de frio do ano-base vem da falha de janeiro. Sem ela, o resfriado fica em 1,1%,
+  Cerca de 40% da perda de frio do ano-base vem da falha de janeiro (cargas de 5 a 20/jan). Sem ela, o resfriado fica em 1,1%,
   perto do mercado, e o congelado em 5,7%: o problema crônico está no congelado.
 - **No Natal a separação não dá conta.** Sem preparo, um pico de +40% gera uma fila de ~8 dias. Colocar os
   itens mais visitados nas posições mais perto (slotting) resolve a maior parte sem contratar.

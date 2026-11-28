@@ -20,8 +20,8 @@ Serviço medido nos 24 meses simulados (nov/2024 a out/2026); custo e perda de f
 | OTIF (pedido completo e no prazo) | 52% (B2B 21%) | meta usual ≥ 90% |
 | Fill rate (unidades) | 92,6% | ≥ 97% |
 | Acuracidade de inventário | 96% | ≥ 98,5% |
-| Perda por frio | 4,1% da receita do frio | ~1% em operação madura (estimativa) |
-| Pedidos de dezembro na noite prevista | 17% | ≥ 90% |
+| Perda por frio (a custo) | 4,1% da receita do frio | ~1% em operação madura (estimativa) |
+| Pedidos de dezembro na noite prevista | 19% (dez/2025; a simulação dá 17%) | ≥ 90% |
 | Custo do CD | R$ 96,7 mi/ano (3,5% da receita) | R$ 54,3 mi com perda de frio de mercado |
 
 ## 2. O que os dados mostram
@@ -32,7 +32,7 @@ Serviço medido nos 24 meses simulados (nov/2024 a out/2026); custo e perda de f
    de ser completo. Nos atrasos pesa também o ponto de pedido fixo por zona, que ignora o prazo real.
 2. **Palete frio espera demais na doca, e o congelado perde muito.** Passam do tempo máximo 27% dos
    resfriados e 63% dos congelados. A perda é de 4,1% da receita do frio, mas cerca de 40% vem de uma falha
-   de duas semanas em jan/2026. Sem ela, o resfriado fica em 1,1% e o congelado em 5,7%. Entre os custos do
+   de duas semanas em jan/2026 (cargas de 5 a 20/jan). Sem ela, o resfriado fica em 1,1% e o congelado em 5,7%. Entre os custos do
    CD, é a maior perda de dinheiro.
 3. **A separação já está no limite no pico.** Sem preparo, o Natal +40% gera ~8 dias de fila. O slotting
    resolve a maior parte sem contratar ninguém.
