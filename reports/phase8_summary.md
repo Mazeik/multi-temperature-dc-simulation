@@ -9,6 +9,9 @@
 > selective + chamber expansion (cheaper with current assumptions) vs mobile racking (solves peak
 > overflow now), pending real quotes.*
 
+> **Ainda não analisado por mim.** Esta é a primeira versão, feita com o Claude em 21 e 22/nov/2026,
+> e pode ter erros que vou corrigir quando chegar a esta fase no [diário](../docs/diario_de_analise.md).
+
 Notebooks: [`08a`](../notebooks/08a_activity_based_costing.ipynb) (custeio ABC),
 [`08b`](../notebooks/08b_investments_roi.ipynb) (energia e investimentos) e
 [`08c`](../notebooks/08c_s01_cold_storage.ipynb) (cenário S01). Tabelas em [`phase8/`](phase8/).

@@ -6,6 +6,9 @@
 > 20% more than a simple "most-picked SKU nearest" rule. The best face candidates turned out to be SKUs
 > with many visits per pallet, which are often not the top sellers. Keeping faces replenished adds ~R$ 88k/yr.*
 
+> **Ainda não analisado por mim**, exceto os paletes fora da estante (diário, entrada 11). Esta é a primeira
+> versão, feita com o Claude em 21 e 22/nov/2026, e pode ter erros que vou corrigir quando chegar a esta fase.
+
 Notebooks: [`05a`](../notebooks/05a_slotting_diagnosis.ipynb) (diagnóstico) e
 [`05b`](../notebooks/05b_slotting_optimization.ipynb) (otimização). Tabelas em [`phase5/`](phase5/).
 Valores em R$ na escala 10% do volume, com premissas de tempo e custo estimadas em

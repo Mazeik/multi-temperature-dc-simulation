@@ -7,6 +7,9 @@
 > (fixed crew + peak temporaries) costs R$ 15.5M/yr vs R$ 18.4M for a peak-sized fixed crew; the
 > improved methods bring it to R$ 13.0M (−R$ 2.5M/yr, −30 people per night).*
 
+> **Ainda não analisado por mim.** Esta é a primeira versão, feita com o Claude em 21 e 22/nov/2026,
+> e pode ter erros que vou corrigir quando chegar a esta fase no [diário](../docs/diario_de_analise.md).
+
 Notebooks: [`07a`](../notebooks/07a_picking_strategies.ipynb) (estratégias e rotas) e
 [`07b`](../notebooks/07b_labor_planning.ipynb) (dimensionamento). Tabelas em [`phase7/`](phase7/).
 Premissas em `config/parameters.yaml` (`picking_strategy`, `labor`, `labor_cost`). Valores em escala cheia, estimados.

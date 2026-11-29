@@ -3,7 +3,7 @@
 🇧🇷 [Versão em português](README.pt-BR.md)
 
 My background is in process engineering and quality. I wanted to understand how a warehouse is actually
-run, so I asked Claude, an AI assistant, to build this case the way an experienced supply chain analyst would. Claude set up a fictional food distribution center (dry, chilled and frozen) in southern Minas Gerais, Brazil, generated two years of synthetic operations and a first full analysis. I then re-investigated the data problem by problem, without looking at the answer key, and logged every step in my [analysis diary](docs/diario_de_analise.md) (Portuguese; the findings are summarized below).
+run, so I asked Claude, an AI assistant, to build this case the way an experienced supply chain analyst would. Claude set up a fictional food distribution center (dry, chilled and frozen) in southern Minas Gerais, Brazil, generated two years of synthetic operations and a first full analysis. I then re-investigated the data problem by problem and logged every step in my [analysis diary](docs/diario_de_analise.md) (Portuguese; the findings are summarized below).
 
 The company (*Sapucaí Distribution Center*) and the data are made up. R$ figures are order-of-magnitude
 estimates for comparing decisions, not a budget. Assumptions in [`docs/assumptions.md`](docs/assumptions.md).
@@ -93,8 +93,8 @@ plan was replaced by the per-product minimum, and the total went from R$ 7.1M to
 
 I built this together with Claude, an AI assistant by Anthropic. It wrote most of the code and helped me
 with the analysis. I brought the process and quality perspective and made the calls. Claude also wrote the
-data generator and hid 12 problems in it. That is why I did the analysis without opening the generator
-and only checked the answer key at the end: 11 problems showed up in Phase 4 and the last one in Phase 5.
+data generator and hid 12 problems in it. In the first analysis, Claude only compared the results with
+the answer key at the end (my own re-analysis is still in progress): 11 problems showed up in Phase 4 and the last one in Phase 5.
 
 Some of the decisions that were mine:
 
@@ -127,7 +127,7 @@ I built this project in **2 days**, but it came after months of study and smalle
 | Nov 2026 | First analysis projects on GitHub |
 | Nov 20–21 | Idea for the multi-temperature DC, scenario choice and plan approval |
 | **Nov 21–22** | **Built phases 0 to 11 with Claude**: I set the questions, assumptions and decisions, and the AI wrote most of the code |
-| From Nov 23 | Phase-by-phase study and re-investigation of the data without looking at the answer key, logged in [`docs/diario_de_analise.md`](docs/diario_de_analise.md) |
+| From Nov 23 | Phase-by-phase study and re-investigation of the data, logged in [`docs/diario_de_analise.md`](docs/diario_de_analise.md) |
 
 The speed comes from the AI. What I bring is knowing **which questions to ask, what to doubt and what to decide**.
 
@@ -150,6 +150,11 @@ Other limitations:
 - Cost assumptions live in [`config/`](config/) and would need to be calibrated with real accounting.
 
 ## How it was built
+
+So far I have re-analyzed part of Phase 4 in the [diary](docs/diario_de_analise.md) (suppliers, the January
+failure, putaway and inventory accuracy). The other phases, including Phases 0 to 3 (layout, generator and database), **have not been
+reviewed by me yet**: they are the first version, built by Claude, and may contain errors I will fix as I reach each one. Each
+summary says what I have already reviewed.
 
 | Phase | Question | Method | Write-up |
 |---|---|---|---|

@@ -27,6 +27,7 @@ flowchart TD
     J --> K["Estoque disponível"]
 ```
 Regra da cadeia do frio: da abertura do baú até a câmara, no máximo 30 min (resfriado) e 15 min (congelado).
+O fluxo mostra a regra de 70% como funciona hoje. A proposta é trocá-la pela validade mínima por produto ([POP-01](sops/POP-01_recebimento_refrigerado.md); diário, entradas 14 a 16).
 **Indicadores:** dock-to-stock, % de recusas por fornecedor, aderência ao agendamento.
 
 ## 2. Separação e expedição (outbound)

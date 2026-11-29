@@ -7,6 +7,10 @@
 > supplier and SKU. Cycle counting currently counts C items more often than A items; a risk-based ABC
 > program targets ≥98.5% accuracy for ~R$ 120k/yr. Four SOPs turn the findings into standard work.*
 
+> **Em parte analisado por mim:** a perda de frio (diário, entrada 10), a acuracidade (entrada 12) e a regra
+> de validade (entradas 14 a 16). O Pareto, o FMEA, o recall e o programa de contagem **ainda não foram
+> analisados por mim**: são a primeira versão, feita com o Claude, e podem ter erros.
+
 Notebooks: [`09a`](../notebooks/09a_quality_losses_fmea.ipynb) (Pareto, Ishikawa, FMEA),
 [`09b`](../notebooks/09b_recall_traceability.ipynb) (recall) e [`09c`](../notebooks/09c_cycle_counting.ipynb)
 (inventário cíclico) · POPs em [`docs/sops/`](../docs/sops/) · tabelas em [`phase9/`](phase9/).
@@ -35,7 +39,7 @@ A ocorrência foi convertida da taxa medida nos dados.
 | Falha de equipamento da câmara | 10 | 7 | 7 | 490 | Preventiva + telemetria com alarme 24h | 40 |
 | Carga congelada aceita acima de −18 °C (17%) | 8 | 8 | 6 | 384 | Aceite pelo termógrafo; −18 a −15 °C vai para quarentena (POP-01) | 120 |
 | Câmara acima de 100% (palete no chão; 31% dos dias) | 6 | 9 | 5 | 270 | ES/PP por SKU, slotting, decisão S01 | 90 |
-| Lote com < 70% de vida aceito | 6 | 5 | 7 | 210 | Bloqueio no WMS; scorecard F004/F014 | 24 |
+| Lote com < 70% de vida aceito | 6 | 5 | 7 | 210 | Validade mínima por produto, com registro de exceções (no lugar do bloqueio no WMS; diário, entradas 14 a 16); scorecard F004/F014 | a recalcular |
 | Palete no endereço errado | 5 | 4 | 6 | 120 | Leitura obrigatória do endereço (POP-02) | 30 |
 
 ## Recall: rastreio de ponta a ponta

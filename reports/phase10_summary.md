@@ -7,6 +7,9 @@
 > month 5. The cold-dock kit drives most of the uncertainty. Cost-to-serve: small e-commerce orders
 > (< R$ 25, 1 in 4) barely cover picking and packing; 26 slow-moving or discontinued C items destroy value.*
 
+> **Ainda não analisado por mim.** Esta é a primeira versão, feita com o Claude em 21 e 22/nov/2026,
+> e pode ter erros que vou corrigir quando chegar a esta fase no [diário](../docs/diario_de_analise.md).
+
 > **Revisão de 27/nov/2026:** a iniciativa I06 (trava de 70% no WMS) foi substituída pela validade mínima
 > por produto no recebimento ([diário](../docs/diario_de_analise.md), entradas 15 e 16). Aplicada à risca, a
 > trava levaria a falta dos itens do 004 a 78–93%, custo que o valor da I06 não descontava. A regra nova não reduz
@@ -94,7 +97,7 @@ valor-base do 10a.
 | 3 · 6–12 meses | I07 +1 doca fria por câmara | Obra de maior risco, só se a espera da carreta fria continuar acima da meta após 3 meses de agendamento |
 
 Habilitadoras sem valor no total: telemetria e preventiva das câmaras (o evento de jan/2026 custou
-R$ ~20,7 mi), 8D com o Fornecedor 010 (recalls), FEFO dirigido (devoluções por validade curta), POP-02
+cerca de R$ 20,7 milhões no ano, quase 40% da perda de frio), 8D com o Fornecedor 010 (recalls), FEFO dirigido (devoluções por validade curta), POP-02
 no turno 2, liquidação de descontinuados e calendário de promoções com aceite do PCP.
 
 ![Matriz](phase10/figures/10b_matriz_valor_esforco.png)

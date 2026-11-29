@@ -7,6 +7,10 @@
 > program worth R$ 6.4M/yr at run-rate (p50, market-adjusted view) needs R$ 1.7M of capex and pays back in
 > month 5. Four decisions are requested from the board.*
 
+> **O que já passou por mim:** os achados de fornecedores, perda de frio e regra de validade foram reanalisados
+> no [diário](../docs/diario_de_analise.md). Os números das Fases 5 a 10 (slotting, simulação, mão de obra,
+> custos e programa) **ainda não foram analisados por mim**.
+
 **Empresa e dados fictícios** (projeto de portfólio, feito com apoio de IA). Ano-base nov/2025–out/2026, escala
 cheia. Valores em R$ são estimativas de ordem de grandeza e servem para comparar decisões, não para orçamento.
 Detalhes técnicos nos resumos das fases em [`reports/`](.).
@@ -29,7 +33,8 @@ Serviço medido nos 24 meses simulados (nov/2024 a out/2026); custo e perda de f
 1. **A falta de produto vem de 5 fornecedores.** Eles respondem por 84% das unidades não entregues: 53%
    por cargas recusadas por validade curta (004 e 014) e 31% por atraso de entrega (007, 009 e 011). Sem
    eles, o fill rate seria de 98,3%. Basta uma linha faltar para o pedido B2B, que tem ~32 linhas, deixar
-   de ser completo. Nos atrasos pesa também o ponto de pedido fixo por zona, que ignora o prazo real.
+   de ser completo. Nos atrasos, o ponto de pedido também não acompanha o prazo real de entrega (ainda não
+   analisado por mim; fica para a Fase 4, estoque de segurança).
 2. **Palete frio espera demais na doca, e o congelado perde muito.** Passam do tempo máximo 27% dos
    resfriados e 63% dos congelados. A perda é de 4,1% da receita do frio, mas cerca de 40% vem de uma falha
    de duas semanas em jan/2026 (cargas de 5 a 20/jan). Sem ela, o resfriado fica em 1,1% e o congelado em 5,7%. Entre os custos do
@@ -65,7 +70,7 @@ Serviço medido nos 24 meses simulados (nov/2024 a out/2026); custo e perda de f
   A regra nova não reduz o vencimento e ficou com valor zero no programa: o ganho dela é a venda recuperada,
   acima. Por isso o programa caiu de R$ 7,1 para R$ 6,4 milhões por ano.
 - **Habilitadoras sem valor no total:** telemetria e manutenção preventiva das câmaras (a falha de jan/2026
-  custou R$ ~20,7 mi), 8D com o fornecedor do recall e FEFO dirigido pelo WMS.
+  custou cerca de R$ 20,7 milhões no ano, quase 40% da perda de frio), 8D com o fornecedor do recall e FEFO dirigido pelo WMS.
 
 ## 4. Decisões pedidas à diretoria
 

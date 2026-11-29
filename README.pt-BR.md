@@ -2,7 +2,7 @@
 
 🇺🇸 [English version](README.md)
 
-Minha experiência é em processos e qualidade. Eu queria entender, por dentro, como funciona a gestão de um armazém, e pedi ao Claude, um assistente de IA, que montasse este caso como faria um analista experiente de supply chain. O Claude montou um CD de alimentos fictício (seco, resfriado e congelado) no Sul de Minas, gerou dois anos de operação sintética e uma primeira análise completa. Depois eu reinvestiguei os dados problema por problema, sem consultar o gabarito, e registrei cada passo no [diário de análise](docs/diario_de_analise.md).
+Minha experiência é em processos e qualidade. Eu queria entender, por dentro, como funciona a gestão de um armazém, e pedi ao Claude, um assistente de IA, que montasse este caso como faria um analista experiente de supply chain. O Claude montou um CD de alimentos fictício (seco, resfriado e congelado) no Sul de Minas, gerou dois anos de operação sintética e uma primeira análise completa. Depois eu reinvestiguei os dados problema por problema e registrei cada passo no [diário de análise](docs/diario_de_analise.md).
 
 A empresa (*Sapucaí Distribution Center*) e os dados são inventados. Os valores em R$ são estimativas
 de ordem de grandeza: servem para comparar decisões, não como orçamento. Premissas em
@@ -92,8 +92,8 @@ para R$ 6,4 milhões por ano.
 
 Fiz o projeto em dupla com o Claude, uma IA da Anthropic. Ele escreveu a maior parte do código e me
 ajudou na análise. Eu entrei com o olhar de processos e qualidade e com as decisões. Também foi o Claude
-que escreveu o gerador de dados e escondeu 12 problemas nele. Por isso, a análise foi feita sem abrir o
-gerador, e o gabarito só foi consultado no fim: 11 problemas apareceram na Fase 4 e o último na Fase 5.
+que escreveu o gerador de dados e escondeu 12 problemas nele. Na primeira análise, o Claude só comparou
+o resultado com o gabarito no fim (a minha reanálise ainda está em andamento): 11 problemas apareceram na Fase 4 e o último na Fase 5.
 
 Algumas decisões que foram minhas:
 
@@ -125,7 +125,7 @@ O projeto foi construído em **2 dias**, mas veio depois de meses de estudo e de
 | Nov/2026 | Primeiros projetos de análise no GitHub |
 | 20 a 21/nov | Ideia do CD multitemperatura, escolha do cenário e aprovação do plano |
 | **21 a 22/nov** | **Construção das fases 0 a 11 com o Claude**: eu defini as perguntas, as premissas e as decisões, e a IA escreveu a maior parte do código |
-| A partir de 23/nov | Estudo fase a fase e reinvestigação dos dados sem consultar o gabarito, registrada em [`docs/diario_de_analise.md`](docs/diario_de_analise.md) |
+| A partir de 23/nov | Estudo fase a fase e reinvestigação dos dados, registrada em [`docs/diario_de_analise.md`](docs/diario_de_analise.md) |
 
 A velocidade vem da IA. O que eu trago é saber **que perguntas fazer, o que desconfiar e o que decidir**.
 
@@ -148,6 +148,11 @@ Outras limitações:
   real.
 
 ## Como foi feito
+
+Já reanalisei no [diário](docs/diario_de_analise.md) parte da Fase 4 (fornecedores, falha de janeiro,
+putaway e acuracidade). O resto das fases, inclusive as Fases 0 a 3 (layout, gerador e banco de dados), **ainda não foi
+analisado por mim**: é a primeira versão, feita pelo Claude, e pode ter erros que vou corrigir ao chegar em cada fase. Cada resumo diz o que
+já passou por mim.
 
 | Fase | Pergunta | Método | Detalhes |
 |---|---|---|---|

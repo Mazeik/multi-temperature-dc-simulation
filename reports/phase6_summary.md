@@ -8,6 +8,9 @@
 > scheduling cuts cold-truck yard waits at zero cost; the current reach-truck fleet could keep cold-dock
 > exposure within limits, so the long waits come from how the dock is run.*
 
+> **Ainda não analisado por mim.** Esta é a primeira versão, feita com o Claude em 21 e 22/nov/2026,
+> e pode ter erros que vou corrigir quando chegar a esta fase no [diário](../docs/diario_de_analise.md).
+
 Código: [`src/flowsim.py`](../src/flowsim.py) · notebooks [`06a`](../notebooks/06a_simulation_validation.ipynb)
 (validação e calibração) e [`06b`](../notebooks/06b_simulation_scenarios.ipynb) (cenários) · tabelas em
 [`phase6/`](phase6/). Premissas em `config/parameters.yaml` (`simulation`, `productivity`, `labor_cost`).
