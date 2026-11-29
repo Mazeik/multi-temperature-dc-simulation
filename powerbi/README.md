@@ -238,7 +238,7 @@ DIVIDE (
         pc_monte_carlo[id] = "TOTAL", pc_monte_carlo[visao] = "mercado", pc_monte_carlo[medida] = "regime" ),
     1e6 )
 ```
-Atenção: o p50 do **total** (R$ 7,1 mi) vem da linha TOTAL do Monte Carlo, não da soma dos p50 das
+Atenção: o p50 do **total** (R$ 6,4 mi) vem da linha TOTAL do Monte Carlo, não da soma dos p50 das
 iniciativas. A mediana de uma soma não é igual à soma das medianas; aqui elas ficam próximas, mas a medida
 certa é a da linha TOTAL.
 
@@ -260,5 +260,5 @@ Primeiro mês em que o saldo acumulado (ganho − investimento) fica positivo. *
 paletes por hora de chegada (colunas) e dock-to-stock por hora (linha). Dois eixos com escalas diferentes
 induzem leituras erradas de correlação.
 
-**Conferência v2:** custo total R$ 96,7 mi (dados) e R$ 54,3 mi (mercado); programa p50 R$ 7,1 mi/ano;
-CAPEX R$ 1,7 mi; payback no mês 4; 26 SKUs negativos.
+**Conferência v2:** custo total R$ 96,7 mi (dados) e R$ 54,3 mi (mercado); programa p50 R$ 6,4 mi/ano;
+CAPEX R$ 1,7 mi; payback no mês 5; 26 SKUs negativos.
