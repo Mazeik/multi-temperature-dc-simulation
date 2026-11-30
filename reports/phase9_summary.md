@@ -5,7 +5,7 @@
 > rank the failure modes: pallets exceeding dock time (RPN 648), equipment failure (490), frozen loads
 > accepted above −18 °C (384). Both recalls trace end-to-end with a 100% mass balance and point to the same
 > supplier and SKU. Cycle counting currently counts C items more often than A items; a risk-based ABC
-> program targets ≥98.5% accuracy for ~R$ 120k/yr. Four SOPs turn the findings into standard work.*
+> program raises accuracy (target in docs/metas_e_indicadores.md) for ~R$ 120k/yr. Four SOPs turn the findings into standard work.*
 
 > **Em parte analisado por mim:** a perda de frio (diário, entrada 10), a acuracidade (entrada 12) e a regra
 > de validade (entradas 14 a 16). O Pareto, o FMEA, o recall e o programa de contagem **ainda não foram
@@ -61,7 +61,7 @@ reforçada no recebimento. Além disso, simulado de recall semestral.
 - Natureza dos erros: 2/3 de quantidade, 1/3 de endereço.
 - O esforço atual está invertido: os itens A são contados 1,3 vez por ano e os C, 1,9 vez.
 - **Programa proposto:** A mensal, B trimestral, C semestral, mais contagens por gatilho. São ~300
-  contagens/dia, ~2 pessoas, ~R$ 120 mil/ano a mais. Meta de ≥ 98,5% em 6 meses.
+  contagens/dia, ~2 pessoas, ~R$ 120 mil/ano a mais. Meta de acuracidade: ver [metas](../docs/metas_e_indicadores.md).
 
 ## POPs
 
@@ -80,5 +80,5 @@ reforçada no recebimento. Além disso, simulado de recall semestral.
 | Telemetria de temperatura + preventiva das câmaras | Evento de jan/2026: 1/3 da perda do ano | Manutenção | 60 dias | Sensores com alarme 24h; plano preventivo dos compressores | A orçar |
 | 8D com o Fornecedor 010 | 2 recalls no mesmo SKU A | Qualidade + Compras | Imediato | Auditoria, plano de ação, inspeção reforçada | — |
 | Programa de inventário cíclico ABC | Acuracidade 96%; itens A pouco contados | Inventário | 30 dias | POP-04 | ~R$ 120 mil/ano |
-| Auditoria do putaway no turno 2 | Erro 4 vezes maior | Líder do turno 2 | Até atingir a meta | POP-02 | — |
+| Auditoria do putaway no turno 2 | Erro 4 vezes maior | Líder do turno 2 | Até atingir a meta do POP-02 | POP-02 | — |
 | Simulado de recall semestral | Requisito de auditoria | Qualidade | Semestral | Consulta da 09b | — |

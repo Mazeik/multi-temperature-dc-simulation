@@ -45,7 +45,7 @@ exceções de validade com quem aprovou.
 
 ## Indicadores (diários, por turno)
 
-- % de paletes acima do tempo máximo de doca (meta: < 5%; hoje 27% no resfriado e 63% no congelado);
+- % de paletes acima do tempo máximo de doca (hoje 27% no resfriado e 63% no congelado; meta: ver [metas](../../docs/metas_e_indicadores.md));
 - % de carretas congeladas acima de −18 °C (acompanhar por transportadora);
 - perda por frio (R$ e % do expedido).
 

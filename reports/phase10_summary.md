@@ -94,7 +94,7 @@ valor-base do 10a.
 |---|---|---|
 | 1 · 0–3 meses | I02 agendamento · I03 slotting · I01 kit de doca fria + POP-01 · I06 validade mínima por produto · I05 reabastecimento por mínimo · I08 inventário cíclico | Procedimento e configuração de WMS, CAPEX baixo; o kit é o maior valor nas duas visões |
 | 2 · 3–6 meses | I04 carrinho do e-commerce · I09 ES/PP por SKU | Dependem de TI e de treinamento |
-| 3 · 6–12 meses | I07 +1 doca fria por câmara | Obra de maior risco, só se a espera da carreta fria continuar acima da meta após 3 meses de agendamento |
+| 3 · 6–12 meses | I07 +1 doca fria por câmara | Obra de maior risco, só se a espera da carreta fria continuar acima da meta de espera (ver [metas](../docs/metas_e_indicadores.md)) após 3 meses de agendamento |
 
 Habilitadoras sem valor no total: telemetria e preventiva das câmaras (o evento de jan/2026 custou
 cerca de R$ 20,7 milhões no ano, quase 40% da perda de frio), 8D com o Fornecedor 010 (recalls), FEFO dirigido (devoluções por validade curta), POP-02
@@ -104,19 +104,21 @@ no turno 2, liquidação de descontinuados e calendário de promoções com acei
 
 ## 5. KPIs de acompanhamento
 
-| Iniciativa | KPI | Linha de base | Meta proposta | Frequência | Dono |
-|---|---|---|---|---|---|
-| I01 | % paletes resfriados acima de 30 min na doca | 27% | ≤ 5% | diária | Recebimento |
-| I01 | % paletes congelados acima de 15 min na doca | 63% | ≤ 5% | diária | Recebimento |
-| I01 | Perda por frio (% da receita do frio) | 4,1% | ≤ 1% | mensal | Qualidade |
-| I02/I07 | Espera p90 da carreta resfriada no pátio | 348 min | ≤ 240 min | semanal | Recebimento |
-| I03/I05 | % visitas atendidas na face de picking | 26% | ≥ 85% | semanal | Armazenagem |
-| I04 | Linhas por hora no e-commerce | 35 | ≥ 90 | diária | Operações |
-| I06 | Exceções aceitas na doca sem registro de quem autorizou | sem medição | 0 | diária | Recebimento |
-| I08 | Acuracidade de inventário | 95,8% | ≥ 98,5% | mensal | Inventário |
-| I09 | Fill rate em unidades | 92,4% | ≥ 97% | semanal | PCP |
-| Programa | Custo por pedido B2B | R$ 499 | −10% em 12 meses | mensal | Controladoria |
-| Programa | Custo por unidade e-commerce | R$ 1,87 | −25% em 12 meses | mensal | Controladoria |
+| Iniciativa | KPI | Linha de base | Frequência | Dono |
+|---|---|---|---|---|
+| I01 | % paletes resfriados acima de 30 min na doca | 27% | diária | Recebimento |
+| I01 | % paletes congelados acima de 15 min na doca | 63% | diária | Recebimento |
+| I01 | Perda por frio (% da receita do frio) | 4,1% | mensal | Qualidade |
+| I02/I07 | Espera p90 da carreta resfriada no pátio | 348 min | semanal | Recebimento |
+| I03/I05 | % visitas atendidas na face de picking | 26% | semanal | Armazenagem |
+| I04 | Linhas por hora no e-commerce | 35 | diária | Operações |
+| I06 | Exceções aceitas na doca sem registro de quem autorizou | sem medição | diária | Recebimento |
+| I08 | Acuracidade de inventário | 95,8% | mensal | Inventário |
+| I09 | Fill rate em unidades | 92,4% | semanal | PCP |
+| Programa | Custo por pedido B2B | R$ 499 | mensal | Controladoria |
+| Programa | Custo por unidade e-commerce | R$ 1,87 | mensal | Controladoria |
+
+Metas de cada KPI (e o objetivo final): [`docs/metas_e_indicadores.md`](../docs/metas_e_indicadores.md).
 
 ## 6. Custo de servir por cliente e SKU (margem − custo do CD)
 

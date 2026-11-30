@@ -214,7 +214,7 @@ sens.round(0)
 # - **mínimo** = 1 dia de demanda do SKU (repor ao atingir) · **máximo** = 1 palete (capacidade da face);
 # - SKUs com mais de ~1 palete/dia: reabastecimento **programado** antes do turno de separação
 #   (noite), não sob demanda;
-# - indicador de controle: **% das visitas atendidas pela face** por SKU (meta ≥ 85%).
+# - indicador de controle: **% das visitas atendidas pela face** por SKU (meta: ver [metas](../docs/metas_e_indicadores.md)).
 
 # %% [markdown]
 # ## 6. Plano de transição e retorno

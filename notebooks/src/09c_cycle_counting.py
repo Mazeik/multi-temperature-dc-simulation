@@ -1,6 +1,6 @@
 # %% [markdown]
 # # 09c · Programa de inventário cíclico
-# A acuracidade medida é **96%** por endereço contado (Fase 4), abaixo da meta usual de CD (≥ 98–99%).
+# A acuracidade medida é **96%** por endereço contado (Fase 4), abaixo da meta (ver [metas](../docs/metas_e_indicadores.md)).
 # Perguntas:
 # 1. Onde estão os erros (tipo de endereço, classe ABC, motivo)?
 # 2. A contagem atual cobre o que importa?
@@ -114,7 +114,7 @@ savefig(fig, "09c_programa_contagem", out=PH9)
 #   (1,3×/ano). O programa proposto leva os A a 12×/ano e mantém os C em 2×/ano.
 # - Custo: de ~74 para ~300 contagens por dia, ≈ 2 pessoas dedicadas, ≈ R$ 120 mil/ano a mais. É pequeno
 #   perto do custo de uma ruptura de item A ou de um palete "perdido" no frio.
-# - Meta: **acuracidade ≥ 98,5%** por endereço em 6 meses. Os indicadores de acompanhamento são a
+# - Meta de acuracidade por endereço: ver [metas](../docs/metas_e_indicadores.md). Os indicadores de acompanhamento são a
 #   acuracidade por classe, a natureza do erro (quantidade × endereço) e o turno de origem.
 # - A contagem sozinha só **detecta**. A **prevenção** está nos POPs: leitura obrigatória do endereço no
 #   putaway (POP-02) e conferência por leitura de código na separação (POP-03).
@@ -122,7 +122,7 @@ savefig(fig, "09c_programa_contagem", out=PH9)
 # %%
 register_saving(9, "Programa de inventário cíclico por ABC (custo adicional)", "horas de contagem/ano",
                 round(resumo.loc["atual", "horas_ano"]), round(resumo.loc["proposto", "horas_ano"]),
-                "acuracidade 96% -> meta 98,5%", "custo de hora paga; escala cheia",
+                "acuracidade 96% -> meta em docs/metas_e_indicadores.md", "custo de hora paga; escala cheia",
                 -(resumo.loc["proposto", "custo_ano_R$"] - resumo.loc["atual", "custo_ano_R$"]), 0)
 log(NB, "acuracidade por classe/tipo/zona/natureza; cobertura = contagens/ano ÷ endereços ocupados (~1 por palete); "
         "programa ABC 12/4/2 por ano + gatilhos")

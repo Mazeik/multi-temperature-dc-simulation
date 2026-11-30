@@ -135,7 +135,7 @@
 
   <section class="card">
     <h2>KPIs de acompanhamento</h2>
-    <p class="note">Linha de base medida nos dados do ano-base; metas propostas, a validar com a operação.</p>
+    <p class="note">Linha de base medida nos dados do ano-base. As metas de cada indicador estão em docs/metas_e_indicadores.md.</p>
     <div class="scroll" id="tb-kpi"></div>
   </section>
 
@@ -408,8 +408,8 @@ function render() {
   gantt(document.getElementById("ch-gantt"),
         [...D.iniciativas].sort((a, b) => a.onda.localeCompare(b.onda) || a.inicio - b.inicio), cores);
 
-  table("tb-kpi", ["Iniciativa", "KPI", "Linha de base", "Meta proposta", "Frequência", "Dono"],
-        D.kpis.map((k) => [k.iniciativa, k.kpi, (k.base < 10 && k.kpi.includes("R$") ? f2 : f1)(k.base), k.meta, k.freq, k.dono]), [2]);
+  table("tb-kpi", ["Iniciativa", "KPI", "Linha de base", "Frequência", "Dono"],
+        D.kpis.map((k) => [k.iniciativa, k.kpi, (k.base < 10 && k.kpi.includes("R$") ? f2 : f1)(k.base), k.freq, k.dono]), [2]);
 
   const FX = [{ key: "margem", name: "margem média", color: "--s1" }, { key: "custo", name: "custo de servir médio", color: "--s2" }];
   legend("lg-fx", FX.map((x) => [x.name, css(x.color)]));

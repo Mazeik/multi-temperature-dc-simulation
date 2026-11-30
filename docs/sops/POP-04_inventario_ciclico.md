@@ -5,7 +5,7 @@
 
 | Item | Conteúdo |
 |---|---|
-| Objetivo | Acuracidade por endereço ≥ 98,5% (hoje 96%), com esforço concentrado onde o erro custa mais |
+| Objetivo | Elevar a acuracidade por endereço (hoje 96%; meta: ver [metas](../../docs/metas_e_indicadores.md)), com esforço concentrado onde o erro custa mais |
 | Escopo | Todos os endereços ocupados (face de picking, pulmão e transbordo) |
 | Responsáveis | Contadores dedicados (~2 por dia em escala cheia); Inventário/PCP (aprovação de ajustes) |
 | Origem | Fase 9 (09c): hoje os itens C são contados com mais frequência que os A |

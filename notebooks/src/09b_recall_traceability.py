@@ -85,11 +85,13 @@ dest.groupby(["recall_id", "channel", "region"]).agg(pedidos=("order_id", "nuniq
 
 # %% [markdown]
 # ## 2. Indicadores do simulado de recall e ações
-# | Indicador | Meta usual | Resultado nos dados |
-# |---|---|---|
-# | Balanço de massa | 100% | 100% nos dois recalls |
-# | Tempo para listar clientes atingidos | ≤ 4 h | segundos (consulta por lote no banco da Fase 3) |
-# | Endereços com o lote identificados para bloqueio | 100% | 100% |
+# | Indicador | Resultado nos dados |
+# |---|---|
+# | Balanço de massa | 100% nos dois recalls |
+# | Tempo para listar clientes atingidos | segundos (consulta por lote no banco da Fase 3) |
+# | Endereços com o lote identificados para bloqueio | 100% |
+#
+# Metas do simulado de recall: ver [metas](../docs/metas_e_indicadores.md).
 #
 # **5W2H:**
 # | O quê | Por quê | Quem | Quando | Como |

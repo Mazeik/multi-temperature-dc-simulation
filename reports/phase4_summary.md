@@ -26,7 +26,7 @@ tabelas em [`reports/phase4/`](phase4/); log de transformações em
 | Dock-to-stock | mediana 55 min · p90 138 min | sobe para ~65 min no pico da manhã |
 | Recusa no recebimento | 8,4% | 100% por vida útil, concentrada em 2 fornecedores |
 | Perdas / expedido | frio 1,31% · recall 0,19% · vencimento 0,16% · avaria 0,07% | frio = R$ 8,4 mi a custo (escala 10%) |
-| Acuracidade (contagem cíclica) | 96,0% | meta usual ≥ 98,5% |
+| Acuracidade (contagem cíclica) | 96,0% | meta: ver [metas](../docs/metas_e_indicadores.md) |
 | Ocupação média | seco 77% · resfriado 77% · congelado 81% | picos de 110–115% (transbordo) |
 
 ## O que os dados mostraram (e a ação proposta)

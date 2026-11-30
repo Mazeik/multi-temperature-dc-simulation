@@ -26,6 +26,6 @@
 
 ## Indicadores
 
-- Aderência ao FEFO (% de linhas separadas do lote indicado; meta ≥ 99%);
+- Aderência ao FEFO (% de linhas separadas do lote indicado; meta: ver [metas](../../docs/metas_e_indicadores.md), "Saída do lote que vence primeiro");
 - devoluções por item errado (por mil linhas);
 - linhas/hora por canal.

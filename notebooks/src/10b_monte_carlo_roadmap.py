@@ -180,7 +180,7 @@ mat.assign(**{c: mat[c] / 1e3 for c in ["capex", "regime_p50_mercado", "regime_p
 # |---|---|---|
 # | **1 (0–3 meses)** | I02 agendamento, I06 validade mínima por produto, I08 inventário cíclico, I03 slotting, I01 kit de doca fria + POP-01, I05 reabastecimento por mínimo | baixo CAPEX, procedimento e configuração de WMS; o kit de doca fria entra já porque é o maior valor nas duas visões |
 # | **2 (3–6 meses)** | I04 carrinho do e-commerce, I09 ES/PP por SKU | dependem de TI (onda de e-commerce, parâmetros por SKU) e de treinamento |
-# | **3 (6–12 meses)** | I07 +1 doca fria por câmara | obra de maior risco; só se, após 3 meses de agendamento, a espera de carreta frigorífica continuar acima da meta |
+# | **3 (6–12 meses)** | I07 +1 doca fria por câmara | obra de maior risco; só se, após 3 meses de agendamento, a espera de carreta frigorífica continuar acima da meta de espera (ver [metas](../docs/metas_e_indicadores.md)) |
 #
 # **Habilitadoras sem valor em R$ no total** (entram no plano mesmo assim):
 # - Telemetria de temperatura + preventiva das câmaras (onda 1): o evento de jan/2026 custou R$ ~20,7 mi.
@@ -239,18 +239,18 @@ sete = pd.read_csv(ROOT / "reports" / "phase7" / "07a_produtividade_atual.csv", 
 lph_ecom = sete[sete.channel == "ECOM"].linhas.sum() / sete[sete.channel == "ECOM"].horas.sum()
 
 kpis = pd.DataFrame([
-    ("I01", "% paletes resfriados acima de 30 min na doca", exp["chilled"], "≤ 5%", "diário", "Recebimento"),
-    ("I01", "% paletes congelados acima de 15 min na doca", exp["frozen"], "≤ 5%", "diário", "Recebimento"),
-    ("I01", "Perda por frio (% da receita do frio)", 100 * frio.loc["Total", "frio_dados_mi"] / frio.loc["Total", "receita_mi"], "≤ 1%", "mensal", "Qualidade"),
-    ("I02/I07", "Espera p90 da carreta resfriada no pátio (min)", seis.loc["S0 Base", "pátio p90 resfr. (min)"], "≤ 240", "semanal", "Recebimento"),
-    ("I03/I05", "% visitas atendidas na face de picking", cinco.loc["Atual", "visitas_na_face_%"], "≥ 85%", "semanal", "Armazenagem"),
-    ("I04", "Linhas por hora no e-commerce", lph_ecom, "≥ 90", "diário", "Operações"),
-    ("I06", "Exceções aceitas na doca sem registro de quem autorizou", np.nan, "0", "diário", "Recebimento"),
-    ("I08", "Acuracidade de inventário (%)", acur, "≥ 98,5%", "mensal", "Inventário"),
-    ("I09", "Fill rate em unidades (%)", fill, "≥ 97%", "semanal", "PCP"),
-    ("Programa", "Custo por pedido B2B (R$)", base10a.loc["B2B", ("dados", "por_pedido")], "−10% em 12 meses", "mensal", "Controladoria"),
-    ("Programa", "Custo por unidade e-commerce (R$)", base10a.loc["ECOM", ("dados", "por_unidade")], "−25% em 12 meses", "mensal", "Controladoria"),
-], columns=["iniciativa", "kpi", "linha_de_base", "meta_proposta", "frequencia", "dono"])
+    ("I01", "% paletes resfriados acima de 30 min na doca", exp["chilled"], "diário", "Recebimento"),
+    ("I01", "% paletes congelados acima de 15 min na doca", exp["frozen"], "diário", "Recebimento"),
+    ("I01", "Perda por frio (% da receita do frio)", 100 * frio.loc["Total", "frio_dados_mi"] / frio.loc["Total", "receita_mi"], "mensal", "Qualidade"),
+    ("I02/I07", "Espera p90 da carreta resfriada no pátio (min)", seis.loc["S0 Base", "pátio p90 resfr. (min)"], "semanal", "Recebimento"),
+    ("I03/I05", "% visitas atendidas na face de picking", cinco.loc["Atual", "visitas_na_face_%"], "semanal", "Armazenagem"),
+    ("I04", "Linhas por hora no e-commerce", lph_ecom, "diário", "Operações"),
+    ("I06", "Exceções aceitas na doca sem registro de quem autorizou", np.nan, "diário", "Recebimento"),
+    ("I08", "Acuracidade de inventário (%)", acur, "mensal", "Inventário"),
+    ("I09", "Fill rate em unidades (%)", fill, "semanal", "PCP"),
+    ("Programa", "Custo por pedido B2B (R$)", base10a.loc["B2B", ("dados", "por_pedido")], "mensal", "Controladoria"),
+    ("Programa", "Custo por unidade e-commerce (R$)", base10a.loc["ECOM", ("dados", "por_unidade")], "mensal", "Controladoria"),
+], columns=["iniciativa", "kpi", "linha_de_base", "frequencia", "dono"])
 save(kpis.round(2), "10b_kpis_acompanhamento", out=PH10)
 kpis.round(1)
 

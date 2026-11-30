@@ -19,14 +19,16 @@ Detalhes técnicos nos resumos das fases em [`reports/`](.).
 
 Serviço medido nos 24 meses simulados (nov/2024 a out/2026); custo e perda de frio no ano-base.
 
-| Indicador | Hoje | Referência |
-|---|---|---|
-| OTIF (pedido completo e no prazo) | 52% (B2B 21%) | meta usual ≥ 90% |
-| Fill rate (unidades) | 92,6% | ≥ 97% |
-| Acuracidade de inventário | 96% | ≥ 98,5% |
-| Perda por frio (a custo) | 4,1% da receita do frio | ~1% em operação madura (estimativa) |
-| Pedidos de dezembro na noite prevista | 19% (dez/2025; a simulação dá 17%) | ≥ 90% |
-| Custo do CD | R$ 96,7 mi/ano (3,5% da receita) | R$ 54,3 mi com perda de frio de mercado |
+| Indicador | Hoje |
+|---|---|
+| OTIF (pedido completo e no prazo) | 52% (B2B 21%) |
+| Fill rate (unidades) | 92,6% |
+| Acuracidade de inventário | 96% |
+| Perda por frio (a custo) | 4,1% da receita do frio |
+| Pedidos de dezembro na noite prevista | 19% (dez/2025; a simulação dá 17%) |
+| Custo do CD | R$ 96,7 mi/ano (3,5% da receita); R$ 54,3 mi com perda de frio de mercado |
+
+Metas e referência de mercado: [`docs/metas_e_indicadores.md`](../docs/metas_e_indicadores.md).
 
 ## 2. O que os dados mostram
 
@@ -90,6 +92,6 @@ Serviço medido nos 24 meses simulados (nov/2024 a out/2026); custo e perda de f
 | Equipe não adere aos POPs | Treinamento, auditoria por turno e KPI com dono |
 | Premissas de custo erradas | Calibrar com a contabilidade real; o ranking das ações é mais robusto que os valores |
 
-Painel mensal: 11 KPIs com linha de base, meta e dono ([`phase10_summary.md`](phase10_summary.md) § 5).
+Painel mensal: 11 KPIs com linha de base e dono ([`phase10_summary.md`](phase10_summary.md) § 5); as metas estão em [`docs/metas_e_indicadores.md`](../docs/metas_e_indicadores.md).
 Os principais são o tempo de doca no frio, a perda por frio, o % de visitas atendidas na face, as linhas por
 hora no e-commerce, a acuracidade, o fill rate, o custo por pedido e o custo por unidade.

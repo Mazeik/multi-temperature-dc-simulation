@@ -48,14 +48,16 @@ Service measured over the 24 simulated months (Nov/2024 to Oct/2026); cost and c
 base year (Nov/2025 to Oct/2026). ~1,500 stores (B2B) plus e-commerce, ~6,000 SKUs, 18,144 pallet
 positions and 24 docks.
 
-| Indicator | Today | Usual reference |
-|---|---|---|
-| OTIF (complete and on time) | 52% (stores: 21%) | 90% or more |
-| Fill rate (units) | 92.6% | 97% or more |
-| Inventory accuracy | 96% | 98.5% or more |
-| Cold-chain loss (at cost) | 4.1% of cold revenue | ~1% (estimate) |
-| December orders picked on the planned night | 19% (Dec/2025; the simulation gives 17%) | 90% or more |
-| DC cost | R$ 96.7M/yr | |
+| Indicator | Today |
+|---|---|
+| OTIF (complete and on time) | 52% (stores: 21%) |
+| Fill rate (units) | 92.6% |
+| Inventory accuracy | 96% |
+| Cold-chain loss (at cost) | 4.1% of cold revenue |
+| December orders picked on the planned night | 19% (Dec/2025; the simulation gives 17%) |
+| DC cost | R$ 96.7M/yr |
+
+Targets, market reference and end goal for each indicator (in Portuguese): [`docs/metas_e_indicadores.md`](docs/metas_e_indicadores.md).
 
 ## Other findings from the analysis
 

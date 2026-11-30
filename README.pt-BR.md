@@ -46,14 +46,16 @@ Serviço medido nos 24 meses simulados (nov/2024 a out/2026); custo e perda de f
 (nov/2025 a out/2026). ~1.500 lojas (B2B) e e-commerce, ~6.000 SKUs, 18.144 posições de palete
 e 24 docas.
 
-| Indicador | Hoje | Referência usual |
-|---|---|---|
-| OTIF (pedido completo e no prazo) | 52% (lojas: 21%) | 90% ou mais |
-| Fill rate (unidades) | 92,6% | 97% ou mais |
-| Acuracidade de inventário | 96% | 98,5% ou mais |
-| Perda por frio (a custo) | 4,1% da receita do frio | ~1% (estimativa) |
-| Pedidos de dezembro separados na noite prevista | 19% (dez/2025; a simulação dá 17%) | 90% ou mais |
-| Custo do CD | R$ 96,7 mi/ano | |
+| Indicador | Hoje |
+|---|---|
+| OTIF (pedido completo e no prazo) | 52% (lojas: 21%) |
+| Fill rate (unidades) | 92,6% |
+| Acuracidade de inventário | 96% |
+| Perda por frio (a custo) | 4,1% da receita do frio |
+| Pedidos de dezembro separados na noite prevista | 19% (dez/2025; a simulação dá 17%) |
+| Custo do CD | R$ 96,7 mi/ano |
+
+Metas, referência de mercado e objetivo final de cada indicador: [`docs/metas_e_indicadores.md`](docs/metas_e_indicadores.md).
 
 ## Outros achados da análise
 

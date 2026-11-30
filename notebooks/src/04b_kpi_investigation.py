@@ -320,7 +320,7 @@ cc["pct"] = (100 * cc.n / cc.n.sum()).round(1)
 cc
 
 # %% [markdown]
-# Acuracidade de **96%** por endereço contado (meta usual de CD: ≥ 98–99%). Os erros de contagem
+# Acuracidade de **96%** por endereço contado (meta: ver [metas](../docs/metas_e_indicadores.md)). Os erros de contagem
 # dominam; "encontrado sem registro" e "fora do lugar" conversam com os erros de putaway da seção 7.
 
 # %% [markdown]

@@ -1,0 +1,43 @@
+indicador,recorte,ano 1,ano-base
+Ruptura (% unidades não entregues),geral,7.19,7.583
+Ruptura (% unidades não entregues),zona: chilled,3.956,4.741
+Ruptura (% unidades não entregues),zona: dry,9.241,9.438
+Ruptura (% unidades não entregues),zona: frozen,0.568,1.249
+Ruptura (% unidades não entregues),classe ABC: A,6.768,7.252
+Ruptura (% unidades não entregues),classe ABC: B,7.955,7.889
+Ruptura (% unidades não entregues),classe ABC: C,9.585,10.135
+Ruptura (% unidades não entregues),canal: B2B,7.176,7.57
+Ruptura (% unidades não entregues),canal: ECOM,9.212,9.208
+Linhas com corte (% das linhas),geral,8.031,8.367
+OTIF (% pedidos completos e no prazo),geral,54.687,50.019
+OTIF (% pedidos completos e no prazo),canal: B2B,24.621,18.032
+OTIF (% pedidos completos e no prazo),canal: ECOM,68.734,62.989
+Entrega no prazo (% pedidos),geral,97.983,88.521
+Pedido completo (% pedidos),geral,55.685,55.447
+"Ciclo do pedido (dias, média por linha)",canal: B2B,2.568,2.73
+"Ciclo do pedido (dias, média por linha)",canal: ECOM,3.133,3.385
+"Doca até estoque (horas, mediana)",geral,0.922,0.922
+"Doca até estoque (horas, mediana)",zona: chilled,1.163,1.163
+"Doca até estoque (horas, mediana)",zona: dry,0.825,0.825
+"Doca até estoque (horas, mediana)",zona: frozen,0.973,0.973
+Paletes recusados no recebimento (%),geral,8.817,8.075
+Recebimento no prazo (% pedidos de compra),geral,56.945,57.51
+Acuracidade de inventário (% endereços OK),geral,96.114,95.807
+Endereços contados (quantidade),geral,2213.0,2218.0
+Perda (% das unidades expedidas),vencido,0.216,0.105
+Perda (% das unidades expedidas),falha de frio,0.825,1.778
+Perda (% das unidades expedidas),avaria,0.088,0.053
+Perda (% das unidades expedidas),recall,0.1,0.268
+Perda (% das unidades expedidas),total,1.229,2.204
+Perda (% das unidades expedidas),zona: chilled,1.781,3.792
+Perda (% das unidades expedidas),zona: dry,0.353,0.52
+Perda (% das unidades expedidas),zona: frozen,7.564,11.662
+"Giro de estoque (vezes por ano, a custo)",geral,45.551,53.396
+Cobertura de estoque (dias),geral,8.013,6.836
+"Ocupação média (% das posições, com transbordo)",geral,79.769,76.972
+"Ocupação média (% das posições, com transbordo)",zona: chilled,78.282,76.447
+Dias com transbordo,zona: chilled,94.0,81.0
+"Ocupação média (% das posições, com transbordo)",zona: dry,79.621,73.42
+Dias com transbordo,zona: dry,85.0,52.0
+"Ocupação média (% das posições, com transbordo)",zona: frozen,81.404,81.049
+Dias com transbordo,zona: frozen,72.0,62.0

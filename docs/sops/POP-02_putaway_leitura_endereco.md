@@ -29,7 +29,7 @@
 
 ## Indicadores
 
-Erros de putaway por mil paletes, por turno e por operador (meta: < 2 por mil; hoje cerca de 20 por mil no turno 2, contra 6,5 no turno 1).
+Erros de putaway por mil paletes, por turno e por operador (hoje cerca de 20 por mil no turno 2, contra 6,5 no turno 1; meta: ver [metas](../../docs/metas_e_indicadores.md)).
 
 ## Treinamento
 

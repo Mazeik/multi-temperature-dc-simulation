@@ -50,7 +50,7 @@ Valores em R$ na escala 10% do volume, com premissas de tempo e custo estimadas 
 |---|---|---|---|---|---|
 | Re-slotting em 2 ondas | ~8% do custo de separação + reabastecimento | Coord. armazenagem | 2 fins de semana | `05b_plano_transicao.csv`, maior ganho primeiro | ~38 h de retrátil |
 | Revisão trimestral do slotting por visitas e volume | O giro muda (sazonalidade, promoções, novos itens) | PCP + Armazenagem | Trimestral | Modelo PuLP da 05b | Zero |
-| Reabastecimento por mínimo (1 dia de demanda) | Face vazia manda a separação para o pulmão | Supervisor de reabastecimento | 30 dias | Gatilho no WMS; KPI "% visitas atendidas na face" ≥ 85% | Configuração |
+| Reabastecimento por mínimo (1 dia de demanda) | Face vazia manda a separação para o pulmão | Supervisor de reabastecimento | 30 dias | Gatilho no WMS; KPI "% visitas atendidas na face" (meta em [metas](../docs/metas_e_indicadores.md)) | Configuração |
 | Putaway dirigido no pulmão | Itens de giro alto guardados no fundo e no alto do galpão | TI WMS | 60 dias | Regra de endereço por classe ABC | Configuração (ganho não contabilizado) |
 
 Os ganhos estão em [`savings_register.csv`](savings_register.csv), que alimenta a Fase 10 (redução de custos).

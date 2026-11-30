@@ -71,7 +71,7 @@ def montar_dados():
     capex_total = round(mat.capex.sum() / 1e6, 2)
 
     kpis = ler("phase10/10b_kpis_acompanhamento.csv")
-    kpis = [{"iniciativa": r.iniciativa, "kpi": r.kpi, "base": round(r.linha_de_base, 2), "meta": r.meta_proposta,
+    kpis = [{"iniciativa": r.iniciativa, "kpi": r.kpi, "base": round(r.linha_de_base, 2),
              "freq": r.frequencia, "dono": r.dono} for r in kpis.itertuples()]
 
     # 3. Custo de servir (Fase 10c)

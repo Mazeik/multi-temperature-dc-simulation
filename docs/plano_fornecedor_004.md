@@ -37,7 +37,7 @@ A regra do trabalho foi: **os dados mostram, o analista interpreta e decide**. C
 | **When** (quando) | *Sugestão:* em até 2 semanas, antes do próximo pico de vendas; acompanhamento mensal depois |
 | **Who** (quem) | Analista de logística (conduz), compras (contrato), qualidade/recebimento (regra de aceitação) e o representante comercial do fornecedor |
 | **How** (como) | Passos abaixo |
-| **How much** (quanto) | Custo baixo: tempo das equipes. *Meta sugerida:* reduzir o corte de 22% para ~10% (recuperar cerca de metade do excesso: ~R$ 2,5 mi de lucro em 2 anos no dataset) |
+| **How much** (quanto) | Custo baixo: tempo das equipes. *Meta específica:* reduzir o corte de 22% para ~10% (recuperar cerca de metade do excesso: ~R$ 2,5 mi de lucro em 2 anos no dataset). Ela fica à parte da regra geral de metas ([`metas_e_indicadores.md`](metas_e_indicadores.md), § 6) por causa do impacto financeiro: um único fornecedor, R$ 22,3 mi de margem em 2 anos e até R$ 5,0 mi deixados na mesa |
 
 **Passos da conversa (How)**
 1. **Mostrar o problema com números:** "De cada 100 unidades pedidas dos seus produtos, 22 ficam sem entrega, porque mais da metade das cargas chega velha e nós a recusamos."
