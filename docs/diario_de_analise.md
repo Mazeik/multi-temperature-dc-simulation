@@ -507,3 +507,60 @@ Quatro achados que mudam o desenho da regra:
 - Quando: revisão mensal; decisão de manter, ajustar ou recuar ao fim do trimestre.
 
 **O que os dados não mostram:** o comportamento real dos clientes com validade mais curta e o custo do espaço extra nos picos.
+
+---
+
+## 17. Estoque de segurança ligado ao erro da previsão
+
+**Pergunta:** quanto estoque de reserva cada item precisa para cobrir o erro da previsão e o atraso do fornecedor, e quanto isso custa em dinheiro e em espaço?
+
+**Minha primeira ideia (processos e qualidade):** a proteção deve mudar por grupo. Nos itens A, o ideal é não faltar, mesmo que sobre estoque; nos B e C, aceito alguma falta, porque estoque demais de item C ocupa espaço que os A e B precisam. A reserva dos A cobre o erro da previsão e o atraso do fornecedor; a dos B e C, só o erro da previsão. Como o espaço já é um problema, minha segunda ideia foi comprar quantidades menores com mais frequência, para girar o estoque mais rápido, desde que o custo logístico compense. As compras são geradas pelo sistema e o frete é pago por nós, direta ou indiretamente (no preço do produto).
+
+**Como testei:** refiz o ano de nov/2025 a out/2026 dia a dia, com a venda real de cada dia, o estoque real de partida e os prazos e recusas sorteados entre as compras reais de cada fornecedor no mesmo mês. Só a regra de compra muda; a previsão é a do problema anterior (regressão com nível dos últimos 180 dias, sem dias de promoção, e média móvel de 52 semanas nos itens CZ). A reserva é o erro da previsão no prazo de entrega multiplicado por um fator de proteção: A 99, B 95, C 90 e CZ 85 em cada 100 compras sem faltar (A 99 é minha escolha; B, C e CZ são escolhas do Claude, ainda vão ser analisadas). A regra de hoje, simulada, reproduz o estoque real (548 mil unidades contra 547 mil) e uma falta de 8,2% (real: 7,6%). Scripts: [src/safety_stock_forecast.py](../src/safety_stock_forecast.py) e [src/safety_stock_simulation.py](../src/safety_stock_simulation.py); resultado em [reports/phase4/04g_estoque_seguranca_resumo.csv](../reports/phase4/04g_estoque_seguranca_resumo.csv).
+
+**O que os dados mostram** (dataset 10%, ano de teste; estimativas; 5 repetições por cenário, variação de cerca de 0,3 ponto na falta):
+
+| Cenário | Falta de produto | Capital médio em estoque | Dias acima da capacidade (seco / resfriado / congelado) |
+|---|---|---|---|
+| Regra atual (simulada) | 8,2% | R$ 3,58 milhões | 5 / 0 / 13 |
+| Reserva por grupo | 4,8% | R$ 4,63 milhões | 69 / 131 / 94 |
+| Reserva por grupo, A com 99,5 | 5,2% | R$ 4,86 milhões | 78 / 169 / 115 |
+
+- Fora os fornecedores com recusa crônica (004 e 014), a falta cai de 3,1% para 0,4% nos A, de 5,0% para 1,8% nos B e de 8,3% para 4,1% nos C. Nos atrasados: 007, de 13,8% para 2,1%; 009, de 17,4% para 3,1%.
+- No 004 (29% para 24%) e no 014 (37% para 25%) a falta continua alta: reserva não resolve recusa de carga.
+- O capital sobe 29% (cerca de R$ 1,04 milhão), quase todo nos itens A (+103 paletes; B +4; C +2). Reduzir a reserva do C liberaria quase nada de espaço: quem ocupa é o A.
+- A 99,5 não reduz a falta e ocupa mais espaço: fica 99.
+- O prazo que entra na conta é o prazo médio real do fornecedor. Com o prazo combinado, B e C ficam piores que hoje.
+- Ganho máximo: até R$ 3,6 milhões de margem por ano (supondo que toda falta vira venda perdida). O capital a mais custa cerca de R$ 157 mil por ano (15% ao ano).
+- A estimativa de +2% de capital da primeira análise (resumo da Fase 4) não se sustenta: simulando o ano, o capital sobe 29%. O ponto de pedido também não é "sem relação com o prazo": contando as compras já a caminho, a posição de pedido acompanha o prazo do item (correlação de 0,82; o 0,09 do resumo olhava só o estoque na prateleira). O que falta à regra de hoje é a reserva, não o prazo.
+
+**Compras menores no resfriado (o gargalo de espaço):**
+
+| Quantidade por compra | Ocupação média | Dias acima da capacidade | Compras por ano | Caminhões por ano | Falta no resfriado |
+|---|---|---|---|---|---|
+| Como hoje | 95% | 131 | 9.428 | 1.389 | 1,4% |
+| 75% | 90% | 75 | 12.035 | 1.415 | 1,5% |
+| 50% | 85% | 21 | 17.621 | 1.441 | 1,7% |
+
+- Os fornecedores do resfriado já entregam quase todo dia, com caminhões de 4 a 6 paletes na mediana (a maior carga registrada é 26). Comprar menos de cada vez quase não aumenta os caminhões (+2% a +4%); o que aumenta é o número de compras (+28% a +87%).
+- Custo do frete (estimativa, valor de mercado): R$ 8,72 por km rodado, média nacional de agosto de 2026 (Índice de Frete Rodoviário da Edenred Repom), sem o adicional de carga refrigerada, vezes 300 km de ida e volta (premissa minha, a confirmar) = R$ 2.616 por viagem.
+- Custo de cada compra a mais, gerada pelo sistema (estimativa): não achei referência brasileira. Usei dois pontos: R$ 0 (compra totalmente automática, só o frete conta) e R$ 82 (US$ 14 × R$ 5,87, cotação de 18/nov/2026), o extremo baixo do intervalo de US$ 14 a mais de US$ 54 por pedido de compra publicado pelo APQC. O valor de US$ 55 da mediana do APQC cobre o processo inteiro, inclusive a entrega física, e por isso foi descartado.
+
+| Por ano (dataset 10%) | 75% | 50% |
+|---|---|---|
+| Caminhões a mais | 25 | 51 |
+| Frete a mais | R$ 66 mil | R$ 134 mil |
+| Compras a mais (R$ 0 / R$ 82 cada) | R$ 0 / R$ 214 mil | R$ 0 / R$ 673 mil |
+| Dinheiro parado a menos (15% ao ano) | R$ 11 mil | R$ 25 mil |
+| Margem perdida pela falta um pouco maior | R$ 22 mil | R$ 63 mil |
+| Custo líquido | R$ 77 mil a R$ 291 mil | R$ 172 mil a R$ 846 mil |
+| Dias acima da capacidade evitados | 56 | 110 |
+| Custo por dia evitado | R$ 1,4 mil a R$ 5,2 mil | R$ 1,6 mil a R$ 7,7 mil |
+
+O frete quase não muda, porque os caminhões já chegam vazios. O custo está em quantas compras a mais o sistema e o recebimento absorvem. Reduzir a quantidade só compensa se um dia acima da capacidade no frio custar mais que a última linha da tabela.
+
+**Onde o projeto para:** a escolha entre 100%, 75% e 50% depende do que custa um dia acima da capacidade no resfriado, e o projeto não tem esse número: não há custo de transbordo, de câmara de terceiros ou de perda de validade para o frio. Além disso, o simulador mede a ocupação, mas não trava o estoque pela capacidade, então não mostra o que acontece no recebimento, na guarda e na separação quando o espaço acaba. Sem esses dois dados, qualquer escolha seria palpite. Fica em aberto como pergunta para a empresa: quanto custa, de fato, um dia acima da capacidade no resfriado?
+
+**Fonte do único custo de espaço do projeto (R$ 344 por posição de palete ao ano, seco), usado nas entradas 8 e 13:** é uma premissa do projeto, não um dado da operação nem de mercado. A conta está em [src/scenario_safety_stock_supplier007.py](../src/scenario_safety_stock_supplier007.py) (linha 10): R$ 24 por m² por mês × 16.500 m² × 12 meses ÷ 13.824 posições de palete do seco = R$ 343,75. As 13.824 posições vêm do layout ([docs/layout.md](layout.md)). O aluguel de R$ 24 e a área de 16.500 m² vêm da configuração do projeto (`config/parameters.yaml`), definidos na construção, e ainda não revisei como foram escolhidos; não constam em [docs/assumptions.md](assumptions.md). Como referência de mercado, o aluguel pedido de galpões logísticos de alto padrão no Brasil foi de R$ 30,4 por m² por mês no primeiro semestre de 2026 (JLL) e de R$ 35,10 no terceiro trimestre (Binswanger). Com R$ 35,10 o custo subiria para cerca de R$ 503 por posição ao ano (+46%). Esse valor não entra em nenhuma conta desta entrada; está aqui para explicar por que não há custo equivalente para o frio.
+
+**O que os dados não mostram:** o custo real de uma compra gerada pelo sistema, se o fornecedor aceita pedidos menores, se o frete do fornecedor é cobrado à parte ou já está no preço, e se os 300 km são realistas.

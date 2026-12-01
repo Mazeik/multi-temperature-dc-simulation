@@ -4,12 +4,12 @@
 > 12th, random putaway without slotting, belongs to Phase 5). Main levers: a per-SKU reorder policy
 > (stockouts drive B2B OTIF down to 21%), a per-product minimum shelf life at receiving (the 70% rule,
 > applied to the letter, would raise stock-outs; see diary entries 14–16), promotion communication, dock
-> scheduling and cold-dock discipline. Proposed safety stocks raise service with an estimated +2% inventory value.*
+> scheduling and cold-dock discipline. Safety stocks per group raise service, but the original +2% inventory estimate does not hold: simulating the year day by day, inventory value rises about 29% (diary entry 17).*
 
 > **O que já passou por mim (29/nov/2026):** este resumo é a primeira análise, feita com o Claude em 21/nov.
 > Já reanalisei no [diário](../docs/diario_de_analise.md) os achados 2 e 3 (fornecedores, entradas 2 a 9 e
-> 13 a 16), 6 (putaway, entradas 11 e 12) e 7 (falha de janeiro, entrada 10). Os demais, a previsão de
-> demanda e o estoque de segurança **ainda não foram analisados por mim** e podem ter erros.
+> 13 a 16), 6 (putaway, entradas 11 e 12), 7 (falha de janeiro, entrada 10) e 1 (estoque de segurança, entrada 17). Os
+> demais e a previsão de demanda **ainda não foram analisados por mim** e podem ter erros.
 
 Período: nov/2024 a out/2026 · escala 10% · dados 100% fictícios. Detalhes e código nos notebooks
 [`04a`](../notebooks/04a_data_quality.ipynb) a [`04e`](../notebooks/04e_expiry_fefo_dead_stock.ipynb);
@@ -33,7 +33,7 @@ tabelas em [`reports/phase4/`](phase4/); log de transformações em
 
 | # | Achado | Evidência | Ação |
 |---|---|---|---|
-| 1 | *Ainda não analisado por mim.* PP fixo em dias por zona, sem relação com lead time nem nível de serviço | PP ~3,5 / 6 / 7 dias (resfr./cong./seco); correlação com lead time 0,09; ruptura de 15% quando PP < lead time − 3 d | ES/PP por SKU por classe ABC (98/95/90%) — capital estimado +2% |
+| 1 | PP praticado em dias de venda diferente por zona, mas sem reserva para o erro da previsão e o atraso do fornecedor (revisto no diário, entrada 17; a primeira leitura, "sem relação com o prazo", olhava só o estoque na prateleira) | contando as compras a caminho, a posição de pedido acompanha o prazo do item (correlação 0,82; 0,09 só com o estoque na prateleira); falta de 8,2% na simulação do ano de teste | Reserva por grupo (A 99%, B 95%, C 90%, CZ 85%, escolhas do Claude ainda por analisar) sobre a previsão por item: falta de 4,8%; capital +29% (cerca de +R$ 1,0 milhão, não +2%); resfriado sobe de 76% para 95% de ocupação |
 | 2 | Fornecedores lentos e instáveis: F007, F009, F011 | atraso médio 2,3–6,4 dias; ~80% dos POs atrasados | Scorecard mensal, SLA, ES maior até normalizar |
 | 3 | Regra de 70% de vida útil furada para F004 e F014 | ~90% dos paletes aceitos deles abaixo de 70%; esses lotes geram 72% das unidades vencidas | Validade mínima por produto, com registro de exceções, e reclamação ao fornecedor (revisto no diário, entradas 14 a 16: a trava de 70% aumentaria a falta) |
 | 4 | *Ainda não analisado por mim.* FEFO violado | 19,3% dos SKU-dias (15,6% das unidades) | Separação dirigida por lote no WMS |
