@@ -564,3 +564,51 @@ O frete quase não muda, porque os caminhões já chegam vazios. O custo está e
 **Fonte do único custo de espaço do projeto (R$ 344 por posição de palete ao ano, seco), usado nas entradas 8 e 13:** é uma premissa do projeto, não um dado da operação nem de mercado. A conta está em [src/scenario_safety_stock_supplier007.py](../src/scenario_safety_stock_supplier007.py) (linha 10): R$ 24 por m² por mês × 16.500 m² × 12 meses ÷ 13.824 posições de palete do seco = R$ 343,75. As 13.824 posições vêm do layout ([docs/layout.md](layout.md)). O aluguel de R$ 24 e a área de 16.500 m² vêm da configuração do projeto (`config/parameters.yaml`), definidos na construção, e ainda não revisei como foram escolhidos; não constam em [docs/assumptions.md](assumptions.md). Como referência de mercado, o aluguel pedido de galpões logísticos de alto padrão no Brasil foi de R$ 30,4 por m² por mês no primeiro semestre de 2026 (JLL) e de R$ 35,10 no terceiro trimestre (Binswanger). Com R$ 35,10 o custo subiria para cerca de R$ 503 por posição ao ano (+46%). Esse valor não entra em nenhuma conta desta entrada; está aqui para explicar por que não há custo equivalente para o frio.
 
 **O que os dados não mostram:** o custo real de uma compra gerada pelo sistema, se o fornecedor aceita pedidos menores, se o frete do fornecedor é cobrado à parte ou já está no preço, e se os 300 km são realistas.
+
+---
+
+## 18. Quanto do vencido vem de FEFO violado, e quanto custa furar o FEFO
+
+**Pergunta:** quanto das 81.421 unidades vencidas vem de separar fora da ordem de validade (FEFO, "vence primeiro, sai primeiro") e, indo um passo atrás, quanto custa furar o FEFO no total, não só em um item? A resposta diz se dá para flexibilizar a regra ou se é preciso seguir à risca.
+
+**Minha primeira ideia (processos e qualidade):** olhar o volume de pedidos do item que venceu: se o item é de giro rápido, provavelmente foi falha do FEFO. E antes de decidir qualquer coisa, responder quanto custa furar o FEFO, em dinheiro e somando tudo, porque é isso que diz se dá para flexibilizar. Para a regra de flexibilização, escolhi olhar a validade restante do lote velho: pode-se pular o lote velho se ele ainda tiver pelo menos X dias de validade restante.
+
+**Como testei:** primeiro conferi o que o dado chama de "vencido": o lote é baixado sempre 1 dia depois de perder o prazo mínimo de venda (não depois da data de validade), e nenhuma separação saiu de lote abaixo desse mínimo. Os movimentos fecham com o estoque de cada um dos 62.611 lotes (diferença zero). Depois fiz três medidas: (1) o teto, contando só as unidades de lotes mais novos separados enquanto o lote velho que viria a vencer ainda estava vendável; (2) o contrafactual, refazendo lote a lote os 24 meses com a mesma venda de cada dia, mudando só qual lote sai (o real e as regras usam o mesmo motor, e o real reproduz exatamente as 81.421 unidades e R$ 571.534); (3) a demanda cortada, para ver se unidades que venceram poderiam ter atendido pedidos não atendidos. A regra de tolerância X conta a validade restante do lote velho menos o mínimo de venda do produto. Scripts em [src/fefo_expiry/](../src/fefo_expiry/) (00 a 06); resultados em [reports/phase4/fefo/](../reports/phase4/fefo/).
+
+**O que os dados mostram** (dataset 10%, 24 meses; estimativas; valores a custo do produto):
+
+| Medida | Resultado |
+|---|---|
+| Vencido no período | 81.421 un, 234 lotes, R$ 571.534 (resfriado 65.071 un; seco 16.350; congelado 0) |
+| Vencido dos fornecedores 004 e 014 | 64.367 un (79%) |
+| Teto: unidades que poderiam ter saído se o lote velho fosse pego antes | 931 un (1,1%), R$ 6.734 (1,2%), em 7 dos 234 lotes |
+| Contrafactual com FEFO perfeito | 81.421 un e R$ 571.534: nada muda; 12 lotes mudam, 667 un deixam de vencer e 667 un passam a vencer em outros |
+| Demanda cortada com lote que depois venceu em estoque | 0 un (7,4% do pedido é cortado, 83% disso sem nenhum estoque vendável) |
+
+- Com a venda fixa, o vencido total não depende da ordem de saída: é o que entrou menos o que saiu menos as outras perdas. O FEFO só mudaria o vencido se as unidades poupadas atendessem pedidos hoje cortados, e isso não acontece: nenhum corte do item ocorreu enquanto um lote que depois venceu estava vendável em estoque.
+- **Minha ideia do giro rápido não se confirma.** O terço de itens de giro mais rápido concentra 61.690 das 81.421 unidades vencidas, mas o teto de FEFO nele é de 0,5% (no giro lento, 3,5%). Os itens rápidos vencem porque o lote é enorme, não porque foi separado fora da ordem.
+- **Causa dos lotes vencidos** (estimativa, critério por lote): lote maior que a venda do item na janela de venda, 107 lotes, 68.712 un, R$ 466 mil (84%); lote que cabia, mas sobrepôs outros lotes, 124 lotes, 12.117 un, R$ 101 mil (15%); FEFO violado, 3 lotes, 592 un, R$ 4.227 (0,7%). A causa é compra maior que a venda possível na janela, concentrada em 004 e 014, que chegam com pouca validade (entradas 14 a 16).
+- A primeira análise (resumo da Fase 4) mostrava FEFO violado em 19,3% dos SKU-dias (15,6% das unidades). Isso continua certo como medida de violação, mas quase não vira vencimento.
+
+**Quanto custa furar o FEFO:**
+
+| Custo | Resultado |
+|---|---|
+| Vencimento causado pela violação | perto de zero: teto de R$ 6,7 mil em 24 meses, líquido R$ 0 no contrafactual |
+| Devolução por validade curta (EXPIRING_SOON) | 73.088 un, todas descartadas, R$ 550.719 a custo (R$ 789.411 a preço); a taxa é plana em todas as faixas de validade restante na saída (0,13% a 0,16%) e a validade mediana das linhas devolvidas é igual à das demais: nos dados, não depende do FEFO |
+| Reclamação ou perda de cliente por validade curta | sem dado |
+
+**Quanto custa cumprir o FEFO à risca:** não há dado de tempo, então o custo por ocorrência é **premissa minha** (R$ 5, 10 e 20, em torno de 10 a 20 minutos de operador). Uma ocorrência é um dia em que a separação de um item teve de ir a lote diferente do real. A maior parte das unidades já sai da reserva (77%), então o esforço é buscar outro palete, e não um reabastecimento extra.
+
+| Regra | Ocorrências em 24 meses | Custo a R$ 5 / R$ 10 / R$ 20 | Unidades que mudam de lote | Vencido |
+|---|---|---|---|---|
+| X = 14 dias | 310 | R$ 1,6 mil / 3,1 mil / 6,2 mil | resfriado 0,4%; seco 0 | igual |
+| X = 30 dias | 1.926 | R$ 9,6 mil / 19,3 mil / 38,5 mil | resfriado 2,5%; seco 0,4% | igual |
+| X = 60 dias | 3.903 | R$ 19,5 mil / 39,0 mil / 78,1 mil | resfriado 5,6%; seco 1,2% | igual |
+| FEFO à risca | 47.783 | R$ 239 mil / 478 mil / 956 mil | resfriado 5,6%; seco 14,9%; congelado 19,7% | igual |
+
+O benefício máximo possível é R$ 6.734. Cumprir à risca só compensaria se cada ocorrência custasse menos de R$ 0,14; com X = 30 dias, menos de R$ 3,50.
+
+**O que isso significa:** não precisa seguir o FEFO à risca para proteger o vencido: a ordem de saída não é o que faz o produto vencer. O vencido pede atacar o tamanho da compra e a validade que o fornecedor entrega (entradas 14 a 16). Flexibilizar é barato e seguro nestes dados, mas não há impacto significativo: o vencido é igual em todas as regras testadas. Antes de abrir mão do FEFO na operação real, ainda falta medir o que o cliente faz com produto de validade mais curta.
+
+**O que os dados não mostram:** o custo real de buscar outro palete (tempo, deslocamento, endereço), reclamações e perda de clientes por validade curta, e o que acontece com as perdas por falha de frio quando o lote que sai muda (com FEFO à risca, 3.411 unidades de baixas ligadas a um lote específico não teriam estoque nele; não avaliei o efeito). A classificação de causa e a demanda por item são estimativas.

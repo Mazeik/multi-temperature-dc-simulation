@@ -8,7 +8,7 @@
 
 > **O que já passou por mim (29/nov/2026):** este resumo é a primeira análise, feita com o Claude em 21/nov.
 > Já reanalisei no [diário](../docs/diario_de_analise.md) os achados 2 e 3 (fornecedores, entradas 2 a 9 e
-> 13 a 16), 6 (putaway, entradas 11 e 12), 7 (falha de janeiro, entrada 10) e 1 (estoque de segurança, entrada 17). Os
+> 13 a 16), 6 (putaway, entradas 11 e 12), 7 (falha de janeiro, entrada 10), 1 (estoque de segurança, entrada 17) e 4 (FEFO, entrada 18). Os
 > demais e a previsão de demanda **ainda não foram analisados por mim** e podem ter erros.
 
 Período: nov/2024 a out/2026 · escala 10% · dados 100% fictícios. Detalhes e código nos notebooks
@@ -36,7 +36,7 @@ tabelas em [`reports/phase4/`](phase4/); log de transformações em
 | 1 | PP praticado em dias de venda diferente por zona, mas sem reserva para o erro da previsão e o atraso do fornecedor (revisto no diário, entrada 17; a primeira leitura, "sem relação com o prazo", olhava só o estoque na prateleira) | contando as compras a caminho, a posição de pedido acompanha o prazo do item (correlação 0,82; 0,09 só com o estoque na prateleira); falta de 8,2% na simulação do ano de teste | Reserva por grupo (A 99%, B 95%, C 90%, CZ 85%, escolhas do Claude ainda por analisar) sobre a previsão por item: falta de 4,8%; capital +29% (cerca de +R$ 1,0 milhão, não +2%); resfriado sobe de 76% para 95% de ocupação |
 | 2 | Fornecedores lentos e instáveis: F007, F009, F011 | atraso médio 2,3–6,4 dias; ~80% dos POs atrasados | Scorecard mensal, SLA, ES maior até normalizar |
 | 3 | Regra de 70% de vida útil furada para F004 e F014 | ~90% dos paletes aceitos deles abaixo de 70%; esses lotes geram 72% das unidades vencidas | Validade mínima por produto, com registro de exceções, e reclamação ao fornecedor (revisto no diário, entradas 14 a 16: a trava de 70% aumentaria a falta) |
-| 4 | *Ainda não analisado por mim.* FEFO violado | 19,3% dos SKU-dias (15,6% das unidades) | Separação dirigida por lote no WMS |
+| 4 | FEFO violado (revisto no diário, entrada 18: a violação é real, mas quase não gera vencimento) | 19,3% dos SKU-dias (15,6% das unidades) saem fora da ordem de validade; só 1,1% das unidades vencidas (teto) poderiam ter sido evitadas e, com FEFO perfeito, o vencido não muda | Não impor FEFO à risca por lote (custo de cumprir acima do benefício); o vencido vem de lote maior que a venda do item, em 004 e 014 (entradas 14 a 16) |
 | 5 | *Ainda não analisado por mim.* Estoque parado de descontinuados (seco, validade longa) | ~R$ 100 mil e ~50 paletes levaram ~18 meses para escoar | Liquidação ativa na descontinuação |
 | 6 | Erros de putaway no turno 2 e em um operador | 2,0% contra 0,65% no turno 1; um operador responde por 520 das 791 correções (diário, entrada 12) | Observar o trabalho antes de concluir; checklist por turno e formulário de observações |
 | 7 | Falha da cadeia do frio (cargas de 5 a 20/jan/2026) | 1/3 da perda por frio de 24 meses; exposição na doca dobra, temperatura de caminhão não muda | Registros de temperatura e manutenção da doca; medir a temperatura do produto, não só a do caminhão (diário, entrada 10) |
