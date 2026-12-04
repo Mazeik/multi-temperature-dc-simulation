@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDC Dashboard</title>
+<meta name="description" content="Cost reduction program dashboard for a fictional multi-temperature distribution center (synthetic data).">
+<style>
+  /* Cores por PAPEL (tokens): claro e escuro trocam aqui, o resto do código usa os nomes */
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a;
+    --o1: #184f95; --o2: #3987e5; --o3: #86b6ef;          /* rampa ordinal azul (A, B, C) */
+    --good: #006300; --bad: #d03b3b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+      --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+      --o1: #9ec5f4; --o2: #5598e7; --o3: #256abf;
+      --good: #0ca30c; --bad: #e66767;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+    --o1: #9ec5f4; --o2: #5598e7; --o3: #256abf;
+    --good: #0ca30c; --bad: #e66767;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 8px; }
+  .sub { color: var(--ink-2); max-width: 760px; }
+  .note { color: var(--muted); font-size: 13px; }
+  button.theme { background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+                 border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0; }
+  .tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; }
+  .tile .k { color: var(--ink-2); font-size: 13px; }
+  .tile .v { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .tile .d { color: var(--muted); font-size: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .grid2 .card { margin: 0; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 6px 0; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  svg .lbl { fill: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 600; }
+  td.n, th.n { text-align: right; }
+  .scroll { overflow-x: auto; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+  #tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+         border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+         opacity: 0; transition: opacity .1s; max-width: 280px; z-index: 10; }
+  #tip b { display: block; margin-bottom: 2px; }
+  .hit { fill: transparent; cursor: default; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+  a { color: var(--s1); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sapucaí Distribution Center · Cost reduction program</h1>
+      <p class="sub">Multi-temperature distribution center (dry, chilled, frozen), base year Nov 2025 – Oct 2026, full scale.
+        <b>Fictional company and data</b>; R$ (Brazilian real) values are order-of-magnitude estimates.</p>
+    </div>
+    <button class="theme" id="theme" type="button" aria-label="Switch light/dark theme">Theme</button>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card">
+    <h2>Where the distribution center cost is</h2>
+    <p class="note">Cold chain loss in the data (at cost) is 4.1% of cold revenue, and about 40% of it comes from the January 2026
+      failure (loads from Jan 5 to 20).
+      Without it, chilled is 1.1% and frozen is 5.7%. The "adjusted" view lowers the loss to 1% of
+      cold revenue (an estimated assumption) and is the one that sets priorities. Sales lost to stockouts
+      are outside this cost program.</p>
+    <div class="legend" id="lg-ativ"></div>
+    <div id="ch-ativ"></div>
+    <details><summary>Show table</summary><div class="scroll" id="tb-ativ"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>Cost to serve by channel</h2>
+    <div class="scroll" id="tb-canal"></div>
+  </section>
+
+  <section class="card">
+    <h2>Gain by initiative</h2>
+    <p class="note">Steady-state gain (R$ thousand/year, market view). Bar = p50 of 10,000 Monte Carlo draws;
+      line = p10–p90 range. Negative values are costs (cycle counting, inventory capital).</p>
+    <div id="ch-inic"></div>
+    <details><summary>Show table</summary><div class="scroll" id="tb-inic"></div></details>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Monthly program gain</h2>
+      <p class="note">R$ thousand per month, p50 in the market view, including each ramp-up.</p>
+      <div id="ch-mes"></div>
+    </section>
+    <section class="card">
+      <h2>Cumulative balance (gain − investment)</h2>
+      <p class="note">R$ million. The program pays back when the line crosses zero.</p>
+      <div id="ch-saldo"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Rollout in waves (12 months)</h2>
+    <p class="note">Light bar = ramp-up to full gain; solid bar = full gain.</p>
+    <div class="legend" id="lg-gantt"></div>
+    <div id="ch-gantt"></div>
+  </section>
+
+  <section class="card">
+    <h2>Tracking KPIs</h2>
+    <p class="note">Baseline measured in the base year data. Targets are in docs/metas_e_indicadores.md (in Portuguese).</p>
+    <div class="scroll" id="tb-kpi"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>E-commerce: margin vs. cost per order</h2>
+      <p class="note">Average by order value band (R$). Below R$ 25, margin only breaks even with cost.</p>
+      <div class="legend" id="lg-fx"></div>
+      <div id="ch-fx"></div>
+      <details><summary>Show table</summary><div class="scroll" id="tb-fx"></div></details>
+    </section>
+    <section class="card">
+      <h2>Contribution by zone and ABC class</h2>
+      <p class="note">Margin − cost to serve, R$ million/year, market view. <span id="neg"></span></p>
+      <div class="legend" id="lg-abc"></div>
+      <div id="ch-abc"></div>
+      <details><summary>Show table</summary><div class="scroll" id="tb-abc"></div></details>
+    </section>
+  </div>
+
+  <footer>
+    Portfolio project built with AI assistance (Claude). Code, notebooks and assumptions in the repository
+    <a href="https://github.com/Mazeik/multi-temperature-dc-simulation">multi-temperature-dc-simulation</a>.
+    Generated by <code>python src/build_dashboard.py</code> from <code>reports/</code>.
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = /*__DADOS__*/null;
+const NF = (d) => new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const f0 = NF(0).format, f1 = NF(1).format, f2 = NF(2).format;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const SVGNS = "http://www.w3.org/2000/svg";
+
+// ---------- tema (botão vence a preferência do sistema; lembrado só neste navegador) ----------
+const btn = document.getElementById("theme");
+try { const t = localStorage.getItem("sdc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+btn.onclick = () => {
+  const escuro = matchMedia("(prefers-color-scheme: dark)").matches;
+  const atual = document.documentElement.dataset.theme || (escuro ? "dark" : "light");
+  const novo = atual === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = novo;
+  try { localStorage.setItem("sdc-theme", novo); } catch (e) {}
+  render();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+
+// ---------- dica flutuante (tooltip) ----------
+const tip = document.getElementById("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+function hover(el, html) {
+  el.addEventListener("mousemove", (e) => showTip(e, html));
+  el.addEventListener("mouseleave", hideTip);
+}
+
+// ---------- utilidades SVG ----------
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function svg(host, h) {
+  host.innerHTML = "";
+  const w = hostW(host);
+  return [el("svg", { viewBox: `0 0 ${w} ${h}`, height: h, role: "img" }, host), w];
+}
+// Corta rótulos longos com reticências para caber na largura (o nome completo fica na dica)
+function fit(s, px) { const max = Math.floor(px / 6.6); return max < 2 || s.length <= max ? s : s.slice(0, max - 1) + "…"; }
+// Largura usada nos gráficos: a mesma mínima de svg(); antes do layout o bloco pode medir 0 e cortava todos os rótulos
+function hostW(host) { return Math.max(host.clientWidth, 280); }
+function txt(s, x, y, attrs, parent) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+// Barra com ponta de dados arredondada (4px) e base reta, no sentido do valor
+function bar(parent, x0, x1, y0, y1, horiz, color) {
+  const r = Math.min(4, Math.abs(horiz ? y1 - y0 : x1 - x0) / 2, Math.abs(horiz ? x1 - x0 : y1 - y0));
+  let d;
+  if (horiz) {
+    const s = x1 >= x0 ? 1 : -1, xe = x1 - s * r;
+    d = `M${x0},${y0} H${xe} Q${x1},${y0} ${x1},${y0 + r} V${y1 - r} Q${x1},${y1} ${xe},${y1} H${x0} Z`;
+  } else {
+    const s = y1 <= y0 ? 1 : -1, ye = y1 + s * r;
+    d = `M${x0},${y0} V${ye} Q${x0},${y1} ${x0 + r},${y1} H${x1 - r} Q${x1},${y1} ${x1},${ye} V${y0} Z`;
+  }
+  return el("path", { d, fill: color }, parent);
+}
+function niceTicks(lo, hi, n) {
+  const span = hi - lo || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+  const ticks = [];
+  for (let v = Math.floor(lo / step) * step; v <= hi + 1e-9; v += step) ticks.push(+v.toFixed(10));
+  return ticks;
+}
+function legend(id, items) {
+  document.getElementById(id).innerHTML = items.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+}
+function table(id, head, rows, numCols) {
+  const th = head.map((h, i) => `<th class="${numCols.includes(i) ? "n" : ""}">${h}</th>`).join("");
+  const tr = rows.map((r) => "<tr>" + r.map((c, i) => `<td class="${numCols.includes(i) ? "n" : ""}">${c}</td>`).join("") + "</tr>").join("");
+  document.getElementById(id).innerHTML = `<table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`;
+}
+
+// ---------- barras horizontais agrupadas (com faixa opcional p10–p90) ----------
+function hbars(host, rows, series, opts) {
+  const labelW = Math.min(opts.labelW || 190, hostW(host) * 0.42);
+  const bandH = series.length * 12 + (series.length - 1) * 2 + 12;
+  const top = 8, bottom = 24, h = top + rows.length * bandH + bottom;
+  const [s, w] = svg(host, h);
+  const right = 56, x0 = labelW + 8, x1 = w - right;
+  const vals = rows.flatMap((r) => series.map((se) => r[se.key]).concat(opts.whisker ? [r.p10, r.p90] : []));
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const ticks = niceTicks(lo, hi, 5), tmin = Math.min(ticks[0], lo), tmax = Math.max(ticks[ticks.length - 1], hi);
+  const X = (v) => x0 + (v - tmin) / (tmax - tmin) * (x1 - x0);
+  ticks.forEach((t) => {
+    el("line", { x1: X(t), x2: X(t), y1: top, y2: h - bottom, stroke: css(t === 0 ? "--axis" : "--grid"), "stroke-width": 1 }, s);
+    txt(opts.fmt(t), X(t), h - 6, { "text-anchor": "middle" }, s);
+  });
+  rows.forEach((r, i) => {
+    const yb = top + i * bandH;
+    txt(fit(r.label, labelW), labelW, yb + bandH / 2 + 4, { "text-anchor": "end", class: "lbl" }, s);
+    series.forEach((se, j) => {
+      const y = yb + 6 + j * 14;
+      bar(s, X(0), X(r[se.key]), y, y + 12, true, css(se.color));
+      if (opts.direct && j === series.length - 1 || opts.directAll)
+        txt(opts.fmt(r[se.key]), X(Math.max(0, r[se.key])) + 4, y + 10, {}, s);
+    });
+    if (opts.whisker) {
+      const y = yb + 12;
+      el("line", { x1: X(r.p10), x2: X(r.p90), y1: y, y2: y, stroke: css("--ink"), "stroke-width": 2 }, s);
+      [r.p10, r.p90].forEach((v) => el("line", { x1: X(v), x2: X(v), y1: y - 4, y2: y + 4, stroke: css("--ink"), "stroke-width": 2 }, s));
+    }
+    const hit = el("rect", { x: 0, y: yb, width: w, height: bandH, class: "hit" }, s);
+    hover(hit, opts.tip(r));
+  });
+}
+
+// ---------- colunas verticais agrupadas ----------
+function vbars(host, cats, series, opts) {
+  const h = opts.h || 240, top = 12, bottom = 28, left = 44;
+  const [s, w] = svg(host, h);
+  const vals = cats.flatMap((c) => series.map((se) => c[se.key]));
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const ticks = niceTicks(lo, hi, 4), tmin = Math.min(ticks[0], lo), tmax = Math.max(ticks[ticks.length - 1], hi);
+  const Y = (v) => h - bottom - (v - tmin) / (tmax - tmin) * (h - top - bottom);
+  ticks.forEach((t) => {
+    el("line", { x1: left, x2: w, y1: Y(t), y2: Y(t), stroke: css(t === 0 ? "--axis" : "--grid"), "stroke-width": 1 }, s);
+    txt(opts.fmt(t), left - 6, Y(t) + 4, { "text-anchor": "end" }, s);
+  });
+  const band = (w - left) / cats.length, gap = 2;
+  const bw = Math.min(28, (band * 0.7 - gap * (series.length - 1)) / series.length);
+  cats.forEach((c, i) => {
+    const cx = left + band * (i + 0.5), start = cx - (bw * series.length + gap * (series.length - 1)) / 2;
+    series.forEach((se, j) => {
+      const x = start + j * (bw + gap);
+      bar(s, x, x + bw, Y(0), Y(c[se.key]), false, css(se.color));
+    });
+    if (opts.labelEvery === undefined || i % opts.labelEvery === 0)
+      txt(c.label, cx, h - 8, { "text-anchor": "middle" }, s);
+    const hit = el("rect", { x: cx - band / 2, y: top, width: band, height: h - top - bottom, class: "hit" }, s);
+    hover(hit, opts.tip(c));
+  });
+}
+
+// ---------- linha com mira (crosshair) ----------
+function line(host, pts, opts) {
+  const h = opts.h || 240, top = 12, bottom = 28, left = 44, right = 12;
+  const [s, w] = svg(host, h);
+  const ys = pts.map((p) => p.y), lo = Math.min(0, ...ys), hi = Math.max(0, ...ys);
+  const ticks = niceTicks(lo, hi, 4), tmin = Math.min(ticks[0], lo), tmax = Math.max(ticks[ticks.length - 1], hi);
+  const X = (i) => left + i / (pts.length - 1) * (w - left - right);
+  const Y = (v) => h - bottom - (v - tmin) / (tmax - tmin) * (h - top - bottom);
+  ticks.forEach((t) => {
+    el("line", { x1: left, x2: w - right, y1: Y(t), y2: Y(t), stroke: css(t === 0 ? "--axis" : "--grid"), "stroke-width": 1 }, s);
+    txt(opts.fmt(t), left - 6, Y(t) + 4, { "text-anchor": "end" }, s);
+  });
+  pts.forEach((p, i) => txt(p.label, X(i), h - 8, { "text-anchor": "middle" }, s));
+  el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${X(i)},${Y(p.y)}`).join(" "), fill: "none",
+               stroke: css("--s1"), "stroke-width": 2 }, s);
+  const cross = el("line", { y1: top, y2: h - bottom, stroke: css("--muted"), "stroke-width": 1, opacity: 0 }, s);
+  const dot = el("circle", { r: 5, fill: css("--s1"), stroke: css("--surface"), "stroke-width": 2, opacity: 0 }, s);
+  const hit = el("rect", { x: left, y: top, width: w - left - right, height: h - top - bottom, class: "hit" }, s);
+  hit.addEventListener("mousemove", (e) => {
+    const r = s.getBoundingClientRect(), x = (e.clientX - r.left) * (w / r.width);
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round((x - left) / (w - left - right) * (pts.length - 1))));
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("opacity", 1);
+    dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(pts[i].y)); dot.setAttribute("opacity", 1);
+    showTip(e, opts.tip(pts[i]));
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); hideTip(); });
+}
+
+// ---------- plano em ondas (Gantt) ----------
+function gantt(host, rows, colors) {
+  const labelW = Math.min(250, hostW(host) * 0.45), rowH = 22, top = 4, bottom = 24;
+  const h = top + rows.length * rowH + bottom;
+  const [s, w] = svg(host, h);
+  const x0 = labelW + 8, x1 = w - 8, M = (m) => x0 + (m - 1) / 12 * (x1 - x0);
+  for (let m = 1; m <= 13; m++) {
+    el("line", { x1: M(m), x2: M(m), y1: top, y2: h - bottom, stroke: css("--grid"), "stroke-width": 1 }, s);
+    if (m <= 12) txt(String(m), (M(m) + M(m + 1)) / 2, h - 8, { "text-anchor": "middle" }, s);
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + 5, c = css(colors[r.onda]);
+    txt(fit(`${r.id} ${r.nome}`, labelW), labelW, y + 10, { "text-anchor": "end", class: "lbl" }, s);
+    const ini = M(r.inicio), cheio = M(Math.min(r.inicio + r.rampa - 1, 13)), fim = M(13);
+    el("rect", { x: ini, y, width: Math.max(cheio - ini, 0), height: 12, fill: c, opacity: 0.4 }, s);
+    bar(s, cheio + (cheio > ini ? 2 : 0), fim, y, y + 12, true, c);
+    const hit = el("rect", { x: 0, y: y - 5, width: w, height: rowH, class: "hit" }, s);
+    hover(hit, `<b>${r.id} · ${r.nome}</b>${r.onda}<br>Starts in month ${r.inicio}, full gain after ${r.rampa} month(s)<br>` +
+               `p50: R$ ${f0(r.p50)}K/year · CAPEX R$ ${f0(r.capex)}K · risk: ${r.risco}`);
+  });
+}
+
+// ---------- montagem do painel ----------
+function tiles() {
+  const t = D.totais;
+  const items = [
+    ["DC cost", `R$ ${f1(D.custo.mercado)}M`, `market-adjusted · R$ ${f1(D.custo.dados)}M in the data`],
+    ["Cold chain loss", `R$ ${f1(D.frio.mercado)}M`, `adjusted · R$ ${f1(D.frio.dados)}M in the data`],
+    ["Steady-state gain (p50)", `R$ ${f1(t.mercado_regime.p50)}M`, `per year · p10–p90: ${f1(t.mercado_regime.p10)}–${f1(t.mercado_regime.p90)}`],
+    ["Year 1 gain (p50)", `R$ ${f1(t["mercado_ano 1"].p50)}M`, `in the data: R$ ${f1(t["dados_ano 1"].p50)}M`],
+    ["Investment", `R$ ${f1(D.capex_total)}M`, "total program CAPEX"],
+    ["Payback", `month ${D.payback}`, "cumulative balance turns positive"],
+  ];
+  document.getElementById("tiles").innerHTML = items.map(([k, v, d]) =>
+    `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+}
+
+function render() {
+  hideTip();
+  tiles();
+  const S = [{ key: "dados", name: "as in the data", color: "--s2" }, { key: "mercado", name: "market-adjusted", color: "--s1" }];
+  legend("lg-ativ", S.map((x) => [x.name, css(x.color)]));
+  hbars(document.getElementById("ch-ativ"), D.atividades, S, {
+    labelW: 170, fmt: f1, directAll: true,
+    tip: (r) => `<b>${r.label}</b>In the data: R$ ${f2(r.dados)}M<br>Adjusted: R$ ${f2(r.mercado)}M`,
+  });
+  table("tb-ativ", ["Activity", "In the data (R$ M)", "Adjusted (R$ M)"],
+        D.atividades.map((r) => [r.label, f2(r.dados), f2(r.mercado)]), [1, 2]);
+  table("tb-canal", ["Channel", "Cost (R$ M) data", "adjusted", "Per order (R$) data", "adjusted", "Per unit (R$) data", "adjusted"],
+        D.canais.map((c) => [c.canal, f1(c.custo_dados), f1(c.custo_mercado), f2(c.pedido_dados), f2(c.pedido_mercado),
+                             f2(c.unidade_dados), f2(c.unidade_mercado)]), [1, 2, 3, 4, 5, 6]);
+
+  const ini = D.iniciativas.map((r) => ({ ...r, label: `${r.id} ${r.nome}` }));
+  hbars(document.getElementById("ch-inic"), ini, [{ key: "p50", name: "p50", color: "--s1" }], {
+    labelW: 300, fmt: f0, whisker: true,
+    tip: (r) => `<b>${r.id} · ${r.nome}</b>p50: R$ ${f0(r.p50)}K/year<br>p10–p90: R$ ${f0(r.p10)}–${f0(r.p90)}K<br>` +
+                `In the data: R$ ${f0(r.dados_p50)}K<br>CAPEX: R$ ${f0(r.capex)}K · ${r.onda} · risk: ${r.risco}`,
+  });
+  table("tb-inic", ["ID", "Initiative", "Wave", "p10", "p50", "p90", "In the data (p50)", "CAPEX (R$ K)"],
+        D.iniciativas.map((r) => [r.id, r.nome, r.onda, f0(r.p10), f0(r.p50), f0(r.p90), f0(r.dados_p50), f0(r.capex)]), [3, 4, 5, 6, 7]);
+
+  vbars(document.getElementById("ch-mes"), D.mensal.map((m) => ({ ...m, label: String(m.mes) })),
+        [{ key: "ganho", name: "gain", color: "--s1" }],
+        { fmt: f0, tip: (m) => `<b>Month ${m.mes}</b>Gain: R$ ${f0(m.ganho)}K` + (m.capex ? `<br>Investment: R$ ${f0(m.capex)}K` : "") });
+  line(document.getElementById("ch-saldo"), D.mensal.map((m) => ({ y: m.saldo, label: String(m.mes), m })),
+       { fmt: f1, tip: (p) => `<b>Month ${p.m.mes}</b>Cumulative balance: R$ ${f2(p.y)}M` });
+
+  const ondas = [...new Set(D.iniciativas.map((r) => r.onda))].sort();
+  const cores = Object.fromEntries(ondas.map((o, i) => [o, ["--s1", "--s2", "--s3"][i]]));
+  legend("lg-gantt", ondas.map((o) => [o, css(cores[o])]));
+  gantt(document.getElementById("ch-gantt"),
+        [...D.iniciativas].sort((a, b) => a.onda.localeCompare(b.onda) || a.inicio - b.inicio), cores);
+
+  table("tb-kpi", ["Initiative", "KPI", "Baseline", "Frequency", "Owner"],
+        D.kpis.map((k) => [k.iniciativa, k.kpi, (k.base < 10 && k.kpi.includes("R$") ? f2 : f1)(k.base), k.freq, k.dono]), [2]);
+
+  const FX = [{ key: "margem", name: "average margin", color: "--s1" }, { key: "custo", name: "average cost to serve", color: "--s2" }];
+  legend("lg-fx", FX.map((x) => [x.name, css(x.color)]));
+  vbars(document.getElementById("ch-fx"), D.faixas, FX, {
+    fmt: f0, tip: (c) => `<b>Order R$ ${c.label}</b>Margin: R$ ${f2(c.margem)}<br>Cost to serve: R$ ${f2(c.custo)}<br>` +
+                         `${f1(c.pct)}% of orders · ${f1(c.neg)}% at a loss`,
+  });
+  table("tb-fx", ["Band (R$)", "Avg. margin", "Avg. cost", "% of orders", "% at a loss"],
+        D.faixas.map((c) => [c.label, f2(c.margem), f2(c.custo), f1(c.pct), f1(c.neg)]), [1, 2, 3, 4]);
+
+  const AB = [{ key: "A", name: "class A", color: "--o1" }, { key: "B", name: "class B", color: "--o2" }, { key: "C", name: "class C", color: "--o3" }];
+  legend("lg-abc", AB.map((x) => [x.name, css(x.color)]));
+  vbars(document.getElementById("ch-abc"), D.contrib, AB, {
+    fmt: f0, tip: (c) => `<b>${c.label}</b>A: R$ ${f1(c.A)}M<br>B: R$ ${f1(c.B)}M<br>C: R$ ${f1(c.C)}M`,
+  });
+  table("tb-abc", ["Zone", "A (R$ M)", "B (R$ M)", "C (R$ M)"], D.contrib.map((c) => [c.label, f1(c.A), f1(c.B), f1(c.C)]), [1, 2, 3]);
+  document.getElementById("neg").textContent =
+    `${D.sku_neg} SKUs, all class C, have negative contribution (R$ ${f2(D.sku_neg_mi)}M/year).`;
+}
+
+// Redesenha quando a largura muda, inclusive se a página abriu sem largura (0) e só depois apareceu
+let rt, larg = document.body.clientWidth;
+new ResizeObserver(() => {
+  if (document.body.clientWidth === larg) return;
+  larg = document.body.clientWidth; clearTimeout(rt); rt = setTimeout(render, 150);
+}).observe(document.body);
+render();
+</script>
+</body>
+</html>

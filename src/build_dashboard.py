@@ -95,12 +95,61 @@ def montar_dados():
     }
 
 
+# Tradução dos textos que vêm dos dados, para a versão em inglês (os números não mudam).
+EN = {
+    "Perdas de produto": "Product losses", "Separação": "Picking", "Aluguel": "Rent",
+    "Capital em estoque": "Inventory capital", "Indiretos": "Overhead", "Recebimento": "Receiving",
+    "Energia": "Energy", "Embalagem e expedição": "Packing and shipping", "Estrutura": "Racking",
+    "Reabastecimento": "Replenishment", "Devoluções": "Returns", "Inventário cíclico": "Cycle counting",
+    "Kit de doca fria + POP-01 (8 docas)": "Cold dock kit + SOP-01 (8 docks)",
+    "+1 doca fria em cada câmara (após o agendamento)": "+1 cold dock per chamber (after scheduling)",
+    "Agendamento distribuído de docas": "Spread-out dock scheduling",
+    "Slotting otimizado das faces (PuLP)": "Optimized pick face slotting (PuLP)",
+    "Carrinho multi-volume no e-commerce (lote de 8)": "Multi-order cart for e-commerce (batch of 8)",
+    "Reabastecimento da face por mínimo (gatilho no WMS)": "Min-level pick face replenishment (WMS trigger)",
+    "Validade mínima por produto no recebimento + scorecard F004/F014": "Minimum shelf life per product at receiving + F004/F014 scorecard",
+    "Estoque de segurança e ponto de pedido por SKU": "Safety stock and reorder point per SKU",
+    "Inventário cíclico por ABC (POP-04)": "ABC-based cycle counting (SOP-04)",
+    "Onda 1 (0-3 meses)": "Wave 1 (0-3 months)", "Onda 2 (3-6 meses)": "Wave 2 (3-6 months)",
+    "Onda 3 (6-12 meses)": "Wave 3 (6-12 months)",
+    "baixo": "low", "medio": "medium", "alto": "high",
+    "% paletes resfriados acima de 30 min na doca": "% chilled pallets over 30 min on the dock",
+    "% paletes congelados acima de 15 min na doca": "% frozen pallets over 15 min on the dock",
+    "Perda por frio (% da receita do frio)": "Cold chain loss (% of cold revenue)",
+    "Espera p90 da carreta resfriada no pátio (min)": "p90 chilled truck wait in the yard (min)",
+    "% visitas atendidas na face de picking": "% of visits served at the pick face",
+    "Linhas por hora no e-commerce": "E-commerce lines per hour",
+    "Exceções aceitas na doca sem registro de quem autorizou": "Dock exceptions accepted with no approver recorded",
+    "Acuracidade de inventário (%)": "Inventory accuracy (%)", "Fill rate em unidades (%)": "Unit fill rate (%)",
+    "Custo por pedido B2B (R$)": "Cost per B2B order (R$)",
+    "Custo por unidade e-commerce (R$)": "Cost per e-commerce unit (R$)",
+    "diário": "daily", "semanal": "weekly", "mensal": "monthly",
+    "Qualidade": "Quality", "Armazenagem": "Storage", "Operações": "Operations", "Inventário": "Inventory",
+    "PCP": "Planning", "Programa": "Program", "Controladoria": "Controlling",
+    "Seco": "Dry", "Resfriado": "Chilled", "Congelado": "Frozen",
+}
+
+
+def traduzir(x):
+    """Percorre dicionários e listas trocando os textos pelo inglês; o resto fica igual."""
+    if isinstance(x, dict):
+        return {k: traduzir(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [traduzir(v) for v in x]
+    return EN.get(x, x) if isinstance(x, str) else x
+
+
 def main():
     dados = montar_dados()
     modelo = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8")
     html = modelo.replace("/*__DADOS__*/null", json.dumps(dados, ensure_ascii=False))
     DEST.parent.mkdir(parents=True, exist_ok=True)
     DEST.write_text(html, encoding="utf-8")
+    modelo_en = (ROOT / "src" / "dashboard_template_en.html").read_text(encoding="utf-8")
+    destino_en = DEST.parent / "en" / "index.html"
+    destino_en.parent.mkdir(parents=True, exist_ok=True)
+    destino_en.write_text(modelo_en.replace("/*__DADOS__*/null", json.dumps(traduzir(dados), ensure_ascii=False)),
+                          encoding="utf-8")
     print(f"Painel gerado: {DEST.relative_to(ROOT)} ({len(html) / 1024:,.0f} KB)")
     print(f"Conferência: custo R$ {dados['custo']['dados']} mi (dados) / {dados['custo']['mercado']} mi (mercado); "
           f"programa p50 regime R$ {dados['totais']['mercado_regime']['p50']} mi; CAPEX R$ {dados['capex_total']} mi; "

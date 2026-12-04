@@ -8,10 +8,10 @@ run, so I asked Claude, an AI assistant, to build this case the way an experienc
 The company (*Sapucaí Distribution Center*) and the data are made up. R$ figures are order-of-magnitude
 estimates for comparing decisions, not a budget. Assumptions in [`docs/assumptions.md`](docs/assumptions.md).
 
-For a quick look: [interactive dashboard](https://mazeik.github.io/multi-temperature-dc-simulation/dashboard/)
+For a quick look: [interactive dashboard](https://mazeik.github.io/multi-temperature-dc-simulation/dashboard/en/)
 and [executive report](reports/executive_report.md) (one page, Portuguese with an English summary).
 
-[![Cost reduction program dashboard](docs/img/dashboard.png)](https://mazeik.github.io/multi-temperature-dc-simulation/dashboard/)
+[![Cost reduction program dashboard](docs/img/dashboard_en.png)](https://mazeik.github.io/multi-temperature-dc-simulation/dashboard/en/)
 
 ## What I investigated
 
@@ -170,7 +170,7 @@ summary says what I have already reviewed.
 | 8 Costs & scenarios | What does it cost and where to invest? | Activity-based costing, cost-to-serve, NPV, cold-room racking decision | [summary](reports/phase8_summary.md) |
 | 9 Quality | Where do losses come from? | Pareto, fishbone, FMEA, recall traceability, cycle counting, [SOPs](docs/sops/) | [summary](reports/phase9_summary.md) |
 | 10 Cost program | How much can we really save? | Consolidation without double counting, Monte Carlo, prioritization, roadmap, cost-to-serve by customer and SKU | [summary](reports/phase10_summary.md) |
-| 11 Wrap-up | How do we present it? | Executive report and dashboard | [report](reports/executive_report.md), [dashboard](docs/dashboard/index.html) |
+| 11 Wrap-up | How do we present it? | Executive report and dashboard | [report](reports/executive_report.md), [dashboard](docs/dashboard/en/index.html) |
 
 ## Run it
 
