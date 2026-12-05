@@ -1,3 +1,52 @@
+# Power BI · Shortage panel: where product is missing and why (Dec 2026)
+
+> Built by me in Power BI Desktop, with Claude guiding the steps, explaining the DAX and checking every
+> number against the data. File: `powerbi/sdc_dashboard.pbix`. Theme: `powerbi/sdc_theme.json`.
+
+**Question it answers:** the DC fills 92.6% of ordered units. Where do the missing 7.4% come from, and why?
+
+**Answer:** 84% of the missing units come from 5 of 17 suppliers, and they fail in two separate ways.
+SUP-004 and SUP-014 ship stock with short shelf life (57% and 55% of receipts rejected). SUP-007, SUP-009
+and SUP-011 deliver late (2 to 6 days on average). No supplier has both problems. Without these 5, the
+fill rate would be 98.3%.
+
+### Page 1 · Where the shortage is
+![Page 1](panel_page1_where_the_shortage_is.png)
+
+### Page 2 · Why it's short
+![Page 2](panel_page2_why_its_short.png)
+
+### Model
+Star schema with single-direction 1:* filters. `dim_date` is the date table and links to
+`fact_order_line[order_date]`, `fact_receipt[arrival_date]` and `fact_purchase_order[arrival_date]`.
+Purchase orders link by **arrival** date, because a delay only exists once the truck arrives.
+Suppliers reach the facts through the item (`dim_supplier` → `dim_sku` → facts), which gives one path only.
+
+### Main DAX
+| Measure | Logic |
+|---|---|
+| `Fill Rate %` | units picked ÷ units ordered |
+| `Short Units`, `Short %`, `% of Total Shortage` | ordered − picked; `ALL(dim_supplier)` in the denominator for the share |
+| `Fill Rate excl. Top 5` | `CALCULATE` with `dim_supplier[Main cause] = "Other"` |
+| `Rejection %` | rejected receipts ÷ all receipts, with `COALESCE(..., 0)` so suppliers without rejections show 0% |
+| `Avg Delay (days)` | `AVERAGEX` of arrival − expected over received POs |
+| `% POs Late > 2 Days` | received POs more than 2 days late ÷ received POs |
+| `Lost Margin (ceiling)` | `SUMX` of missing units × (price − cost) via `RELATED` |
+| `Main cause` (calculated column) | rejection > 20% → shelf life; else delay > 2 days → late delivery; else other |
+
+**Check:** Fill Rate 92.6%, Short Units 4,075,623, Rejection 8.4%, Avg Delay 0.9 days, Lost Margin R$ 14.1 M.
+
+### Limits (stated on the panel)
+- The data is fictitious and at 10% scale.
+- Lost margin is an **upper limit**: it assumes every missing unit is a lost sale.
+- The cause is assigned per supplier, not per unit.
+- The 20% and 2-day thresholds were chosen by Claude for this analysis (still to be analysed by me). They
+  work here because the groups are far apart (0% vs over 50% rejection, 0.2 vs over 2 days of delay).
+- The monthly spikes in shelf-life shortage (Mar–Apr 2025, Feb–Mar 2026) come from SUP-004. Its rejection
+  rate is steady; the spikes follow months when accepted volume fell below demand. That is a reading, not
+  a proven cause.
+
+---
 # Power BI · Dashboard v1 (Fase 4) e final (Fase 11)
 
 > *EN summary: star-schema model, relationships, DAX measures (explained) and page layout for the
