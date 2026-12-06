@@ -151,8 +151,8 @@ Outras limitações:
 
 ## Como foi feito
 
-Já reanalisei no [diário](docs/diario_de_analise.md) parte da Fase 4 (fornecedores, falha de janeiro,
-putaway e acuracidade). O resto das fases, inclusive as Fases 0 a 3 (layout, gerador e banco de dados), **ainda não foi
+Já revisei as Fases 0 a 3 (layout, gerador e banco de dados) e reanalisei no [diário](docs/diario_de_analise.md)
+parte da Fase 4 (fornecedores, falha de janeiro, putaway e acuracidade). O resto das fases **ainda não foi
 analisado por mim**: é a primeira versão, feita pelo Claude, e pode ter erros que vou corrigir ao chegar em cada fase. Cada resumo diz o que
 já passou por mim.
 

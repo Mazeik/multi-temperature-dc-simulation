@@ -153,8 +153,8 @@ Other limitations:
 
 ## How it was built
 
-So far I have re-analyzed part of Phase 4 in the [diary](docs/diario_de_analise.md) (suppliers, the January
-failure, putaway and inventory accuracy). The other phases, including Phases 0 to 3 (layout, generator and database), **have not been
+So far I have reviewed Phases 0 to 3 (layout, generator and database) and re-analyzed part of Phase 4 in the
+[diary](docs/diario_de_analise.md) (suppliers, the January failure, putaway and inventory accuracy). The other phases **have not been
 reviewed by me yet**: they are the first version, built by Claude, and may contain errors I will fix as I reach each one. Each
 summary says what I have already reviewed.
 
