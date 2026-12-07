@@ -1,14 +1,19 @@
-"""Fase 4, problema 2 - passo 1: previsão diária de todos os itens (método escolhido no problema 1).
+"""Phase 4, problem 2 - step 1: daily forecast of all items (method chosen in problem 1), WITHOUT look-ahead.
 
-Uso (da raiz do projeto):  python -W ignore src/safety_stock_forecast.py   (~10 s)
-Grava data/forecast_all_items.npz (uso interno do passo 2; data/ não é versionado).
+Usage (from the project root):  python -W ignore src/safety_stock_forecast.py   (~10 s)
+Writes data/forecast_all_items.npz (internal use of step 2; data/ is not versioned).
 
-Para cada dia t (origem) a previsão usa só o que se sabia até a véspera (t-1) e cobre os dias t..t+H-1.
-- Grupos AX, AY, BY, BZ, CY: regressão com nível dos últimos 180 dias sem dias de promoção
-  (efeitos: dia da semana, Natal, pós-Natal, 3 faixas de promoção), re-estimada a cada 7 dias.
-  Promoção "como hoje": só entra se o planejamento já sabia dela no dia da previsão.
-- Grupo CZ: média do mesmo dia da semana nas últimas 52 semanas.
-Só lê data/sdc.db (somente leitura).
+For each day t (origin) the forecast uses only what was known up to the eve (t-1) and covers days t..t+H-1.
+- Groups other than CZ: regression with a level from the last 180 days without promotion days
+  (effects: weekday, Christmas, post-Christmas, 3 promotion bands), re-estimated every 7 days.
+  Promotions "as today": a promotion counts only if planning already knew it on the forecast day,
+  for the forecast AND for training and the level (a day with a promotion nobody communicated is not flagged).
+- Group CZ: mean of the same weekday over the last 52 weeks.
+- ABC/XYZ groups are recomputed every 28 days from the previous 365 days only (fewer days for the first
+  origins, which start on day 200). Groups with fewer than 5 items borrow the fit of their whole ABC class.
+- The file also stores each item's group at every origin (grupo_o) and its group at the start of the
+  test year (grupo, abc), which step 2 uses to report results by class.
+Reads only data/sdc.db (read-only).
 """
 import sys
 from pathlib import Path
@@ -19,7 +24,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dcanalysis import ROOT, log, q  # noqa: E402
 
-TESTE_INI = "2025-11-01"
+TESTE_INI = "2025-11-01"  # (kept name from the original script)
 H = 25            # horizonte máximo de previsão (maior prazo real arredondado + folga)
 ORIG_INI = 200    # primeira origem calculada (~meados de mai/2025): dá ~165 dias de erro antes do teste
 NATAL = lambda d: ((d.month == 12) & (d.day >= 2)) | ((d.month == 1) & (d.day <= 5))   # noqa: E731
@@ -39,15 +44,25 @@ Yfull = ol.pivot_table(index="sku_id", columns="d", values="y", aggfunc="sum", f
           .reindex(index=itens, columns=dias, fill_value=0)
 assert int(Yfull.values.sum()) == int(ol.y.sum())  # conferência com o banco
 
-# ABC (receita pedida no ano de teste, 80/95%) e XYZ (variação da venda diária no ano de teste): igual ao problema 1
-teste = ol[ol.d >= TESTE_INI]
-rec = (teste.y * teste.p).groupby(teste.sku_id).sum().reindex(itens, fill_value=0).sort_values(ascending=False)
-ac = rec.cumsum() / rec.sum()
-abc = pd.Series(np.where(ac.shift(fill_value=0) < 0.80, "A", np.where(ac.shift(fill_value=0) < 0.95, "B", "C")), index=rec.index).reindex(itens)
-yt = Yfull.iloc[:, t0:]
-cv = (yt.std(axis=1) / yt.mean(axis=1)).fillna(9)
-xyz = pd.Series(np.where(cv < 0.5, "X", np.where(cv < 1, "Y", "Z")), index=itens)
-grupo = (abc + xyz).to_numpy()
+Yv = Yfull.to_numpy(dtype=float)
+price = ol.drop_duplicates("sku_id").set_index("sku_id").p.reindex(itens).fillna(0).to_numpy(dtype=float)
+CLASS_WINDOW, RECLASS, MIN_GROUP = 365, 28, 5
+
+
+def classify(t):
+    """ABC (revenue ordered, cuts 80/95%) and XYZ (CV of daily demand) using ONLY days before t."""
+    w = Yv[:, max(0, t - CLASS_WINDOW):t]
+    rev = (w * price[:, None]).sum(axis=1)
+    order = np.argsort(-rev, kind="stable")
+    prev = np.concatenate([[0.0], np.cumsum(rev[order])[:-1]]) / rev.sum()
+    ab = np.empty(len(itens), dtype="<U1")
+    ab[order] = np.where(prev < 0.80, "A", np.where(prev < 0.95, "B", "C"))
+    mean = w.mean(axis=1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        cv = np.where(mean > 0, w.std(axis=1, ddof=1) / mean, 9.0)
+    return np.char.add(ab, np.where(cv < 0.5, "X", np.where(cv < 1, "Y", "Z")))
+
+
 n = len(itens)
 
 Y = np.zeros((n, T + H))
@@ -69,11 +84,14 @@ for r in pr.itertuples():
     sel = disc[i, a:b + 1] < r.discount_pct
     disc[i, a:b + 1] = np.where(sel, r.discount_pct, disc[i, a:b + 1])
     cidx[i, a:b + 1] = np.where(sel, c, cidx[i, a:b + 1])
-Bk = [((disc >= lo) & (disc <= hi)).astype(float) for lo, hi in FAIXAS]
+dayidx = np.arange(T + H)[None, :]
+disc_known = np.where(cidx <= dayidx, disc, 0.0)   # a day counts as promotion only if planning was told by that day
+Bk = [((disc >= lo) & (disc <= hi)).astype(float) for lo, hi in FAIXAS]               # real promotions (future days)
+Bk_train = [((disc_known >= lo) & (disc_known <= hi)).astype(float) for lo, hi in FAIXAS]  # what the planner could flag
 
 # nível: últimos 180 dias sem dias de promoção
 S = np.concatenate([np.zeros((n, 1)), np.cumsum(Y, axis=1)], axis=1)
-base = (disc == 0).astype(float)
+base = (disc_known == 0).astype(float)
 SY = np.concatenate([np.zeros((n, 1)), np.cumsum(Y * base, axis=1)], axis=1)
 SN = np.concatenate([np.zeros((n, 1)), np.cumsum(base, axis=1)], axis=1)
 NIV = np.full((n, T), np.nan)
@@ -84,45 +102,53 @@ for t in range(1, T):
     with np.errstate(divide="ignore", invalid="ignore"):
         NIV[:, t] = np.where(den > 0, num / den, simples)
 
-grupos_reg = [g for g in sorted(set(grupo)) if g != "CZ"]
-gidx = {g: np.where(grupo == g)[0] for g in sorted(set(grupo))}
-
-
-def ajusta(g, t):
-    gi = gidx[g]
-    s = np.arange(WARMUP, t)
-    lvl = NIV[gi][:, s]
+def fit(members, t):
+    s_ = np.arange(WARMUP, t)
+    lvl = NIV[members][:, s_]
     with np.errstate(divide="ignore", invalid="ignore"):
-        ratio = Y[gi][:, s] / lvl
-    X = np.concatenate([np.broadcast_to(Xc[s][None], (len(gi), len(s), Xc.shape[1])),
-                        np.stack([b[gi][:, s] for b in Bk], axis=-1)], axis=-1)
+        ratio = Y[members][:, s_] / lvl
+    X = np.concatenate([np.broadcast_to(Xc[s_][None], (len(members), len(s_), Xc.shape[1])),
+                        np.stack([b[members][:, s_] for b in Bk_train], axis=-1)], axis=-1)
     ok = np.isfinite(ratio) & (lvl > 0)
     beta, *_ = np.linalg.lstsq(X[ok], ratio[ok], rcond=None)
     return beta
 
 
-F = np.zeros((n, T - ORIG_INI, H), dtype=np.float32)
-betas = {}
+n_or = T - ORIG_INI
+F = np.zeros((n, n_or, H), dtype=np.float32)
+grupo_o = np.empty((n, n_or), dtype="<U2")
+betas, lab = {}, None
 for t in range(ORIG_INI, T):
-    if (t - ORIG_INI) % REFIT == 0:
-        for g in grupos_reg:
-            betas[g] = ajusta(g, t)
+    k = t - ORIG_INI
+    if k % RECLASS == 0:
+        lab = classify(t)
+    grupo_o[:, k] = lab
+    gidx = {g: np.where(lab == g)[0] for g in sorted(set(lab))}
+    if k % REFIT == 0 or k % RECLASS == 0:
+        for g, gi in gidx.items():
+            if g != "CZ":
+                betas[g] = fit(gi if len(gi) >= MIN_GROUP else np.where(np.char.startswith(lab, g[0]))[0], t)
     dh = np.arange(t, t + H)
-    for g in grupos_reg:
-        gi, b = gidx[g], betas[g]
+    for g, gi in gidx.items():
+        if g == "CZ":                    # moving average of 52 weeks, same weekday
+            for j in range(H):
+                bse = 7 * int(np.ceil((j + 1) / 7))
+                idx = t + j - (bse + 7 * np.arange(52)); idx = idx[idx >= 0]
+                F[gi, k, j] = Y[gi][:, idx].mean(axis=1)
+            continue
+        b = betas[g]
         mult = Xc[dh] @ b[:Xc.shape[1]]
         prom = np.zeros((len(gi), H))
-        for k in range(len(Bk)):
-            prom += b[Xc.shape[1] + k] * Bk[k][gi][:, dh] * (cidx[gi][:, dh] <= t)   # "como hoje"
-        F[gi, t - ORIG_INI] = NIV[gi, t][:, None] * np.clip(mult[None, :] + prom, 0, None)
-    gi = gidx["CZ"]                       # média móvel 52 semanas, mesmo dia da semana
-    for j in range(H):
-        bse = 7 * int(np.ceil((j + 1) / 7))
-        idx = t + j - (bse + 7 * np.arange(52)); idx = idx[idx >= 0]
-        F[gi, t - ORIG_INI, j] = Y[gi][:, idx].mean(axis=1)
+        for q_ in range(len(Bk)):
+            prom += b[Xc.shape[1] + q_] * Bk[q_][gi][:, dh] * (cidx[gi][:, dh] <= t)   # "as today"
+        F[gi, k] = NIV[gi, t][:, None] * np.clip(mult[None, :] + prom, 0, None)
 F = np.nan_to_num(F)
-np.savez_compressed(ROOT / "data" / "forecast_all_items.npz", F=F, Y=Y[:, :T], grupo=grupo, abc=abc.to_numpy(),
-                    dias=dias.strftime("%Y-%m-%d").to_numpy(), t0=t0, orig_ini=ORIG_INI)
-print("grupos:", pd.Series(grupo).value_counts().sort_index().to_dict(), "| origens:", F.shape[1], "| teste começa no dia", t0)
-log("04g", f"previsão diária de todos os itens (método do problema 1: regressão com nível de 180 dias sem dias de promoção; CZ = média móvel de 52 semanas), "
-         f"promoção como hoje, origens de {dias[ORIG_INI]:%Y-%m-%d} a {dias[-1]:%Y-%m-%d}, regressão re-estimada a cada {REFIT} dias; demanda = quantidade pedida")
+i0 = t0 - ORIG_INI                      # origin index of the first test day
+grupo, abc = grupo_o[:, i0], np.char.array(grupo_o[:, i0]).astype("<U1")
+np.savez_compressed(ROOT / "data" / "forecast_all_items.npz", F=F, Y=Y[:, :T], grupo=grupo, abc=abc,
+                    grupo_o=grupo_o, dias=dias.strftime("%Y-%m-%d").to_numpy(), t0=t0, orig_ini=ORIG_INI)
+print("groups at the start of the test:", pd.Series(grupo).value_counts().sort_index().to_dict(), "| origins:", F.shape[1], "| test starts on day", t0)
+print("items that change group during the test year:", int((grupo_o[:, i0:] != grupo_o[:, [i0]]).any(axis=1).sum()))
+log("04g", f"daily forecast of all items without look-ahead (problem 1 method: regression with a 180-day level without promotion days; CZ = 52-week moving average), "
+         f"promotions as today (also in training and level), ABC/XYZ recomputed every {RECLASS} days from the previous {CLASS_WINDOW} days, "
+         f"origins from {dias[ORIG_INI]:%Y-%m-%d} to {dias[-1]:%Y-%m-%d}, regression re-estimated every {REFIT} days; demand = quantity ordered")

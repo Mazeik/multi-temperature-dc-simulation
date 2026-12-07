@@ -43,6 +43,8 @@ JAN_ERRO = 180
 
 pv = np.load(ROOT / "data" / "forecast_all_items.npz", allow_pickle=True)
 F, Y, grupo, abc = pv["F"], pv["Y"], pv["grupo"].astype(str), pv["abc"].astype(str)
+grupo_o = pv["grupo_o"].astype(str)   # group of each item at each forecast origin (past-only classification)
+# abc / grupo = group at the start of the test year: used only to report results by class
 dias = pd.to_datetime(pv["dias"]); t0, OI = int(pv["t0"]), int(pv["orig_ini"])
 T, n, H = Y.shape[1], Y.shape[0], F.shape[2]
 
@@ -149,12 +151,15 @@ def simula(cen, seed):
     if cen != "hoje":
         h = horizonte(cen)
         Fs, E, fim = erros(h)
-        z = np.where(grupo == "CZ", Z["CZ"], np.array([Z[a] for a in abc]))
+        # protection factor and "A" status of each item on each day come from its group at that origin
+        # (a group that changes during the year changes the protection), not from the test-year class
+        ini = np.char.startswith
+        zmat = np.select([grupo_o == "CZ", ini(grupo_o, "A"), ini(grupo_o, "B")], [Z["CZ"], Z["A"], Z["B"]], default=Z["C"])
         if cen == "a995":
-            z = np.where(np.char.startswith(abc, "A"), Z_A995, z)
-        eh_a = np.char.startswith(abc, "A")
+            zmat = np.where(ini(grupo_o, "A"), Z_A995, zmat)
+        eh_mat = ini(grupo_o, "A")
         if cen == "combustivel":
-            z = np.zeros(n)
+            zmat = np.zeros_like(zmat)
     venda = np.zeros((n, nd)); corte = np.zeros((n, nd)); est = np.zeros((n, nd)); comp = 0
     pal_chega = np.zeros((sup.supplier_id.max() + 1, nd + 80))   # paletes que chegam por fornecedor e dia (caminhões)
     comp_zona = {"dry": 0, "chilled": 0, "frozen": 0}
@@ -173,8 +178,9 @@ def simula(cen, seed):
                 sg = sigma_no_dia(E, fim, t)
             combust = Fs[:, min(o, Fs.shape[1] - 1)]
             d_dia = combust / h
-            sg_tot = np.where(eh_a, np.sqrt(sg ** 2 + (d_dia * np.nan_to_num(lt_dp)) ** 2), sg)
-            pp = combust + z * sg_tot
+            oc = min(o, zmat.shape[1] - 1)
+            sg_tot = np.where(eh_mat[:, oc], np.sqrt(sg ** 2 + (d_dia * np.nan_to_num(lt_dp)) ** 2), sg)
+            pp = combust + zmat[:, oc] * sg_tot
         compra = (estoque + em_aberto <= pp) & ~semcompra & (q_dias * dm > 0)
         for i in np.where(compra)[0]:
             qq = np.ceil(q_dias[i] * dm[i])

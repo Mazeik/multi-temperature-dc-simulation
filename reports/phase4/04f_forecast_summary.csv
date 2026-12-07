@@ -1,0 +1,177 @@
+﻿group;avg_items;method;lead_time_error_%;lead_time_bias_%;one_day_error_%;one_day_bias_%;item_median_error_%;item_p90_error_%
+All items;599,7;1. Naive (same weekday last week);26,73;-0,06;49,95;-0,05;41,76;75,46
+Class A;121,8;1. Naive (same weekday last week);22,74;-0,06;40,14;-0,04;25,44;32,27
+Class B;161,9;1. Naive (same weekday last week);32,2;-0,02;68,06;-0,01;35,5;51,19
+Class C;316,0;1. Naive (same weekday last week);47,17;-0,13;102,73;-0,22;55,07;93,06
+AX;11,8;1. Naive (same weekday last week);18,39;0,05;27,95;-0,01;17,3;18,49
+AY;109,0;1. Naive (same weekday last week);24,71;-0,12;45,76;-0,06;25,79;33,01
+AZ;1,0;1. Naive (same weekday last week);40,44;3,33;93,39;4,95;;
+BY;117,5;1. Naive (same weekday last week);30,64;-0,03;63,61;0,05;32,57;42,75
+BZ;44,3;1. Naive (same weekday last week);43,67;0,02;101,38;-0,49;43,81;56,85
+CY;50,1;1. Naive (same weekday last week);35,93;-0,11;80,08;-0,34;37,21;42,76
+CZ;265,9;1. Naive (same weekday last week);54,06;-0,13;117,37;-0,14;60,63;96,99
+All items;599,7;2. Moving average 4 weeks;23,93;-0,04;42,18;-0,05;32,71;57,88
+Class A;121,8;2. Moving average 4 weeks;21,29;0,11;34,17;0,09;22,72;29,1
+Class B;161,9;2. Moving average 4 weeks;27,57;-0,26;56,49;-0,3;29,46;40,39
+Class C;316,0;2. Moving average 4 weeks;37,3;-0,78;86,67;-0,86;43,62;73,45
+AX;11,8;2. Moving average 4 weeks;18,07;0,68;24,9;0,41;15,62;16,39
+AY;109,0;2. Moving average 4 weeks;22,76;-0,17;38,44;-0,07;23,06;29,37
+AZ;1,0;2. Moving average 4 weeks;34,5;6,08;70,29;6,53;;
+BY;117,5;2. Moving average 4 weeks;26,7;-0,25;52,84;-0,24;27,58;34,0
+BZ;44,3;2. Moving average 4 weeks;33,95;-0,3;83,78;-0,74;34,64;45,6
+CY;50,1;2. Moving average 4 weeks;29,37;-0,9;65,1;-1,09;30,19;35,25
+CZ;265,9;2. Moving average 4 weeks;42,16;-0,71;100,6;-0,71;45,97;77,48
+All items;599,7;2. Moving average 52 weeks;20,94;-1,9;38,56;-1,88;28,68;50,75
+Class A;121,8;2. Moving average 52 weeks;18,63;-1,64;31,13;-1,6;20,47;25,58
+Class B;161,9;2. Moving average 52 weeks;23,91;-2,31;51,51;-2,48;25,85;37,64
+Class C;316,0;2. Moving average 52 weeks;33,32;-3,05;80,62;-3,2;37,41;63,09
+AX;11,8;2. Moving average 52 weeks;15,54;-0,45;22,27;-0,72;14,92;15,84
+AY;109,0;2. Moving average 52 weeks;20,04;-2,16;35,21;-1,98;21,39;26,17
+AZ;1,0;2. Moving average 52 weeks;29,58;-20,9;62,4;-21,1;;
+BY;117,5;2. Moving average 52 weeks;22,66;-2,41;47,78;-2,49;23,68;32,72
+BZ;44,3;2. Moving average 52 weeks;33,07;-1,59;79,44;-2,39;30,85;43,34
+CY;50,1;2. Moving average 52 weeks;25,61;-3,39;59,19;-3,43;25,68;31,52
+CZ;265,9;2. Moving average 52 weeks;38,05;-2,84;94,47;-3,05;39,85;65,47
+All items;599,7;5. Croston SBA (intermittent sales);24,2;-4,41;50,62;-4,47;32,39;52,87
+Class A;121,8;5. Croston SBA (intermittent sales);21,36;-4,97;43,77;-4,92;23,42;28,0
+Class B;161,9;5. Croston SBA (intermittent sales);27,92;-3,85;61,93;-3,92;29,58;39,16
+Class C;316,0;5. Croston SBA (intermittent sales);39,17;-0,99;91,19;-1,33;41,5;64,0
+AX;11,8;5. Croston SBA (intermittent sales);18,71;-4,65;37,31;-4,79;19,53;20,45
+AY;109,0;5. Croston SBA (intermittent sales);22,56;-5,13;46,74;-4,98;23,83;28,16
+AZ;1,0;5. Croston SBA (intermittent sales);33,22;1,11;72,38;1,03;;
+BY;117,5;5. Croston SBA (intermittent sales);26,03;-4,95;57,85;-4,82;27,23;34,8
+BZ;44,3;5. Croston SBA (intermittent sales);41,77;4,25;92,48;2,85;33,87;45,15
+CY;50,1;5. Croston SBA (intermittent sales);29,04;-5,16;68,17;-5,19;29,6;35,55
+CZ;265,9;5. Croston SBA (intermittent sales);45,37;1,57;106,07;1,17;43,43;67,83
+All items;599,7;3. Exp. smoothing + weekday (alpha=0.05);22,48;0,05;38,25;-0,01;32,46;57,3
+Class A;121,8;3. Exp. smoothing + weekday (alpha=0.05);19,74;0,11;30,59;0,04;21,16;26,99
+Class B;161,9;3. Exp. smoothing + weekday (alpha=0.05);26,14;0,17;51,72;0,07;28,52;38,81
+Class C;316,0;3. Exp. smoothing + weekday (alpha=0.05);36,7;-0,72;81,25;-0,81;42,48;73,11
+AX;11,8;3. Exp. smoothing + weekday (alpha=0.05);16,51;0,39;21,76;0,03;14,28;15,8
+AY;109,0;3. Exp. smoothing + weekday (alpha=0.05);21,21;-0,04;34,66;0,04;21,63;27,03
+AZ;1,0;3. Exp. smoothing + weekday (alpha=0.05);33,2;7,13;68,3;7,26;;
+BY;117,5;3. Exp. smoothing + weekday (alpha=0.05);25,11;0,18;48,15;0,13;25,86;33,47
+BZ;44,3;3. Exp. smoothing + weekday (alpha=0.05);33,72;0,03;78,45;-0,35;34,18;46,11
+CY;50,1;3. Exp. smoothing + weekday (alpha=0.05);28,44;-1,03;60,05;-1,04;29,14;33,9
+CZ;265,9;3. Exp. smoothing + weekday (alpha=0.05);41,76;-0,53;94,94;-0,66;44,6;74,68
+All items;599,7;3. Exp. smoothing + weekday (alpha=0.10);23,67;0,1;38,16;0,08;35,48;64,87
+Class A;121,8;3. Exp. smoothing + weekday (alpha=0.10);20,38;0,08;30,21;0,06;21,72;28,39
+Class B;161,9;3. Exp. smoothing + weekday (alpha=0.10);28,18;0,33;52,23;0,31;31,25;41,88
+Class C;316,0;3. Exp. smoothing + weekday (alpha=0.10);40,5;-0,24;82,55;-0,34;47,14;79,59
+AX;11,8;3. Exp. smoothing + weekday (alpha=0.10);16,71;0,04;21,0;-0,19;14,37;16,3
+AY;109,0;3. Exp. smoothing + weekday (alpha=0.10);22,04;0,07;34,45;0,16;22,74;28,45
+AZ;1,0;3. Exp. smoothing + weekday (alpha=0.10);37,58;12,09;73,49;12,5;;
+BY;117,5;3. Exp. smoothing + weekday (alpha=0.10);26,93;0,31;48,54;0,34;27,9;35,63
+BZ;44,3;3. Exp. smoothing + weekday (alpha=0.10);37,36;0,44;79,76;0,14;39,08;49,79
+CY;50,1;3. Exp. smoothing + weekday (alpha=0.10);31,02;-0,51;61,06;-0,56;31,71;36,2
+CZ;265,9;3. Exp. smoothing + weekday (alpha=0.10);46,31;-0,07;96,43;-0,2;49,71;81,45
+All items;599,7;3. Exp. smoothing + weekday (alpha=0.20);25,84;0,1;38,73;0,11;40,51;74,1
+Class A;121,8;3. Exp. smoothing + weekday (alpha=0.20);21,71;0,01;30,34;0,04;24,49;31,83
+Class B;161,9;3. Exp. smoothing + weekday (alpha=0.20);31,62;0,4;53,74;0,44;35,71;47,66
+Class C;316,0;3. Exp. smoothing + weekday (alpha=0.20);46,64;0,06;85,21;-0,08;54,92;89,87
+AX;11,8;3. Exp. smoothing + weekday (alpha=0.20);16,98;-0,22;20,41;-0,32;15,64;16,92
+AY;109,0;3. Exp. smoothing + weekday (alpha=0.20);23,86;0,09;34,91;0,19;24,76;31,87
+AZ;1,0;3. Exp. smoothing + weekday (alpha=0.20);42,63;13,7;80,52;14,77;;
+BY;117,5;3. Exp. smoothing + weekday (alpha=0.20);30,02;0,37;49,86;0,44;31,64;40,13
+BZ;44,3;3. Exp. smoothing + weekday (alpha=0.20);43,47;0,62;82,73;0,4;44,57;55,51
+CY;50,1;3. Exp. smoothing + weekday (alpha=0.20);35,44;-0,13;63,24;-0,25;36,81;40,97
+CZ;265,9;3. Exp. smoothing + weekday (alpha=0.20);53,5;0,18;99,4;0,03;57,69;91,69
+All items;599,7;"4. Regression v1 (level = all history); promotions never communicated";20,54;-5,11;38,01;-4,75;28,61;50,07
+Class A;121,8;"4. Regression v1 (level = all history); promotions never communicated";17,79;-5,38;30,42;-4,9;20,35;24,93
+Class B;161,9;"4. Regression v1 (level = all history); promotions never communicated";23,74;-5,28;50,75;-5,04;25,31;36,84
+Class C;316,0;"4. Regression v1 (level = all history); promotions never communicated";36,12;-2,39;82,39;-2,36;37,27;62,54
+AX;11,8;"4. Regression v1 (level = all history); promotions never communicated";13,52;-2,63;21,26;-2,79;13,42;14,66
+AY;109,0;"4. Regression v1 (level = all history); promotions never communicated";19,74;-6,6;34,64;-5,86;20,68;25,11
+AZ;1,0;"4. Regression v1 (level = all history); promotions never communicated";32,8;-27,14;62,72;-26,26;;
+BY;117,5;"4. Regression v1 (level = all history); promotions never communicated";22,48;-5,79;46,96;-5,44;23,94;32,11
+BZ;44,3;"4. Regression v1 (level = all history); promotions never communicated";33,03;-1,55;79,07;-2,07;30,39;42,31
+CY;50,1;"4. Regression v1 (level = all history); promotions never communicated";25,12;-4,35;58,43;-3,91;25,55;30,49
+CZ;265,9;"4. Regression v1 (level = all history); promotions never communicated";42,86;-1,19;97,87;-1,35;39,58;64,85
+All items;599,7;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";19,46;-2,67;37,57;-2,86;28,3;50,07
+Class A;121,8;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";16,64;-2,6;29,97;-2,84;19,35;24,77
+Class B;161,9;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";22,65;-3,43;50,2;-3,45;24,88;36,84
+Class C;316,0;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";35,59;-1,32;82,23;-1,41;36,62;62,54
+AX;11,8;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";12,49;-0,22;20,68;-1,02;13,42;14,66
+AY;109,0;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";18,54;-3,66;34,26;-3,67;19,85;24,77
+AZ;1,0;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";26,84;-20,57;62,32;-19,71;;
+BY;117,5;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";21,29;-3,75;46,35;-3,69;23,01;32,11
+BZ;44,3;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";32,69;-1,11;79,05;-1,65;29,4;42,31
+CY;50,1;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";24,12;-2,86;58,06;-2,65;25,02;29,05
+CZ;265,9;"4. Regression v1 (level = all history); promotions as today (14 days notice, only part communicated)";42,61;-0,38;97,84;-0,61;39,58;64,85
+All items;599,7;"4. Regression v1 (level = all history); all promotions known (1-month notice)";18,31;-1,47;36,57;-2,25;27,71;50,18
+Class A;121,8;"4. Regression v1 (level = all history); all promotions known (1-month notice)";15,34;-0,96;28,85;-2,02;17,69;24,43
+Class B;161,9;"4. Regression v1 (level = all history); all promotions known (1-month notice)";21,85;-3,34;49,43;-3,51;24,35;37,08
+Class C;316,0;"4. Regression v1 (level = all history); all promotions known (1-month notice)";34,98;-0,96;81,82;-1,2;36,81;61,35
+AX;11,8;"4. Regression v1 (level = all history); all promotions known (1-month notice)";10,97;1,61;19,59;0,11;13,6;14,97
+AY;109,0;"4. Regression v1 (level = all history); all promotions known (1-month notice)";17,33;-2,12;33,12;-2,99;18,16;24,74
+AZ;1,0;"4. Regression v1 (level = all history); all promotions known (1-month notice)";28,24;-22,01;63,35;-19,64;;
+BY;117,5;"4. Regression v1 (level = all history); all promotions known (1-month notice)";20,45;-3,63;45,55;-3,73;22,68;31,97
+BZ;44,3;"4. Regression v1 (level = all history); all promotions known (1-month notice)";32,12;-1,2;78,53;-1,86;28,83;42,02
+CY;50,1;"4. Regression v1 (level = all history); all promotions known (1-month notice)";23,19;-2,39;57,51;-2,46;24,34;28,95
+CZ;265,9;"4. Regression v1 (level = all history); all promotions known (1-month notice)";42,2;-0,08;97,53;-0,38;39,19;64,6
+All items;599,7;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";21,12;-0,2;38,51;0,29;30,3;53,03
+Class A;121,8;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";18,72;-0,66;31,09;0,01;20,62;25,64
+Class B;161,9;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";24,24;0,15;51,33;0,38;26,93;37,73
+Class C;316,0;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";33,87;2,94;80,8;3,0;39,66;66,32
+AX;11,8;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";14,46;-0,89;21,87;-0,48;13,95;15,2
+AY;109,0;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";20,67;-0,55;35,34;0,24;21,24;25,66
+AZ;1,0;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";26,29;-3,45;61,66;-2,87;;
+BY;117,5;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";23,3;-0,19;47,82;0,12;24,4;32,76
+BZ;44,3;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";31,16;2,66;77,6;2,33;32,11;44,57
+CY;50,1;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";26,53;0,75;59,39;0,92;27,95;32,08
+CZ;265,9;"4. Regression v90s (level = last 90 days, without promotion days); promotions never communicated";38,37;4,28;94,64;4,34;42,5;69,95
+All items;599,7;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";20,41;2,62;38,21;2,44;29,54;53,03
+Class A;121,8;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";18,04;2,57;30,81;2,37;20,07;25,01
+Class B;161,9;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";23,37;2,24;50,9;2,16;26,17;37,73
+Class C;316,0;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";33,37;4,01;80,66;3,93;39,51;66,32
+AX;11,8;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";14,14;2,55;21,53;1,97;13,95;15,2
+AY;109,0;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";19,83;2,58;35,09;2,55;20,56;25,18
+AZ;1,0;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";21,63;5,33;62,86;5,92;;
+BY;117,5;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";22,34;2,12;47,34;2,08;23,99;32,63
+BZ;44,3;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";30,97;3,15;77,6;2,78;31,12;44,57
+CY;50,1;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";25,53;2,22;59,02;2,15;27,12;31,98
+CZ;265,9;"4. Regression v90s (level = last 90 days, without promotion days); promotions as today (14 days notice, only part communicated)";38,18;5,11;94,63;5,08;42,34;69,95
+All items;599,7;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";18,06;2,97;36,65;2,8;28,78;52,59
+Class A;121,8;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";15,19;2,83;28,99;2,65;17,98;23,79
+Class B;161,9;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";22,03;2,97;49,93;2,86;25,49;36,81
+Class C;316,0;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";32,6;4,24;80,26;4,16;39,73;66,11
+AX;11,8;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";10,51;1,76;19,46;1,56;13,92;14,61
+AY;109,0;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";17,34;3,32;33,38;3,16;18,5;23,91
+AZ;1,0;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";22,06;1,19;64,02;3,97;;
+BY;117,5;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";20,85;2,81;46,26;2,75;22,94;32,32
+BZ;44,3;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";30,72;4,2;77,39;3,66;30,8;44,3
+CY;50,1;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";24,61;2,71;58,55;2,6;26,4;31,27
+CZ;265,9;"4. Regression v90s (level = last 90 days, without promotion days); all promotions known (1-month notice)";37,5;5,18;94,29;5,16;42,15;69,96
+All items;599,7;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";21,03;-2,06;38,42;-1,43;29,4;51,67
+Class A;121,8;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";18,77;-2,21;31,12;-1,42;21,47;25,95
+Class B;161,9;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";23,96;-2,16;51,05;-1,82;25,95;38,08
+Class C;316,0;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";33,09;-0,56;79,98;-0,42;37,35;65,12
+AX;11,8;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";14,49;-1,81;21,7;-1,34;13,67;15,02
+AY;109,0;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";20,73;-2,38;35,48;-1,45;21,93;26,66
+AZ;1,0;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";26,65;-10,06;61,47;-9,1;;
+BY;117,5;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";23,05;-2,47;47,53;-2,03;24,22;33,42
+BZ;44,3;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";30,71;0,07;77,42;-0,22;31,32;43,44
+CY;50,1;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";26,15;-1,02;59,05;-0,88;26,4;31,93
+CZ;265,9;"4. Regression v180s (level = last 180 days, without promotion days); promotions never communicated";37,34;-0,27;93,51;-0,13;41,25;67,5
+All items;599,7;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";20,06;0,65;38,02;0,65;29,03;51,67
+Class A;121,8;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";17,76;0,91;30,73;0,87;20,23;25,39
+Class B;161,9;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";22,93;-0,15;50,53;-0,09;25,63;38,08
+Class C;316,0;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";32,56;0,48;79,82;0,5;37,2;65,12
+AX;11,8;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";13,77;1,28;21,29;0,89;13,67;15,02
+AY;109,0;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";19,6;0,74;35,09;0,86;20,65;25,64
+AZ;1,0;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";21,14;-2,34;61,84;-1,36;;
+BY;117,5;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";21,91;-0,24;46,94;-0,14;23,31;33,42
+BZ;44,3;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";30,46;0,58;77,43;0,25;30,76;43,44
+CY;50,1;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";25,18;0,42;58,69;0,35;25,99;30,91
+CZ;265,9;"4. Regression v180s (level = last 180 days, without promotion days); promotions as today (14 days notice, only part communicated)";37,07;0,52;93,48;0,59;40,93;67,5
+All items;599,7;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";17,8;0,95;36,5;0,93;28,31;50,6
+Class A;121,8;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";15,03;1,16;28,94;1,08;17,76;25,3
+Class B;161,9;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";21,65;0,42;49,61;0,45;24,71;38,21
+Class C;316,0;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";31,83;0,57;79,42;0,6;36,89;64,94
+AX;11,8;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";10,36;0,47;19,36;0,29;13,62;14,24
+AY;109,0;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";17,17;1,49;33,36;1,46;18,19;25,73
+AZ;1,0;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";22,18;-5,24;62,64;-2,45;;
+BY;117,5;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";20,52;0,33;45,95;0,42;22,48;33,44
+BZ;44,3;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";29,93;1,09;77,04;0,65;29,62;43,18
+CY;50,1;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";24,01;0,53;58,07;0,48;24,75;30,04
+CZ;265,9;"4. Regression v180s (level = last 180 days, without promotion days); all promotions known (1-month notice)";36,63;0,59;93,21;0,68;41,02;67,37

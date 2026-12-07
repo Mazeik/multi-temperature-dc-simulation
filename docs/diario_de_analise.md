@@ -8,7 +8,7 @@ Cada entrada separa o que foi palpite, o que foi evidência e o que ainda é hip
 
 ## 1. OTIF de dezembro/2025 caiu pelo prazo, não pela quantidade
 
-**Minha primeira ideia (experiência em processos e qualidade):** falta de pessoal para a demanda. É o que costuma acontecer num pico.
+**Minha primeira ideia:** falta de pessoal para a demanda. É o que costuma acontecer num pico.
 
 **O que os dados mostram**
 - O OTIF de dez/2025 foi 24,6%, e o `on_time` caiu para 40% (nos outros meses fica em ~98%). Quase todo o atraso está na espera antes da separação: o tempo entre o pedido entrar e ser liberado subiu de ~0,3 para ~1,7 dia. O trecho "liberado → expedido" ficou fixo em 1 dia.
@@ -51,7 +51,7 @@ Cada entrada separa o que foi palpite, o que foi evidência e o que ainda é hip
 
 ## 3. A recusa de 57% do Fornecedor 004: o problema pode estar no critério
 
-**Minha primeira ideia (processos e qualidade):** investigar o critério de aceitação. Será que 70% de vida útil restante faz sentido para todos os produtos? Qual é o giro desses SKUs? E por que o fornecedor foi escolhido e mantido com tanta recusa? Deve haver um motivo.
+**Minha primeira ideia:** investigar o critério de aceitação. Será que 70% de vida útil restante faz sentido para todos os produtos? Qual é o giro desses SKUs? E por que o fornecedor foi escolhido e mantido com tanta recusa? Deve haver um motivo.
 
 **O que os dados mostram**
 - A regra de 70% não é aplicada de forma uniforme. Em todos os outros fornecedores do seco, nenhum palete com vida restante ≤ 70% foi aceito. No 004, 5.290 paletes foram aceitos nessa faixa (41% dos que chegaram com ≤ 70%), e essa proporção é parecida em qualquer doca, dia da semana, ano e faixa de vida restante (de 40% a 70%). Nada nos dados explica *quais* passaram.
@@ -69,7 +69,7 @@ Cada entrada separa o que foi palpite, o que foi evidência e o que ainda é hip
 
 ## 4. Por que o Fornecedor 004 entrega com ~58% de vida útil restante
 
-**Minha primeira ideia (processos e qualidade):** se o critério de 70% pode estar errado (entrada 3), falta entender por que o produto chega "velho". Na minha experiência, mandar lote velho costuma ser limpeza de estoque parado do fornecedor. Falta de controle de FIFO seria esporádica; sendo constante, parece deliberado. Se for acordo de preço, o que decide é o histórico com o cliente: sem muitas reclamações, faz sentido financeiramente; com muitas, o ganho de um lado piora o outro.
+**Minha primeira ideia:** se o critério de 70% pode estar errado (entrada 3), falta entender por que o produto chega "velho". Na minha experiência, mandar lote velho costuma ser limpeza de estoque parado do fornecedor. Falta de controle de FIFO seria esporádica; sendo constante, parece deliberado. Se for acordo de preço, o que decide é o histórico com o cliente: sem muitas reclamações, faz sentido financeiramente; com muitas, o ganho de um lado piora o outro.
 
 **O que os dados mostram**
 - Não é transporte nem prazo. O prazo nominal do 004 (6 dias) é menor que o dos demais do seco (média de 8,3 dias), e ele é o mais pontual (atraso médio de 0,14 dia contra 1,31).
@@ -88,7 +88,7 @@ Cada entrada separa o que foi palpite, o que foi evidência e o que ainda é hip
 
 ## 5. Compensa manter o Fornecedor 004? O trade-off em R$
 
-**Minha primeira ideia (processos e qualidade):** se a gestão mantém o fornecedor mesmo com tanta recusa, o trade-off deveria compensar. Mas pode não compensar, e a gestão só não ter visto isso ainda.
+**Minha primeira ideia:** se a gestão mantém o fornecedor mesmo com tanta recusa, o trade-off deveria compensar. Mas pode não compensar, e a gestão só não ter visto isso ainda.
 
 **Premissas (são estimativas):** valores do dataset em escala 10% (multiplicar por ~10 para a escala completa, de forma linear); período de 24 meses (nov/2024 a out/2026); o "corte em excesso" é a diferença entre o corte do 004 (22,3%) e o dos demais do seco (5,3%, que já inclui o Fornecedor 007, também alto), e é tratado como venda perdida (limite superior), pois parte dos clientes pode comprar depois ou aceitar substituto; margem = preço − custo unitário cadastrado.
 
@@ -122,7 +122,7 @@ Plano de ação completo e roteiro da conversa com o fornecedor: [docs/plano_for
 
 ## 6. Como reduzir a falta de produto no seco sem aumentar o vencimento
 
-**Minha primeira ideia (processos e qualidade):** aceitar lote mais velho só faz sentido se o produto girar rápido, e não só no CD: preciso saber com o comercial e com o cliente quanto tempo o produto fica na prateleira dele. Senão eu só "jogo a bomba para frente": o produto vence na casa do cliente e vira devolução. Se o giro também for rápido no cliente, eu proporia reduzir o critério dos 70% para esses produtos.
+**Minha primeira ideia:** aceitar lote mais velho só faz sentido se o produto girar rápido, e não só no CD: preciso saber com o comercial e com o cliente quanto tempo o produto fica na prateleira dele. Senão eu só "jogo a bomba para frente": o produto vence na casa do cliente e vira devolução. Se o giro também for rápido no cliente, eu proporia reduzir o critério dos 70% para esses produtos.
 
 **Como melhorei a ideia:** destrinchar o fornecedor por item. Quais são os mais velhos? Qual o impacto de cada um (curva ABC)? Dá para trocar os piores itens por outros fornecedores e manter os melhores?
 
@@ -157,7 +157,7 @@ Plano de ação completo e roteiro da conversa com o fornecedor: [docs/plano_for
 
 **Pergunta:** no corte de 24 a 26/dez no seco, o estoque estava em outro lugar e não foi encontrado, ou faltou de verdade?
 
-**Minha primeira ideia (processos e qualidade):** me parecia estranho que um armazém cometesse um erro tão básico, então eu primeiro verificaria se o estoque não estava em outro local. Depois investigaria se o lote que chegou foi uma avaria ou algo comum, e por que chegou um lote "velho" tão perto de uma data de pico. Eu proporia uma exceção à regra em datas de pico para esses itens: eles são consumidos quase de imediato (entre o Natal e a virada do ano), então não há necessidade de seguir a regra exatamente como descrita. Eu me reuniria com o setor que administra o que é aceito e recusado (provavelmente a qualidade) para montar um regime de exceção.
+**Minha primeira ideia:** me parecia estranho que um armazém cometesse um erro tão básico, então eu primeiro verificaria se o estoque não estava em outro local. Depois investigaria se o lote que chegou foi uma avaria ou algo comum, e por que chegou um lote "velho" tão perto de uma data de pico. Eu proporia uma exceção à regra em datas de pico para esses itens: eles são consumidos quase de imediato (entre o Natal e a virada do ano), então não há necessidade de seguir a regra exatamente como descrita. Eu me reuniria com o setor que administra o que é aceito e recusado (provavelmente a qualidade) para montar um regime de exceção.
 
 **O que os dados mostram** (SKU000447, maior item do 004, margem de R$ 10,2 mi; dataset 10%)
 - O estoque do 004 caiu 75% antes do Natal (118 mil unidades em 10/dez para 29 mil em 28/dez), enquanto os demais do seco ficaram estáveis. Em 24/dez, 19 dos 48 itens do 004 estavam sem estoque (40%), contra 11% nos demais do seco. O corte seguiu o estoque: 64,5% nos itens zerados, 51,4% nos com até 500 unidades, 0% nos com 500 a 5.000.
@@ -181,7 +181,7 @@ Plano de ação completo e roteiro da conversa com o fornecedor: [docs/plano_for
 
 **Pergunta:** o 007 também teve corte alto em 24 a 26/dez (38,4%). Qual é a causa e vale aumentar o estoque de segurança?
 
-**Minha primeira ideia (processos e qualidade):** eu faria um estudo do cenário de aumento do estoque de segurança, olhando (1) o custo com o fornecedor, (2) o aumento do custo de estocagem e se há espaço para estocar, e (3) o giro do item: armazenar mais deixaria produto parado e geraria vencimento? Depois compararia: o custo de aumentar o estoque de segurança, com esses detalhes, é maior ou menor que o custo do corte?
+**Minha primeira ideia:** eu faria um estudo do cenário de aumento do estoque de segurança, olhando (1) o custo com o fornecedor, (2) o aumento do custo de estocagem e se há espaço para estocar, e (3) o giro do item: armazenar mais deixaria produto parado e geraria vencimento? Depois compararia: o custo de aumentar o estoque de segurança, com esses detalhes, é maior ou menor que o custo do corte?
 
 **O que os dados mostram** (Fornecedor 007 = `supplier_id` 6, 62 itens, 60 ativos; dataset 10%)
 
@@ -230,7 +230,7 @@ Conferência: os 60 itens ativos entraram; o corte do ano-base (15,8%) é coeren
 
 **Pergunta:** o 014 recusa 55% das cargas no resfriado. É problema de frio, de prazo ou de idade do lote, e o que fazer?
 
-**Minha primeira ideia (processos e qualidade):** em produto de vida curta é mais complicado mudar as regras de aceitação, mas pode ser possível. Antes, eu quero entender se é possível o fornecedor expedir em até 2 dias após a produção, ou seja, se o produto pode chegar ao galpão com mais vida útil. Eu pensaria nisso primeiro, antes de mexer na regra. O regime de exceção já abarcaria esse produto, mas aí teria de haver exceções demais.
+**Minha primeira ideia:** em produto de vida curta é mais complicado mudar as regras de aceitação, mas pode ser possível. Antes, eu quero entender se é possível o fornecedor expedir em até 2 dias após a produção, ou seja, se o produto pode chegar ao galpão com mais vida útil. Eu pensaria nisso primeiro, antes de mexer na regra. O regime de exceção já abarcaria esse produto, mas aí teria de haver exceções demais.
 
 **O que os dados mostram** (Fornecedor 014 = `supplier_id` 13, 5 itens ativos, 2.099 cargas; dataset 10%)
 
@@ -272,7 +272,7 @@ Isso precisa ser acordado com o fornecedor. Os dados não dizem se o 014 consegu
 
 **Pergunta:** a perda de frio em jan/2026 foi de 9,84% do expedido, contra ~1% nos outros meses. O que aconteceu?
 
-**Minha primeira ideia (processos e qualidade):** primeiro eu verificaria os registros de manutenção e de temperatura da doca, porque não é normal a perda subir tanto. Mas é estranho ser só uma parte: se a doca ou o resfriamento tivessem falhado, eu esperaria perder tudo ou quase tudo. Por isso também falaria com os fornecedores, para saber se aconteceu algo do lado deles.
+**Minha primeira ideia:** primeiro eu verificaria os registros de manutenção e de temperatura da doca, porque não é normal a perda subir tanto. Mas é estranho ser só uma parte: se a doca ou o resfriamento tivessem falhado, eu esperaria perder tudo ou quase tudo. Por isso também falaria com os fornecedores, para saber se aconteceu algo do lado deles.
 
 Também sugiro à Qualidade um piloto com os 7 fornecedores de frio: medir a temperatura ao abrir o caminhão, antes de descarregar, com a tolerância definida pela Qualidade. Fora da tolerância, fazer uma inspeção mais detalhada ou devolver. Se essa checagem já existe, o ponto é garantir que seja cumprida.
 
@@ -304,7 +304,7 @@ Sobre a proposta do piloto:
 
 **Pergunta:** em cerca de 1 a cada 5 dias há palete fora da estante, e alguns dias passam de 100% da capacidade. Por quê?
 
-**Minha primeira ideia (processos e qualidade):** primeiro eu procuraria entender com o responsável da área por que há paletes no chão mesmo com espaço nas estantes. A resposta mais óbvia seria que os lugares vazios são reservados para outro SKU, que está para chegar ou que tem mais espaço planejado do que precisa. Isso explica só parte: dias acima de 100% apontam para erro na programação de compra ou na previsão de demanda. Eu verificaria três pontos: o responsável, a previsão de demanda e a programação de pedidos comparada com a previsão.
+**Minha primeira ideia:** primeiro eu procuraria entender com o responsável da área por que há paletes no chão mesmo com espaço nas estantes. A resposta mais óbvia seria que os lugares vazios são reservados para outro SKU, que está para chegar ou que tem mais espaço planejado do que precisa. Isso explica só parte: dias acima de 100% apontam para erro na programação de compra ou na previsão de demanda. Eu verificaria três pontos: o responsável, a previsão de demanda e a programação de pedidos comparada com a previsão.
 
 **O que os dados mostram** (dataset 10%, 731 dias):
 - Dias com palete fora da estante: seco 137, resfriado 175, congelado 134. Acima de 100% da capacidade: 36, 12 e 22.
@@ -339,7 +339,7 @@ Além disso: antes de liberar uma compra, comparar o que vai chegar com os lugar
 
 **Pergunta:** em 4.431 contagens, 179 não bateram (4,0%). Onde estão os erros e por que acontecem?
 
-**Minha primeira ideia (processos e qualidade):** antes de tudo, é preciso saber como a contagem é feita (por blocos ou prateleiras) e onde estão os erros; se ela não for por áreas, recomendo planejar uma contagem por áreas para localizar o problema. Para um produto encontrado fora do lugar, eu verificaria onde ele deveria estar: no mesmo corredor, em outro local ou em outro setor.
+**Minha primeira ideia:** antes de tudo, é preciso saber como a contagem é feita (por blocos ou prateleiras) e onde estão os erros; se ela não for por áreas, recomendo planejar uma contagem por áreas para localizar o problema. Para um produto encontrado fora do lugar, eu verificaria onde ele deveria estar: no mesmo corredor, em outro local ou em outro setor.
 
 **O que os dados mostram** (dataset 10%, 24 meses):
 - Motivos registrados: erro de contagem 114, produto encontrado onde não era esperado 49, guardado no lugar errado 11, não encontrado 5.
@@ -368,7 +368,7 @@ Sobre o operador: a concentração não prova falha da pessoa. Pode ser treiname
 
 **Pergunta:** o 009 atrasa em 80 de cada 100 pedidos. O que fazer?
 
-**Minha primeira ideia (processos e qualidade):** o prazo combinado de 7 dias não reflete o processo real do fornecedor, de cerca de 12 dias: o atraso é a regra, não a exceção. Eu ajustaria o estoque de segurança à realidade e, em paralelo, iniciaria um trabalho com o fornecedor para reduzir o prazo de entrega.
+**Minha primeira ideia:** o prazo combinado de 7 dias não reflete o processo real do fornecedor, de cerca de 12 dias: o atraso é a regra, não a exceção. Eu ajustaria o estoque de segurança à realidade e, em paralelo, iniciaria um trabalho com o fornecedor para reduzir o prazo de entrega.
 
 **O que os dados mostram** (Fornecedor 009 = `supplier_id` 8, seco, 24 itens; dataset 10%, 24 meses):
 - Prazo combinado de 7 dias; real de 12,1 em média. Em nenhum mês a média ficou perto de 7 (de 10,6 a 15,3).
@@ -407,7 +407,7 @@ Sobre o operador: a concentração não prova falha da pessoa. Pode ser treiname
 
 **Pergunta:** a regra de 70% de vida útil está funcionando? E por que o 004 não envia produtos mais novos?
 
-**Minha primeira ideia (processos e qualidade):** a regra de 70% me parece arbitrária e precisa ser redesenhada, não apenas por causa da idade dos produtos do 004, mas porque ela gerou outros problemas que contribuíram para a empresa faturar menos do que poderia. Proponho critérios próprios para secos, refrigerados e congelados, considerando o giro de cada item. Em paralelo, combinaria com o fornecedor o envio de produtos com mais vida útil restante, com uma meta a estudar com Qualidade e Compras (80% como referência inicial).
+**Minha primeira ideia:** a regra de 70% me parece arbitrária e precisa ser redesenhada, não apenas por causa da idade dos produtos do 004, mas porque ela gerou outros problemas que contribuíram para a empresa faturar menos do que poderia. Proponho critérios próprios para secos, refrigerados e congelados, considerando o giro de cada item. Em paralelo, combinaria com o fornecedor o envio de produtos com mais vida útil restante, com uma meta a estudar com Qualidade e Compras (80% como referência inicial).
 
 Os problemas ligados à regra (dataset 10%, 24 meses):
 - Venda não atendida (valor máximo): R$ 21,3 mi nos itens do 004 e R$ 3,0 mi nos do 014 (resfriado), os dois fornecedores com mais da metade dos paletes recusados.
@@ -445,7 +445,7 @@ Giro e novo mínimo (estimativas): mínimo = prazo mínimo de venda + dias para 
 
 **Pergunta:** até onde dá para afrouxar a regra de aceitação sem prejudicar o cliente, as perdas, o espaço e o resultado?
 
-**Minha primeira ideia (processos e qualidade):** antes de mudar a regra para todos, fazer um piloto com os 10 itens da curva A que têm maior retorno possível e afrouxar a folga até o ponto de equilíbrio. O limite mais importante é o cliente: o produto precisa chegar a ele com validade suficiente para ele vender.
+**Minha primeira ideia:** antes de mudar a regra para todos, fazer um piloto com os 10 itens da curva A que têm maior retorno possível e afrouxar a folga até o ponto de equilíbrio. O limite mais importante é o cliente: o produto precisa chegar a ele com validade suficiente para ele vender.
 
 Como testamos (dataset 10%, 24 meses; estimativas):
 - Refizemos os 24 meses dia a dia, item por item, com os pedidos reais dos clientes. O modelo foi calibrado para reproduzir o corte real de cada item.
@@ -482,7 +482,7 @@ Quatro achados que mudam o desenho da regra:
 
 **Pergunta:** a regra de validade mínima por produto, testada no piloto, funciona em todos os itens da curva A?
 
-**Minha primeira ideia (processos e qualidade):** o resultado mostra uma otimização interessante, mas que exige cautela. Antes de considerar a regra consolidada, esses itens precisam de acompanhamento constante por pelo menos um trimestre.
+**Minha primeira ideia:** o resultado mostra uma otimização interessante, mas que exige cautela. Antes de considerar a regra consolidada, esses itens precisam de acompanhamento constante por pelo menos um trimestre.
 
 **O que os dados mostram** (dataset 10%, 24 meses; estimativas; 112 dos 119 itens reproduzidos pelo modelo; curva A pela receita vendida, unidades entregues × preço, até 80% do acumulado):
 
@@ -514,7 +514,7 @@ Quatro achados que mudam o desenho da regra:
 
 **Pergunta:** quanto estoque de reserva cada item precisa para cobrir o erro da previsão e o atraso do fornecedor, e quanto isso custa em dinheiro e em espaço?
 
-**Minha primeira ideia (processos e qualidade):** a proteção deve mudar por grupo. Nos itens A, o ideal é não faltar, mesmo que sobre estoque; nos B e C, aceito alguma falta, porque estoque demais de item C ocupa espaço que os A e B precisam. A reserva dos A cobre o erro da previsão e o atraso do fornecedor; a dos B e C, só o erro da previsão. Como o espaço já é um problema, minha segunda ideia foi comprar quantidades menores com mais frequência, para girar o estoque mais rápido, desde que o custo logístico compense. As compras são geradas pelo sistema e o frete é pago por nós, direta ou indiretamente (no preço do produto).
+**Minha primeira ideia:** a proteção deve mudar por grupo. Nos itens A, o ideal é não faltar, mesmo que sobre estoque; nos B e C, aceito alguma falta, porque estoque demais de item C ocupa espaço que os A e B precisam. A reserva dos A cobre o erro da previsão e o atraso do fornecedor; a dos B e C, só o erro da previsão. Como o espaço já é um problema, minha segunda ideia foi comprar quantidades menores com mais frequência, para girar o estoque mais rápido, desde que o custo logístico compense. As compras são geradas pelo sistema e o frete é pago por nós, direta ou indiretamente (no preço do produto).
 
 **Como testei:** refiz o ano de nov/2025 a out/2026 dia a dia, com a venda real de cada dia, o estoque real de partida e os prazos e recusas sorteados entre as compras reais de cada fornecedor no mesmo mês. Só a regra de compra muda; a previsão é a do problema anterior (regressão com nível dos últimos 180 dias, sem dias de promoção, e média móvel de 52 semanas nos itens CZ). A reserva é o erro da previsão no prazo de entrega multiplicado por um fator de proteção: A 99, B 95, C 90 e CZ 85 em cada 100 compras sem faltar (A 99 é minha escolha; B, C e CZ são escolhas do Claude, ainda vão ser analisadas). A regra de hoje, simulada, reproduz o estoque real (548 mil unidades contra 547 mil) e uma falta de 8,2% (real: 7,6%). Scripts: [src/safety_stock_forecast.py](../src/safety_stock_forecast.py) e [src/safety_stock_simulation.py](../src/safety_stock_simulation.py); resultado em [reports/phase4/04g_estoque_seguranca_resumo.csv](../reports/phase4/04g_estoque_seguranca_resumo.csv).
 
@@ -565,13 +565,15 @@ O frete quase não muda, porque os caminhões já chegam vazios. O custo está e
 
 **O que os dados não mostram:** o custo real de uma compra gerada pelo sistema, se o fornecedor aceita pedidos menores, se o frete do fornecedor é cobrado à parte ou já está no preço, e se os 300 km são realistas.
 
+*Nota de 7/dez: a previsão usada nesta entrada tinha informação do futuro (classes ABC/XYZ e promoções). Refeita sem isso, o capital sobe cerca de 32% em vez de 29%; a falta e a ocupação ficam praticamente iguais. Ver a entrada 19.*
+
 ---
 
 ## 18. Quanto do vencido vem de FEFO violado, e quanto custa furar o FEFO
 
 **Pergunta:** quanto das 81.421 unidades vencidas vem de separar fora da ordem de validade (FEFO, "vence primeiro, sai primeiro") e, indo um passo atrás, quanto custa furar o FEFO no total, não só em um item? A resposta diz se dá para flexibilizar a regra ou se é preciso seguir à risca.
 
-**Minha primeira ideia (processos e qualidade):** olhar o volume de pedidos do item que venceu: se o item é de giro rápido, provavelmente foi falha do FEFO. E antes de decidir qualquer coisa, responder quanto custa furar o FEFO, em dinheiro e somando tudo, porque é isso que diz se dá para flexibilizar. Para a regra de flexibilização, escolhi olhar a validade restante do lote velho: pode-se pular o lote velho se ele ainda tiver pelo menos X dias de validade restante.
+**Minha primeira ideia:** olhar o volume de pedidos do item que venceu: se o item é de giro rápido, provavelmente foi falha do FEFO. E antes de decidir qualquer coisa, responder quanto custa furar o FEFO, em dinheiro e somando tudo, porque é isso que diz se dá para flexibilizar. Para a regra de flexibilização, escolhi olhar a validade restante do lote velho: pode-se pular o lote velho se ele ainda tiver pelo menos X dias de validade restante.
 
 **Como testei:** primeiro conferi o que o dado chama de "vencido": o lote é baixado sempre 1 dia depois de perder o prazo mínimo de venda (não depois da data de validade), e nenhuma separação saiu de lote abaixo desse mínimo. Os movimentos fecham com o estoque de cada um dos 62.611 lotes (diferença zero). Depois fiz três medidas: (1) o teto, contando só as unidades de lotes mais novos separados enquanto o lote velho que viria a vencer ainda estava vendável; (2) o contrafactual, refazendo lote a lote os 24 meses com a mesma venda de cada dia, mudando só qual lote sai (o real e as regras usam o mesmo motor, e o real reproduz exatamente as 81.421 unidades e R$ 571.534); (3) a demanda cortada, para ver se unidades que venceram poderiam ter atendido pedidos não atendidos. A regra de tolerância X conta a validade restante do lote velho menos o mínimo de venda do produto. Scripts em [src/fefo_expiry/](../src/fefo_expiry/) (00 a 06); resultados em [reports/phase4/fefo/](../reports/phase4/fefo/).
 
@@ -612,3 +614,57 @@ O benefício máximo possível é R$ 6.734. Cumprir à risca só compensaria se 
 **O que isso significa:** não precisa seguir o FEFO à risca para proteger o vencido: a ordem de saída não é o que faz o produto vencer. O vencido pede atacar o tamanho da compra e a validade que o fornecedor entrega (entradas 14 a 16). Flexibilizar é barato e seguro nestes dados, mas não há impacto significativo: o vencido é igual em todas as regras testadas. Antes de abrir mão do FEFO na operação real, ainda falta medir o que o cliente faz com produto de validade mais curta.
 
 **O que os dados não mostram:** o custo real de buscar outro palete (tempo, deslocamento, endereço), reclamações e perda de clientes por validade curta, e o que acontece com as perdas por falha de frio quando o lote que sai muda (com FEFO à risca, 3.411 unidades de baixas ligadas a um lote específico não teriam estoque nele; não avaliei o efeito). A classificação de causa e a demanda por item são estimativas.
+
+---
+
+## 19. Previsão de demanda por item
+
+**Pergunta:** qual método de previsão erra menos a venda de cada item durante o prazo de entrega, e quanto isso vale em dinheiro?
+
+**Minha primeira ideia:** usar uma regressão com o histórico de vendas e as datas especiais (Natal e promoções), em vez de repetir só a média do passado. Quanto mais simples o método, melhor, e ele precisa ser testado de forma justa: a previsão de cada dia só pode usar o que se sabia até o dia anterior.
+
+**Como testei:** "andando no tempo". Cada dia de nov/2025 a out/2026 é uma previsão: uso só o que se sabia até a véspera e comparo com o que o item vendeu de fato nos dias seguintes. O erro que importa é o do total vendido durante o prazo de entrega (resfriado e congelado 4 dias, seco 10), somado e ponderado pela venda (item grande pesa mais). Demanda = quantidade pedida, para não esconder o corte. Itens divididos em grupos ABC (receita) e XYZ (variação da venda diária). Métodos comparados: ingênuo (mesmo dia da semana passada), média móvel de 4 e de 52 semanas, suavização exponencial, Croston (venda intermitente) e a regressão (dia da semana, Natal, pós-Natal e três faixas de desconto de promoção; nível do item pelos últimos 180 dias, sem os dias de promoção). Promoção em três cenários: nunca avisada, como hoje (só as 43% avisadas ao planejamento, 14 dias antes) e avisada com 1 mês para todas. Script: [src/forecast_backtest.py](../src/forecast_backtest.py); resultado em [reports/phase4/04f_forecast_summary.csv](../reports/phase4/04f_forecast_summary.csv).
+
+**Primeira versão e correção (7/dez):** a primeira versão deste teste (30/nov) tinha informação do futuro: as classes ABC/XYZ vinham do próprio ano de teste, o nível do item foi escolhido entre seis versões no mesmo ano, e a regressão aprendia com promoções que o planejamento só soube depois. Refiz sem isso: as classes são recalculadas a cada 28 dias com os 365 dias anteriores, uma promoção só conta se o planejamento já sabia dela naquele dia, e o script não escolhe nada no ano de teste (as versões aparecem lado a lado). O erro subiu de 0 a 1 ponto; a conclusão geral não mudou. Os números abaixo são os da versão refeita.
+
+**O que os dados mostram** (dataset 10%, 599 itens, 365 dias de teste; estimativas):
+
+| Itens A (erro no prazo) | Como hoje | Aviso de 1 mês |
+|---|---|---|
+| Ingênuo | 22,7% | 22,7% |
+| Média móvel 52 semanas | 18,6% | 18,6% |
+| Regressão, nível de 180 dias | 17,8% (viés +0,9%) | 15,0% (viés +1,2%) |
+
+| Grupo | Classes | Regressão (como hoje / aviso de 1 mês) | Média móvel 52 sem. |
+|---|---|---|---|
+| A | AX, AY | 17,8% / 15,0% | 18,6% |
+| B | BY, BZ | 22,9% / 21,6% | 23,9% |
+| C | CY, CZ | 32,6% / 31,8% | 33,3% |
+
+- A regressão ganha da média móvel, mas por pouco quando as promoções são como hoje: 0,8 ponto nos itens A, 1,0 nos B e 0,7 nos C. Com aviso de 1 mês, o ganho nos A sobe para 3,6 pontos. O argumento mais forte é o aviso das promoções, não a regressão.
+- Quanto menos o item vende, menos previsível ele é: o erro vai de cerca de 18% (A) a 33% (C). Para os itens C, a previsão não é a principal alavanca; eles pedem mais reserva (entrada 17).
+- Croston perde em todos os grupos (A 21,4%, C 39,2%): ele não considera o dia da semana, e esse efeito pesa mais do que a irregularidade da venda.
+- No grupo CZ a regressão e a média móvel empatam (37,1% contra 38,0%); pela regra "quanto mais simples, melhor", uma média móvel de 52 semanas serve (escolha do Claude).
+- Escolher o nível do item é um trade-off, não uma vitória: com o nível de todo o histórico, o erro nos A é menor (16,6%), mas a previsão fica baixa (viés −2,6%, risco de falta); com 180 dias o viés é perto de zero (+0,9%). Mantive os 180 dias como decisão declarada, tomada depois de ver o teste de 30/nov.
+- As classes mudam: 49 dos 599 itens terminam o ano em outro grupo (178 mudanças em 14 atualizações). Os tamanhos dos grupos no início do teste são AX 10, AY 112, BY 116, BZ 48, CY 44 e CZ 270.
+- O erro de 1 dia é bem maior (30% nos A, 80% nos C): a previsão serve para o prazo, não para o dia.
+
+**Correção da entrada 17 (estoque de segurança):** a entrada 17 foi feita com a previsão da primeira versão. Rodei de novo com a previsão sem informação do futuro (e com cada item protegido pelo grupo em que estava naquele dia). O resultado confirma a entrada, com um número que muda: o capital em estoque sobe cerca de **32%** (R$ 4,73 milhões), e não 29% (R$ 4,63 milhões). A falta com a reserva por grupo fica em cerca de 4,8% a 5,0%, dentro do ruído da simulação (cerca de 0,3 ponto com 5 repetições; com 20 repetições, 4,93% antes e 4,77% depois). A ocupação do resfriado fica em 95% (131 para 135 dias acima da capacidade) e a do seco sobe de 80,7% para 82,7%. A 99,5 nos itens A continua não compensando: R$ 245 mil a mais de capital para 0,15 a 0,2 ponto a menos de falta. Os scripts da entrada 17 foram atualizados e as notas estão em [reports/phase4/04g_estoque_seguranca_resumo.csv](../reports/phase4/04g_estoque_seguranca_resumo.csv).
+
+**O que os dados não mostram:** se o aviso de 1 mês é possível (hoje só 43% das promoções chegam ao planejamento); se o planejamento de hoje usa alguma previsão (não encontrei na base a previsão que a empresa usou); e o efeito da previsão sobre o vencido.
+
+**Limites:** demanda = quantidade pedida; preço do item constante para a receita da curva ABC; 16 itens saíram do catálogo antes do teste e continuam recebendo previsão (somam 0,1 a 0,5 ponto de erro); a escolha de 180 dias foi feita depois de ver o teste de 30/nov; escala 10%.
+
+**Próximos passos (5W2H):**
+
+| Item | Plano |
+|---|---|
+| O quê | Pedir ao comercial o aviso das promoções com 1 mês de antecedência |
+| Por quê | Reduz o erro dos itens A em 2,8 pontos (17,8% para 15,0%) e deixa o viés perto de zero |
+| Onde | Comercial e planejamento (PCP) |
+| Quando | A definir (sugestão: antes da próxima campanha grande) |
+| Quem | Comercial (avisa) e PCP (usa na previsão) |
+| Como | Lista de promoções com item, datas e desconto, enviada ao planejamento |
+| Quanto | Sem investimento; só o processo (estimativa) |
+
+Além disso: acompanhar por grupo o erro e o viés da previsão todo mês, e rever o método se o viés ficar acima de 5% por dois meses seguidos.
