@@ -35,7 +35,7 @@ mostram e o que eles não mostram.
    ([entrada 7](docs/diario_de_analise.md))
 5. **A perda de frio de janeiro/2026 se concentrou em duas semanas e atingiu todos os fornecedores de
    frio.** 453 de 1.181 paletes frios foram perdidos, quase sempre só parte de cada caminhão. A checagem de
-   temperatura do caminhão prevista no procedimento não teria evitado; a causa ainda é hipótese. ([entrada 10](docs/diario_de_analise.md))
+   temperatura do caminhão prevista no procedimento não teria evitado a perda; a causa ainda é hipótese. ([entrada 10](docs/diario_de_analise.md))
 6. **O erro de guarda se concentra num turno e num operador.** Um dos quatro operadores responde por 520
    das 791 correções de endereço; antes de culpar a pessoa, a proposta é observar o trabalho e testar um
    checklist por turno. ([entradas 11 e 12](docs/diario_de_analise.md))
@@ -63,7 +63,7 @@ Metas, referência de mercado e objetivo final de cada indicador: [`docs/metas_e
   Cerca de 40% da perda de frio do ano-base vem da falha de janeiro (cargas de 5 a 20/jan). Sem ela, o resfriado fica em 1,1%,
   perto do mercado, e o congelado em 5,7%: o problema crônico está no congelado.
 - **No Natal a separação não dá conta.** Sem preparo, um pico de +40% gera uma fila de ~8 dias. Colocar os
-  itens mais visitados nas posições mais perto (slotting) resolve a maior parte sem contratar.
+  itens mais visitados nas posições mais próximas (slotting) resolve a maior parte sem contratar.
 - **Pedido pequeno de e-commerce dá prejuízo.** Abaixo de R$ 25 (1 em cada 4 pedidos), a margem mal cobre
   o custo de separar e embalar.
 
@@ -187,8 +187,8 @@ python src/export_powerbi.py         # tabelas do Power BI -> powerbi/data/
 python src/build_dashboard.py        # painel HTML -> docs/dashboard/index.html
 ```
 
-Mesma semente + mesma escala = dados idênticos. O gerador é aberto, então o gabarito é tecnicamente
-descobrível: para o exercício valer, analise os dados primeiro e leia o gerador depois.
+Mesma semente + mesma escala = dados idênticos. O gerador é aberto, então, tecnicamente, dá para
+descobrir o gabarito: para o exercício valer, analise os dados primeiro e leia o gerador depois.
 
 ## Estrutura do repositório
 
