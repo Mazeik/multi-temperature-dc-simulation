@@ -670,3 +670,123 @@ The maximum possible benefit is R$ 6,734. Strict compliance would only pay off i
 | How much | No investment; only the process (estimate) |
 
 In addition: track the forecast error and bias by group every month, and review the method if bias stays above 5% for two months in a row.
+
+---
+
+## 20. Stock of discontinued items: why all expired dry stock comes from them
+
+**Question:** what happens to an item's stock when it leaves the catalog, how much does it cost, and how can it be avoided? The first analysis (Phase 4 finding 5) said that 18 discontinued dry items held about R$ 100 thousand and 50 pallets, that took about 18 months to clear, and proposed active liquidation.
+
+**My first idea (processes and production planning):** warn customers three months ahead. Discontinuation is decided by the product's turnover and return, so probably by sales: the commercial team tells operations, which plans the discontinuation, and operations tells purchasing.
+
+**How I tested:** I counted each item's stock only **after** its discontinuation date, the write-offs after that date and what arrived after it; I looked at weekly sales in three windows before the date; and I simulated two sets of scenarios: (1) cancelling open purchase orders and/or selling on for N days at the pace of the previous 91 days; (2) stopping purchases on the day of the notice (30, 60 or 90 days ahead), with real sales up to the date. Script: [src/discontinued_stock.py](../src/discontinued_stock.py); results in [reports/phase4/descontinuados/](../reports/phase4/descontinuados/).
+
+**What the data shows** (10% dataset, 24 months; estimates; values at product cost):
+
+- **Nothing cleared through sales.** Orders for the 18 items stop the day before the discontinuation date; after it there is no order at all. The stock left through **expiry write-offs**: 16,436 units, R$ 120 thousand, in 17 items. Two items (SKU000136 and SKU000340) still held 1,038 units at the end of the data.
+- **All expired dry stock comes from here:** R$ 120,301 of the R$ 120,312 expired in the dry zone (100%) and 21% of all expired stock in the DC (the rest is chilled, entry 18).
+- **The first analysis's R$ 100 thousand measured something else:** it was a snapshot from Nov 2024, when several of these items were still active and selling. Counting only what remained after the date, the peak is R$ 105 thousand and 39 pallets (Jul 2025).
+- **More than half arrived after the decision:** 9,402 accepted units (R$ 55 thousand), in 13 items, were received after the date, a median of 5 days later. They were orders placed before and never cancelled. "No purchases after discontinuation" is true, but hides this.
+- **Stock on the decision day was small:** it covered a median of 8 days of normal sales (pace of the previous 91 days).
+- **Lots arrived in good shape and sat still:** median of 87% shelf life at receiving; the write-off happens on average 240 days after discontinuation. There were about 8 months to return, transfer or liquidate.
+- **Space:** the idle pallets take on average 1.5% of the dry positions. On the 137 days the dry zone overflowed there were on average 20 idle pallets against 76 overflow pallets; on 22 of those days, removing them would have avoided the overflow.
+- **Sales were not falling before the date:** of the 7 items with 26 weeks of history, 3 were falling; the median of the last 4 weeks over the start is 1.06. In real life, an item discontinued for low turnover was already selling less. This is a limit of the simulation.
+
+| Scenario (estimate) | Remaining loss | Versus today |
+|---|---|---|
+| Today | R$ 127 thousand | 100% |
+| Only cancel open purchase orders | R$ 72 thousand | 57% |
+| Sell on for 14 days, no cancelling | R$ 51 thousand | 40% |
+| Cancel and sell on for 14 days | R$ 24 thousand | 19% |
+| Cancel and sell on for 30 days | R$ 21 thousand | 16% |
+
+What remains is a single item, SKU000159, which had had no sales for 90 days when it was discontinued: for it, liquidation or return is still needed. Selling on assumes sales continue at the pace of the last 3 months; since in the data they stop on the date, this is a ceiling, not a forecast. Cancelling the orders does not depend on that assumption, but assumes all of them could be cancelled (some could already be on the road).
+
+**Test of my idea (three months' notice):**
+
+| Stop buying on the notice day | Items testable | Idle leftover | Customer orders not served until the date |
+|---|---|---|---|
+| 30 days ahead | 17 | R$ 139 | 47% |
+| 60 days ahead | 15 | zero | 73% |
+| 90 days ahead | 13 | zero | 79% |
+
+- The notice solves the idle stock, but if purchasing simply stops buying when it gets it, the item runs out within weeks and the customer goes without: it trades loss for shortage. The notice has to mean "buy only what is needed to reach zero on the end date"; with a 4 to 10 day lead time, purchasing really stops only in the last 1 to 2 weeks. The three months are for the customer to plan.
+- The chain commercial → operations → purchasing has two hand-offs, and each is a point where the notice gets delayed; that is what happened in the data (orders not cancelled). Better a single notice, at the same time, to operations, planning and purchasing.
+- Warned ahead, the customer may switch products earlier and buy less, and the leftover grows. The simulated data does not show this; that is why the purchase plan for the period must be reviewed every week.
+
+**What this means:** the idle stock of discontinued items is a process failure, not overbuying: the decision does not reach purchasing in time and nobody owns the leftover. It is a small loss next to the cold chain (about R$ 8.4 million), but it is the only cause of expired dry stock and the fix is cheap.
+
+**Next steps (5W2H):**
+
+| Item | Plan |
+|---|---|
+| What | Discontinuation routine: 90-day notice, purchase plan to reach zero, cancelling the orders above the plan, and a destination for the leftover within 30 days |
+| Why | All expired dry stock (R$ 120 thousand in 24 months, 10% scale) comes from discontinued items; cancelling and selling on cuts the loss by about 80% (estimate) |
+| Where | Commercial, planning, purchasing and dry-zone operations |
+| When | At the next discontinuation |
+| Who | Commercial decides, notifies customers, operations, planning and purchasing at the same time, and owns the leftover; planning makes the plan and reviews it weekly; purchasing cancels the orders |
+| How | A single notice with a task list and an owner for each task; monthly indicator of value held in discontinued items |
+| How much | No investment; only the process |
+
+**What the data does not show:** how sales fall in real life before and after the notice; whether open orders can be cancelled (cost and deadline with the supplier); how much is recovered in liquidation or return; and who decides discontinuation in this company (the chain above is my proposal).
+
+---
+
+## 21. Why cold pallets sit on the dock (finding 9 and dock time)
+
+**Question:** why do so many chilled and frozen pallets go over the maximum dock time, what does it cost and what can be done? The first analysis recorded two separate things: 71% of pallets arrive between 7h and 12h (finding 9, with the proposal to spread the schedule "at no cost") and, apart from it, that 26% of chilled and 61% of frozen pallets go over the limit of [POP-01](sops/POP-01_recebimento_refrigerado.md) (30 min chilled and 15 min frozen, from unloading to putaway).
+
+**My first idea:** give chilled and frozen priority at the dock, since they are the most sensitive. The morning bunching may come (a possibility, not a certainty) from poor replenishment planning. A warehouse does not receive only until 11h: there must be an afternoon team, and a third team in A, B and C shifts, from 6h to early evening, could be better than daily overtime. After seeing the cause: the bottleneck is putaway, not unloading; unloading has to follow the putaway pace (if putaway takes 5 min per pallet, unloading takes at least that; for frozen, 7 min), with priority for frozen, and trucks spread over the day.
+
+**How I tested:** I split each pallet's time into truck wait, unloading and putaway; ordered each truck's pallets by unloading time; linked each lot's cold-chain loss to its dock time, to the truck temperature and, to remove the "bad day" effect, compared lots from the same truck. Finally I simulated unloading at the putaway pace: each pallet waits like the first in line today, the loss comes from the rate of each time band, and the queue at the door is computed with one door per cold zone, with the real arrivals and with trucks spread from 6h to 17h. Script: [src/dock_time.py](../src/dock_time.py); results in [reports/phase4/doca/](../reports/phase4/doca/).
+
+**What the data shows** (10% dataset, 24 months; estimates; values at product cost):
+
+- **The bunching comes from the schedule, not from replenishment.** Purchase orders are placed evenly from Monday to Saturday and trucks arrive evenly across the week; the bunching is within the day and the same for almost every supplier. 78% of the booked slots are between 7h and 11h59, and 71% of pallets arrive in that window. My replenishment-planning idea is not confirmed.
+- **There is an afternoon team, but little load for it:** shift 1 (about 6h to 14h) stores 79% of the pallets, and shift 2 (14h to 21h), 21%. There are 4 putaway operators, serving all three zones.
+- **Why pallets sit:** the truck is unloaded in one go, one pallet every 4 min, but putaway takes 5 min per pallet for chilled and 7 min for frozen. The queue grows with each pallet unloaded:
+
+| Pallet position in the truck | Chilled: dock time | over 30 min | Frozen: dock time | over 15 min |
+|---|---|---|---|---|
+| 1st to 3rd | 7 min | 9% | 9 min | 14% |
+| 4th to 6th | 12 min | 13% | 18 min | 69% |
+| 7th to 10th | 18 min | 17% | 29 min | 100% |
+| 11th to 15th | 26 min | 22% | 40 min | 100% |
+| 16th onward | 36 min | 88% | 60 min | 100% |
+
+  For frozen, the way the process works, the 15-min limit is only possible for the first pallets of each load. The 4 operators have exactly the same times: it is the method, not the person.
+- **Loss rises with dock time:** from about 0.2% to 0.4% up to 10 min to 21% (chilled) and 35% (frozen) above 60 min. Of the R$ 8.4 million lost in the cold chain, 94% comes from lots over the limit. Outside the January failure, a lot over the limit loses 4.7% chilled and 11.4% frozen, against 0.2% and 0.4% within it.
+- **Truck temperature barely matters:** frozen product that arrived between −18 and −15 °C lost 8.4%; below −18 °C, 8.8%. The problem is at the dock, not on the road.
+- **It is not a "bad day" effect:** in the same truck (same day, supplier, temperature and team), the lot that stayed 10 min longer than average lost 20.5% for frozen, against 5.5% for the one that left 10 min earlier; for chilled, 6.6% against 2.3%.
+- **My priority idea only makes sense with a shared team:** since the same 4 operators store dry, chilled and frozen, priority for frozen takes people from the other zones. I did not measure how much.
+
+**Test of unloading at the putaway pace** (estimate; the loss comes from each time band's rate in the data):
+
+| | Chilled today | Chilled paced | Frozen today | Frozen paced |
+|---|---|---|---|---|
+| Lots over the limit | 26% | 6% | 58% | 12% |
+| Cold-chain loss (24 months) | R$ 3.1 million | R$ 1.2 million | R$ 5.3 million | R$ 1.1 million |
+| Truck time at the door (median) | 32 min | 45 min | 23 min | 42 min |
+| Truck wait outside, worst 10% | 41 min | 81 min | 3 min | 33 min |
+| Same wait with trucks spread 6h–17h | | 0 min | | 0 min |
+
+- Total cold-chain loss would fall from about R$ 8.4 million to about R$ 2.2 million (−74%). It is a **ceiling**: it holds if the relation between dock time and loss in the data holds in the real operation.
+- The cost is the truck staying longer at the door. Since each cold zone has a single door and trucks arrive together in the morning, pacing alone makes the outside queue worse; spreading the trucks alone does not take the pallet off the floor. The two ideas complement each other. Waiting outside is less serious than on the dock, because the product stays in the refrigerated trailer; the cost is driver and fleet time.
+- A fixed time per pallet does not work well: 5 and 7 min are medians, and putaway takes longer when the room is full or the location is far. The practical rule is a "pull" one: the checker only takes the next pallet off the truck when the putaway operator is back at the door (like a kanban).
+- The January failure (26% of the loss) has another cause (entry 10) and is not solved this way.
+
+**What this means:** dock time is not a lack of discipline in the team, it is the design of the process: unloading faster than one can put away. POP-01 must change at the unloading step, and the truck schedule must be spread so the door can absorb the longer time per truck.
+
+**Next steps (5W2H):**
+
+| Item | Plan |
+|---|---|
+| What | Pilot of unloading at the putaway pace at the frozen door: one pallet at a time, only when putaway is free; the rest waits in the trailer with the cooling on |
+| Why | 94% of the cold-chain loss comes from lots over the limit; the scenario points to up to −74% (ceiling) |
+| Where | Frozen door first; then chilled |
+| When | 4 weeks, compared with the previous 4 |
+| Who | Cold-dock checker and receiving lead (execution); Quality (measures loss); scheduling (spreads slots with suppliers) |
+| How | Revise the unloading step of POP-01; measure per pallet the dock time, the loss and the truck wait outside; assess A, B and C shifts for putaway |
+| How much | No investment for the pilot; the cost is driver waiting and, if putaway is short of people, labor (not computed) |
+
+**What the data does not show:** whether the loss was generated by the simulation from the dock time (I did not open the simulator); whether suppliers accept afternoon slots and waiting longer at the door; the cost of a waiting area inside the cold room or of more putaway staff; and how much dry loses if putaway gives priority to cold.

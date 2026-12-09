@@ -668,3 +668,123 @@ O benefício máximo possível é R$ 6.734. Cumprir à risca só compensaria se 
 | Quanto | Sem investimento; só o processo (estimativa) |
 
 Além disso: acompanhar por grupo o erro e o viés da previsão todo mês, e rever o método se o viés ficar acima de 5% por dois meses seguidos.
+
+---
+
+## 20. Estoque de itens descontinuados: por que todo o vencido do seco vem deles
+
+**Pergunta:** o que acontece com o estoque de um item quando ele sai do catálogo, quanto isso custa e como evitar? A primeira análise (achado 5 da Fase 4) dizia que 18 itens secos descontinuados somavam cerca de R$ 100 mil e 50 paletes parados, que levaram cerca de 18 meses para escoar, e propunha liquidação ativa.
+
+**Minha primeira ideia (processos e PCP):** avisar os clientes com três meses de antecedência. A descontinuação é decidida pelo giro e pelo retorno do produto, então provavelmente pelo setor de vendas: o comercial avisa o operacional, que planeja a descontinuação, e o operacional avisa as Compras.
+
+**Como testei:** contei o estoque de cada item só **depois** da sua data de descontinuação, as baixas depois da data e o que chegou depois dela; olhei a venda semanal em três janelas antes da data; e simulei dois grupos de cenários: (1) cancelar os pedidos em aberto e/ou continuar vendendo por N dias no ritmo dos 91 dias anteriores; (2) parar de comprar no dia do aviso (30, 60 ou 90 dias antes), com a venda real até a data. Script: [src/discontinued_stock.py](../src/discontinued_stock.py); resultados em [reports/phase4/descontinuados/](../reports/phase4/descontinuados/).
+
+**O que os dados mostram** (dataset 10%, 24 meses; estimativas; valores a custo do produto):
+
+- **Nada escoou por venda.** Os pedidos dos 18 itens param na véspera da data de descontinuação; depois dela não há nenhum pedido. O estoque saiu por **baixa por vencimento**: 16.436 unidades, R$ 120 mil, em 17 itens. Dois itens (SKU000136 e SKU000340) ainda tinham 1.038 unidades no fim da base.
+- **Todo o vencido do seco vem daqui:** R$ 120.301 dos R$ 120.312 vencidos no seco (100%) e 21% de todo o vencido do galpão (o resto é do resfriado, entrada 18).
+- **Os R$ 100 mil da primeira análise mediam outra coisa:** eram uma foto de nov/2024, quando vários desses itens ainda estavam ativos e vendendo. Contando só o que ficou depois da data, o pico parado é de R$ 105 mil e 39 paletes (jul/2025).
+- **Mais da metade chegou depois da decisão:** 9.402 unidades aceitas (R$ 55 mil), em 13 itens, foram recebidas depois da data, com mediana de 5 dias. Eram pedidos feitos antes que não foram cancelados. "Não houve compra depois da descontinuação" é verdade, mas esconde isso.
+- **O estoque no dia da decisão era pequeno:** cobria uma mediana de 8 dias de venda normal (ritmo dos 91 dias anteriores).
+- **Os lotes chegaram bons e ficaram parados:** mediana de 87% de vida útil no recebimento; a baixa acontece em média 240 dias depois da descontinuação. Houve cerca de 8 meses para devolver, transferir ou liquidar.
+- **Espaço:** os parados ocupam em média 1,5% das posições do seco. Nos 137 dias em que o seco transbordou havia em média 20 paletes parados contra 76 de transbordo; em 22 desses dias, tirá-los teria evitado o transbordo.
+- **A venda não vinha caindo antes da data:** dos 7 itens com 26 semanas de histórico, 3 caíam; a mediana das últimas 4 semanas sobre o início é 1,06. Na vida real, quem é descontinuado por giro já vinha vendendo menos. Isso é um limite da simulação.
+
+| Cenário (estimativa) | Perda que sobra | Contra hoje |
+|---|---|---|
+| Hoje | R$ 127 mil | 100% |
+| Só cancelar os pedidos em aberto | R$ 72 mil | 57% |
+| Escoar 14 dias, sem cancelar | R$ 51 mil | 40% |
+| Cancelar e escoar 14 dias | R$ 24 mil | 19% |
+| Cancelar e escoar 30 dias | R$ 21 mil | 16% |
+
+O que sobra é um item só, o SKU000159, que estava sem venda havia 90 dias quando foi descontinuado: para ele a liquidação ou devolução continua necessária. O escoamento supõe que a venda continua no ritmo dos últimos 3 meses; como nos dados ela para na data, é um teto, não uma previsão. Cancelar os pedidos não depende dessa suposição, mas supõe que todos podiam ser cancelados (parte já podia estar no caminhão).
+
+**Teste da minha ideia (aviso com três meses):**
+
+| Parar de comprar no dia do aviso | Itens testáveis | Sobra parada | Pedido do cliente não atendido até a data |
+|---|---|---|---|
+| 30 dias antes | 17 | R$ 139 | 47% |
+| 60 dias antes | 15 | zero | 73% |
+| 90 dias antes | 13 | zero | 79% |
+
+- O aviso resolve o estoque parado, mas, se o Compras simplesmente parar de comprar ao recebê-lo, o item acaba em poucas semanas e o cliente fica sem produto: troca perda por falta. O aviso precisa significar "comprar só o necessário para chegar zerado na data final"; com prazo de entrega de 4 a 10 dias, o Compras só para de fato nas últimas 1 a 2 semanas. Os três meses servem para o cliente se planejar.
+- A cadeia comercial → operacional → Compras tem duas passagens, e cada uma é um ponto onde o aviso atrasa; foi o que aconteceu nos dados (pedidos não cancelados). Melhor um aviso único, ao mesmo tempo, para operacional, PCP e Compras.
+- Avisado com antecedência, o cliente pode trocar de produto antes e comprar menos, e a sobra aumenta. Os dados simulados não mostram isso; por isso o plano de compras do período precisa ser revisto toda semana.
+
+**O que isso significa:** o estoque parado dos descontinuados é uma falha de processo, não de compra excessiva: a decisão não chega a tempo a quem compra e ninguém é dono da sobra. É uma perda pequena perto do frio (cerca de R$ 8,4 milhões), mas é a única causa de vencido no seco e a correção é barata.
+
+**Próximos passos (5W2H):**
+
+| Item | Plano |
+|---|---|
+| O quê | Rito de descontinuação: aviso com 90 dias, plano de compras para chegar zerado, cancelamento dos pedidos que passarem do plano e destino da sobra em até 30 dias |
+| Por quê | Todo o vencido do seco (R$ 120 mil em 24 meses, escala 10%) vem de descontinuados; cancelar e escoar reduz a perda em cerca de 80% (estimativa) |
+| Onde | Comercial, PCP, Compras e operação do seco |
+| Quando | Na próxima descontinuação |
+| Quem | Comercial decide, avisa clientes, operacional, PCP e Compras ao mesmo tempo e é dono da sobra; PCP faz e revisa o plano toda semana; Compras cancela os pedidos |
+| Como | Aviso único com lista de tarefas e responsável por cada uma; indicador mensal de valor parado em itens descontinuados |
+| Quanto | Sem investimento; só o processo |
+
+**O que os dados não mostram:** como a venda cai na vida real antes e depois do aviso; se os pedidos em aberto podem ser cancelados (custo e prazo com o fornecedor); quanto se recupera em liquidação ou devolução; e quem decide a descontinuação nesta empresa (a cadeia acima é a minha proposta).
+
+---
+
+## 21. Por que o palete frio fica parado na doca (achado 9 e tempo de doca)
+
+**Pergunta:** por que tantos paletes resfriados e congelados passam do tempo máximo na doca, quanto isso custa e o que fazer? A primeira análise registrou duas coisas separadas: 71% dos paletes chegam entre 7h e 12h (achado 9, com a proposta de redistribuir o agendamento "sem custo") e, à parte, que 26% dos paletes resfriados e 61% dos congelados passam do limite do [POP-01](sops/POP-01_recebimento_refrigerado.md) (30 min no resfriado e 15 min no congelado, da descarga até a guarda).
+
+**Minha primeira ideia:** dar prioridade na doca ao resfriado e ao congelado, por serem os mais sensíveis. O amontoado da manhã pode vir (possibilidade, não certeza) de um planejamento ruim da reposição. Um galpão não recebe só até as 11h: deve haver equipe à tarde, e uma terceira equipe em turnos A, B e C, das 6h até o começo da noite, poderia ser melhor que hora extra todo dia. Depois de ver a causa: o gargalo é a guarda, não a descarga; a descarga tem de andar no ritmo da guarda (se a guarda leva 5 min por palete, a descarga leva pelo menos isso; no congelado, 7 min), com prioridade ao congelado, e os caminhões espalhados ao longo do dia.
+
+**Como testei:** separei o tempo de cada palete em espera do caminhão, descarga e guarda; ordenei os paletes de cada caminhão pela hora de descarga; liguei a perda por quebra do frio de cada lote ao tempo na doca, à temperatura do caminhão e, para tirar o efeito de "dia ruim", comparei lotes do mesmo caminhão. Por fim simulei a descarga no ritmo da guarda: cada palete espera como o primeiro da fila hoje, a perda vem da taxa de cada faixa de tempo, e a fila na porta é calculada com uma porta por zona fria, com as chegadas reais e com os caminhões espalhados de 6h a 17h. Script: [src/dock_time.py](../src/dock_time.py); resultados em [reports/phase4/doca/](../reports/phase4/doca/).
+
+**O que os dados mostram** (dataset 10%, 24 meses; estimativas; valores a custo do produto):
+
+- **O amontoado vem da agenda, não da reposição.** Os pedidos de compra são emitidos de forma parecida de segunda a sábado e os caminhões chegam de forma parecida ao longo da semana; o amontoado é dentro do dia e igual para quase todos os fornecedores. 78% dos horários agendados estão entre 7h e 11h59, e 71% dos paletes chegam nessa janela. A minha ideia do planejamento da reposição não se confirma.
+- **Há equipe à tarde, mas pouca carga para ela:** o turno 1 (cerca de 6h a 14h) guarda 79% dos paletes, e o turno 2 (14h a 21h), 21%. São 4 operadores de guarda, que atendem as três zonas.
+- **A causa do palete parado:** o caminhão é descarregado inteiro, um palete a cada 4 min, mas a guarda leva 5 min por palete no resfriado e 7 min no congelado. A fila cresce a cada palete descarregado:
+
+| Posição do palete no caminhão | Resfriado: tempo na doca | acima de 30 min | Congelado: tempo na doca | acima de 15 min |
+|---|---|---|---|---|
+| 1º a 3º | 7 min | 9% | 9 min | 14% |
+| 4º a 6º | 12 min | 13% | 18 min | 69% |
+| 7º a 10º | 18 min | 17% | 29 min | 100% |
+| 11º a 15º | 26 min | 22% | 40 min | 100% |
+| 16º em diante | 36 min | 88% | 60 min | 100% |
+
+  No congelado, do jeito que o processo funciona, o limite de 15 min só é possível para os primeiros paletes de cada carga. Os 4 operadores têm exatamente o mesmo tempo: é o método, não a pessoa.
+- **A perda sobe com o tempo na doca:** de cerca de 0,2% a 0,4% até 10 min para 21% (resfriado) e 35% (congelado) acima de 60 min. Dos R$ 8,4 milhões perdidos no frio, 94% vêm de lotes acima do limite. Fora da falha de janeiro, um lote acima do limite perde 4,7% no resfriado e 11,4% no congelado, contra 0,2% e 0,4% dentro dele.
+- **A temperatura do caminhão quase não importa:** congelado que chegou entre −18 e −15 °C perdeu 8,4%; abaixo de −18 °C, 8,8%. O problema está na doca, não na viagem.
+- **Não é efeito de "dia ruim":** no mesmo caminhão (mesmo dia, fornecedor, temperatura e equipe), o lote que ficou 10 min a mais que a média perdeu 20,5% no congelado, contra 5,5% do que saiu 10 min antes; no resfriado, 6,6% contra 2,3%.
+- **A minha ideia de prioridade só faz sentido com a equipe dividida:** como os mesmos 4 operadores guardam o seco, o resfriado e o congelado, a prioridade ao congelado tira gente das outras zonas. Não medi quanto.
+
+**Teste da descarga no ritmo da guarda** (estimativa; a perda vem da taxa de cada faixa de tempo nos dados):
+
+| | Resfriado hoje | Resfriado no ritmo | Congelado hoje | Congelado no ritmo |
+|---|---|---|---|---|
+| Lotes acima do limite | 26% | 6% | 58% | 12% |
+| Perda por quebra do frio (24 meses) | R$ 3,1 milhões | R$ 1,2 milhão | R$ 5,3 milhões | R$ 1,1 milhão |
+| Tempo do caminhão na porta (mediana) | 32 min | 45 min | 23 min | 42 min |
+| Espera do caminhão do lado de fora, 10% piores casos | 41 min | 81 min | 3 min | 33 min |
+| Mesma espera com os caminhões espalhados de 6h a 17h | | 0 min | | 0 min |
+
+- A perda total no frio cairia de cerca de R$ 8,4 milhões para cerca de R$ 2,2 milhões (−74%). É um **teto**: vale se a relação entre tempo na doca e perda dos dados valer na operação real.
+- O custo é o caminhão ficar mais tempo na porta. Como cada zona fria tem uma porta só e os caminhões chegam juntos de manhã, cadenciar sozinho piora a fila do lado de fora; espalhar os caminhões sozinho não tira o palete do chão. As duas ideias se completam. Esperar do lado de fora é menos grave do que na doca, porque o produto continua no baú refrigerado; o custo é tempo de motorista e de frota.
+- Um tempo fixo por palete não funciona bem: 5 e 7 min são medianas, e a guarda demora mais quando a câmara está cheia ou o endereço é longe. A regra prática é "puxada": o conferente só tira o próximo palete do caminhão quando o operador da guarda volta à porta (como um kanban).
+- A falha de janeiro (26% da perda) tem outra causa (entrada 10) e não se resolve assim.
+
+**O que isso significa:** o tempo de doca não é falta de disciplina da equipe, é o desenho do processo: descarregar mais rápido do que se consegue guardar. O POP-01 precisa mudar no passo da descarga, e a agenda de caminhões precisa ser espalhada para que a porta aguente o tempo maior de cada caminhão.
+
+**Próximos passos (5W2H):**
+
+| Item | Plano |
+|---|---|
+| O quê | Piloto de descarga no ritmo da guarda na porta do congelado: um palete por vez, só quando a guarda estiver livre; o restante espera no baú com o frio ligado |
+| Por quê | 94% da perda no frio vem de lotes acima do limite; o cenário indica até −74% (teto) |
+| Onde | Porta do congelado primeiro; depois a do resfriado |
+| Quando | 4 semanas, comparadas com as 4 anteriores |
+| Quem | Conferente da doca fria e líder de recebimento (execução); Qualidade (mede perda); agendamento (espalha os horários com os fornecedores) |
+| Como | Revisar o passo da descarga do POP-01; medir por palete o tempo na doca, a perda e a espera do caminhão do lado de fora; avaliar turnos A, B e C para a guarda |
+| Quanto | Sem investimento no piloto; o custo é a espera de motorista e, se faltar gente na guarda, mão de obra (não calculado) |
+
+**O que os dados não mostram:** se a perda foi gerada pela simulação a partir do tempo na doca (não abri o simulador); se os fornecedores aceitam horários à tarde e esperar mais na porta; o custo de uma área de espera dentro da câmara ou de mais gente na guarda; e quanto o seco perde se a guarda der prioridade ao frio.

@@ -8,8 +8,8 @@
 
 > **O que já passou por mim (29/nov/2026):** este resumo é a primeira análise, feita com o Claude em 21/nov.
 > Já reanalisei no [diário](../docs/diario_de_analise.md) os achados 2 e 3 (fornecedores, entradas 2 a 9 e
-> 13 a 16), 6 (putaway, entradas 11 e 12), 7 (falha de janeiro, entrada 10), 1 (estoque de segurança, entrada 17) e 4 (FEFO, entrada 18). Os
-> demais e a previsão de demanda **ainda não foram analisados por mim** e podem ter erros.
+> 13 a 16), 6 (putaway, entradas 11 e 12), 7 (falha de janeiro, entrada 10), 1 (estoque de segurança, entrada 17), 4 (FEFO, entrada 18), a previsão de demanda (entrada 19) e 5 (descontinuados, entrada 20) e 9 (chegadas e tempo de doca, entrada 21). Os
+> demais **ainda não foram analisados por mim** e podem ter erros.
 
 Período: nov/2024 a out/2026 · escala 10% · dados 100% fictícios. Detalhes e código nos notebooks
 [`04a`](../notebooks/04a_data_quality.ipynb) a [`04e`](../notebooks/04e_expiry_fefo_dead_stock.ipynb);
@@ -37,17 +37,17 @@ tabelas em [`reports/phase4/`](phase4/); log de transformações em
 | 2 | Fornecedores lentos e instáveis: F007, F009, F011 | atraso médio 2,3–6,4 dias; ~80% dos POs atrasados | Scorecard mensal, SLA, ES maior até normalizar |
 | 3 | Regra de 70% de vida útil furada para F004 e F014 | ~90% dos paletes aceitos deles abaixo de 70%; esses lotes geram 72% das unidades vencidas | Validade mínima por produto, com registro de exceções, e reclamação ao fornecedor (revisto no diário, entradas 14 a 16: a trava de 70% aumentaria a falta) |
 | 4 | FEFO violado (revisto no diário, entrada 18: a violação é real, mas quase não gera vencimento) | 19,3% dos SKU-dias (15,6% das unidades) saem fora da ordem de validade; só 1,1% das unidades vencidas (teto) poderiam ter sido evitadas e, com FEFO perfeito, o vencido não muda | Não impor FEFO à risca por lote (custo de cumprir acima do benefício); o vencido vem de lote maior que a venda do item, em 004 e 014 (entradas 14 a 16) |
-| 5 | *Ainda não analisado por mim.* Estoque parado de descontinuados (seco, validade longa) | ~R$ 100 mil e ~50 paletes levaram ~18 meses para escoar | Liquidação ativa na descontinuação |
+| 5 | Estoque parado de descontinuados (revisto no diário, entrada 20: não escoa, vence; a primeira leitura, "~R$ 100 mil levaram ~18 meses para escoar", contava itens ainda ativos) | sem venda depois da data; 16.436 un (R$ 120 mil) vencidas, 100% do vencido do seco; 9.402 un chegaram depois da decisão (pedidos não cancelados); pico parado R$ 105 mil e 39 paletes | Rito de descontinuação: aviso de 90 dias a todos ao mesmo tempo, compra para chegar zerado, cancelar pedidos e destino da sobra em 30 dias (cerca de −80% da perda, estimativa) |
 | 6 | Erros de putaway no turno 2 e em um operador | 2,0% contra 0,65% no turno 1; um operador responde por 520 das 791 correções (diário, entrada 12) | Observar o trabalho antes de concluir; checklist por turno e formulário de observações |
 | 7 | Falha da cadeia do frio (cargas de 5 a 20/jan/2026) | 1/3 da perda por frio de 24 meses; exposição na doca dobra, temperatura de caminhão não muda | Registros de temperatura e manutenção da doca; medir a temperatura do produto, não só a do caminhão (diário, entrada 10) |
 | 8 | *Ainda não analisado por mim.* Pico de fim de ano satura separação e câmaras | fila antes da liberação sobe de 0,3 para 1,3 dia em dez/2025; ocupação > 100% | Simulação (Fase 6) e mão de obra (Fase 7) |
-| 9 | *Ainda não analisado por mim.* Chegadas concentradas de manhã | 71% dos paletes chegam 7h–12h | Janelas de agendamento distribuídas |
+| 9 | Chegadas concentradas de manhã (revisto no diário, entrada 21, junto com o tempo de doca no frio) | 71% dos paletes chegam 7h–12h porque 78% dos horários são agendados ali; o caminhão é descarregado mais rápido (1 palete a cada 4 min) do que a guarda consegue guardar (5 min no resfriado, 7 no congelado), e o palete espera na doca; 94% da perda no frio vem de lotes acima do limite do POP-01 | Descarga no ritmo da guarda (regra puxada), com os caminhões espalhados de 6h a 17h; piloto de 4 semanas no congelado (até −74% da perda no frio, teto) |
 | 10 | *Ainda não analisado por mim.* Promoções não comunicadas ao planejamento | 57% das promoções; fill rate 86% × 97% das comunicadas | Calendário de promoções com aceite do PCP (D-15) |
 | 11 | *Putaway sem slotting* | não investigado nesta fase | Fase 5 (slotting) |
 | 12 | *Ainda não analisado por mim.* Erros de cadastro | 7 pesos vazios/zero, 4 pesos de centenas de kg, 9 pares de descrição duplicada, 5 sem categoria | Saneamento do cadastro (Fase 9) |
 
 Crônicos, além dos planejados: 26% (resfriado) e 61% (congelado) dos paletes aceitos passam do
-tempo máximo de doca; 15–23% dos caminhões congelados chegam acima de −18 °C e são aceitos.
+tempo máximo de doca (causa e cenário na entrada 21 do diário: descarga mais rápida que a guarda); 15–23% dos caminhões congelados chegam acima de −18 °C e são aceitos.
 
 ## Comparação com o gabarito
 

@@ -1,0 +1,7 @@
+﻿zona;cenario;porta_min_mediana;espera_p90_min;acima_limite_pct;perda_valor
+chilled;hoje;32,0;40,9;25,7;3090268,5
+chilled;ritmo da guarda;45,0;81,0;6,1;1163329,3
+chilled;ritmo da guarda + espalhado 6h-17h;45,0;0,0;6,1;1163329,3
+frozen;hoje;23,0;3,0;57,6;5342971,6
+frozen;ritmo da guarda;42,0;32,6;12,2;1065304,8
+frozen;ritmo da guarda + espalhado 6h-17h;42,0;0,0;12,2;1065304,8
